@@ -1,0 +1,475 @@
+//********************************************************************************************************************************//
+
+//--MOD SCREEN--//
+
+//********************************************************************************************************************************//
+
+	//section Mod Menu background
+	windowDef ModsMenuBackground {
+		rect		0, 0, 640, 480
+		visible         1
+
+//CONTENT AREA
+
+		//background part 1
+		windowDef ModsMenuBgMain1 {
+			rect		160, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 2
+		windowDef ModsMenuBgMain2a {
+			rect		192, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain2b {
+			rect		224, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain2c {
+			rect		256, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain2d {
+			rect		288, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain2e {
+			rect		320, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain2f {
+			rect		352, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain2g {
+			rect		384, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain2h {
+			rect		416, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 3
+		windowDef ModsMenuBgMain3 {
+			rect		448, 128, -32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 4
+		windowDef ModsMenuBgMain4a {
+			rect		160, 160, -32, 96
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       3
+			noevents	1
+		}
+		windowDef ModsMenuBgMain4b {
+			rect		160, 256, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 5
+		windowDef ModsMenuBgMain5 {
+			rect		192, 160, 256, 128
+			backcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 6
+		windowDef ModsMenuBgMain6a {
+			rect		448, 160, 32, 96
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       3
+ 			noevents	1
+		}
+		windowDef ModsMenuBgMain6b {
+			rect		448, 256, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 7
+		windowDef ModsMenuBgMain7 {
+			rect		160, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 8
+		windowDef ModsMenuBgMain8a {
+			rect		192, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain8b {
+			rect		224, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain8c {
+			rect		256, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain8d {
+			rect		288, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain8e {
+			rect		320, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain8f {
+			rect		352, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain8g {
+			rect		384, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef ModsMenuBgMain8h {
+			rect		416, 288, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 9
+		windowDef ModsMenuBgMain9 {
+			rect		448, 288, -32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+
+		windowDef ModsMenuBgBtn1
+		{
+			rect	200, 274, 133, 32
+			visible	0
+
+			windowDef ModsMenuBgBtn1L {
+				rect		0, 0, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn1M {
+				rect		16, 0, 80, 32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn1R {
+				rect		96, 0, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn1LG {
+				rect		0, 0, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn1MG {
+				rect		16, 0, 80, 32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn1RG {
+				rect		96, 0, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn1LH {
+				rect		0, 0, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn1MH {
+				rect		16, 0, 80, 32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn1RH {
+				rect		96, 0, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		windowDef ModsMenuBgBtn2
+		{
+			rect	350, 274, 133, 32
+			visible	0
+
+			windowDef ModsMenuBgBtn2L {
+				rect		0, 0, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn2M {
+				rect		16, 0, 64, 32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn2R {
+				rect		80, 0, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn2LG {
+				rect		0, 0, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn2MG {
+				rect		16, 0, 64, 32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn2RG {
+				rect		80, 0, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn2LH {
+				rect		0, 0, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn2MH {
+				rect		16, 0, 64, 32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef ModsMenuBgBtn2RH {
+				rect		80, 0, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+	}
+
+	//section Mod Menu content
+	windowDef ModsMenuContent {
+		rect		160, 140, 320, 192
+		visible         0
+
+		//Title
+		windowDef MMTitleText {
+			rect		18, 8, 320, 20
+			text		"#str_04098"
+			textscale	0.23
+			textaligny	-3
+			forecolor	1, 1, 1, 1
+		        noevents	1
+		}
+		//Title bar
+		windowDef MMCTitleBar {
+			rect		16, 20, 288, 1
+			backcolor	0.6 ,0.8 ,1 ,0.2
+			noevents	1
+		}
+
+		//black background
+		windowDef MMCBG1 {
+			rect		22, 24, 276, 110
+			backcolor	0, 0, 0, 0.6
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+		}
+
+		//MOD MENU CONTENT
+		windowDef MMCModsMenus {
+			rect		22, 24, 275, 109
+
+			listDef MMCLoadList {
+				rect	        0, 0, 275, 109
+				foreColor	1, 1, 1, 1
+				bordercolor	0.3 ,0.52 ,0.5 ,0.5
+				textscale	0.22
+				listName	"modsList"
+				font	        "fonts/an"
+
+				onAction {
+					set "cmd" "play guisounds_click3" ;
+					resetTime "ModsMenuBtn1" "0" ;
+				}
+
+				onEnter {
+					set "cmd" "play guisounds_menuclickup" ; 
+					set "cmd" "loadMod" ;
+				}
+			}
+		}
+
+		//button 1
+		windowDef ModsMenuBtn1 {
+			rect		40, 136, 105, 28
+			text		"#str_04099" // Load
+			textscale	0.25
+			textalign	1
+			textaligny	4
+			forecolor	0.6, 1, 1, 1
+
+			onTime 0 {
+				if ( "gui::modsList_sel_0" >= 0 ) {
+					set "forecolor" "0.6 1 1 1" ;
+					set "ModsMenuBgBtn1LG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "ModsMenuBgBtn1MG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "ModsMenuBgBtn1RG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "noevents" "0"
+				} else {
+					set "forecolor" "1 1 1 0.5" ;
+					set "ModsMenuBgBtn1LG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "ModsMenuBgBtn1MG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "ModsMenuBgBtn1RG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "noevents" "1"
+				}
+			}
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+				transition "ModsMenuBgBtn1LG::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+				transition "ModsMenuBgBtn1MG::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+				transition "ModsMenuBgBtn1RG::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02189" ;
+				set "ToolTip2::text" "#str_02189" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+				transition "ModsMenuBgBtn1LG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+				transition "ModsMenuBgBtn1MG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+				transition "ModsMenuBgBtn1RG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ;
+			}
+			onActionRelease {
+				set	"cmd"	"loadMod" ;
+			}			
+		}
+//
+		//button 2
+		windowDef ModsMenuBtn2 {
+			rect		190, 136, 90, 28
+			text		"#str_04216" // Load
+			textscale	0.25
+			textalign	1
+			textaligny	4
+			forecolor	0.6, 1, 1, 1
+			float "anim" 0
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+				transition "ModsMenuBgBtn2LG::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+				transition "ModsMenuBgBtn2MG::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+				transition "ModsMenuBgBtn2RG::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02189" ;
+				set "ToolTip2::text" "#str_02189" ;
+				set "anim" "1" ;
+			}
+			onMouseExit {
+				if ("anim" == 1) { 
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "ModsMenuBgBtn2LG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					transition "ModsMenuBgBtn2MG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					transition "ModsMenuBgBtn2RG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+
+					resetTime "ToolTip2" "0" ;
+					set "anim" "0" ;
+				}
+
+			}
+	
+			onAction {
+				set "cmd" "play guisounds_menuclickdown" ; 
+				resetTime "AnimModsDown" "0" ;
+				set "desktop::selected" "0" ;
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "ModsMenuBgBtn2LG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					transition "ModsMenuBgBtn2MG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					transition "ModsMenuBgBtn2RG::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+
+					resetTime "ToolTip2" "0" ;
+					set "anim" "0" ;
+			}
+		}
+	}
+

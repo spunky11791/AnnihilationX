@@ -1,0 +1,41 @@
+player_drag {
+	minDistance	1
+	maxDistance	64
+	volume		5
+	looping
+
+	sound/ed/ambient/mono/ambient10_pulse.ogg
+}
+
+player_drag_hum {
+	minDistance 1
+	maxDistance 64
+	volume -22
+	looping
+
+	sound/xian/foley/rooms/generators/hum_03.ogg
+}
+
+player_startdrag {
+	minDistance 1
+	maxDistance 64
+	volume 5
+
+	sound/stingers/windrush.ogg
+}
+
+player_stopdrag {
+	minDistance 1
+	maxDistance 64
+	volume -5
+
+	sound/stingers/thundersting.ogg
+}
+
+gravity_reload {
+	minDistance 1
+	maxDistance 64
+	volume 1
+
+	sound/gg_reload.ogg
+}

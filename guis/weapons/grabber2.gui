@@ -1,0 +1,317 @@
+windowDef Desktop
+{
+	rect	0 ,0 ,640 ,480
+	matcolor	1,1,1,1
+	visible	1
+	float	"currentState"	-1
+	float	"lastState"	-1
+
+	onEvent {
+		//Scanning
+		if ("gui::grabber_state" == 0 && currentState != 0) {
+			//Update the state variables
+			resetTime "updateLastState" "0";
+			set "currentState" "0";
+			
+			//Display the corrent stuff
+			set "scan::visible" "1" ;
+			set "locked::visible" "0" ;
+			set "holding::visible" "0" ;
+			resetTime "scanBack" "0"; 
+			resetTime "scanText" "0"; 
+		}
+		
+		//Locked
+		if ("gui::grabber_state" == 1 && currentState != 1) {
+			//Update the state variables
+			resetTime "updateLastState" "0";
+			set "currentState" "1";
+			
+			//Display the corrent stuff
+			set "scan::visible" "0" ;
+			set "locked::visible" "1" ;
+			set "holding::visible" "0" ;
+			resetTime "lockedBack" "0"; 
+			resetTime "lockedText" "0";
+		}
+		
+		//Holding
+		if ("gui::grabber_state" == 2 && currentState != 2) {
+			//Update the state variables
+			resetTime "updateLastState" "0";
+			set "currentState" "2";
+			
+			//Display the corrent stuff
+			set "scan::visible" "0" ;
+			set "locked::visible" "0" ;
+			set "holding::visible" "1" ;
+			resetTime "holdingBack" "0";
+			resetTime "holdingText" "0";
+			resetTime "holdingBars" "0";
+		}
+	}
+
+	windowDef scan
+	{
+		rect	0, 0, 640, 480
+		visible	1
+		windowDef scanBack
+		{
+			rect	0 ,0 ,640 ,480
+			matcolor	.02, .67, .67, 1
+			background	"guis/assets/grabber/grabbergui1"
+			visible	1
+			notime	1
+
+			onTime 0 {
+				if ( "desktop::lastState" == 1 ) {
+					transition "matcolor" ".85 .59 0 1" ".02 .67 .67 1" "500";		
+				}
+				if ( "desktop::lastState" == 2 ) {
+					transition "matcolor" ".94 .21 .21 1" ".02 .67 .67 1" "500";		
+				}
+			}
+
+		}
+		windowDef scanText
+		{
+			rect	0,183,640,395
+			visible	1
+			forecolor	.02, .67, .67, 1
+			text	"#str_00100092"
+			textscale	1.7
+			textalign	1
+			textoffset	100
+
+			onTime 0 {
+				transition "forecolor" ".02 .67 .67 0" ".02 .67 .67 1" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".02 .67 .67 1" ".02 .67 .67 .3" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".02 .67 .67 .3" ".02 .67 .67 1" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+	}
+	windowDef locked
+	{
+		rect	0,0,640,480
+		visible	0
+		windowDef lockedBack
+		{
+			rect	0 ,0 ,640 ,480
+			matcolor	.85, .59, 0, 1
+			background	"guis/assets/grabber/grabbergui1a"
+			visible	1
+			notime	1
+
+			onTime 0 {
+				
+				
+				if ( "desktop::lastState" == 0 ) {
+					transition "matcolor" ".02 .67 .67 1" ".85 .59 0 1" "500";		
+				}
+				if ( "desktop::lastState" == 2 ) {
+					transition "matcolor" ".94 .21 .21 1" ".85 .59 0 1" "500";		
+				}
+			}
+
+		}
+		windowDef lockedSpin
+		{
+			rect	171,82,301,299
+			visible	1
+			background	"gui/weapons/grabber/grabber_lockspin"
+			matcolor	.85, .59, 0,1
+		}
+		windowDef lockedText
+		{
+			rect	0,183,640,297
+			visible	1
+			forecolor	.85, .59, 0,1
+			text	"#str_00100093"
+			textscale	1.7
+			textalign	1
+			notime	1
+
+			onTime 0 {
+				transition "forecolor" ".85 .59 0 0" ".85 .59 0 1" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".85 .59 0 1" ".85 .59 0 .3" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".85 .59 0 .3" ".85 .59 0 1" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+	}
+	windowDef holding
+	{
+		rect	0,0,640,480
+		visible	0
+		windowDef holdingBack
+		{
+			rect	0 ,0 ,640 ,480
+			matcolor	".85 .59 0 1" ".94 .21 .21 1" "500";		
+\n					}
+\n				}		
+\n			}
+			background	"guis/assets/grabber/grabbergui1b"
+			visible	1
+			notime	1
+			if	(
+			desktop::lastState	==
+			1	)
+			{	transition
+
+			onTime 0 {
+				transition "matcolor" ".85 .59 0 1" ".94 .21 .21 1" "500";	
+				
+				notime 1
+				onTime 0 {
+					if ( "desktop::lastState" == 0 ) {
+						transition "matcolor" ".02 .67 .67 1" ".94 .21 .21 1" "500";		
+					}
+
+		}
+		windowDef holdingBackLogo
+		{
+			rect	0 ,0 ,640 ,480
+			matcolor	.94, .21, .21, 1
+			background	"guis/assets/grabber/grabbergui1_locked1e"
+			visible	1
+		}
+		windowDef holdingBars
+		{
+			rect	0,0,640,480
+			visible	1
+			notime	1
+
+			onTime 0 {
+				
+				/*set "holdingBar1::matcolor" ".94 .21 .21 1";
+				set "holdingBar2::matcolor" ".94 .21 .21 1";
+				set "holdingBar3::matcolor" ".94 .21 .21 1";
+				set "holdingBar4::matcolor" ".94 .21 .21 1";*/
+				
+				set "holdingBar1::matcolor" ".02 .67 .67 1";
+				set "holdingBar2::matcolor" ".02 .67 .67 1";
+				set "holdingBar3::matcolor" ".02 .67 .67 1";
+				set "holdingBar4::matcolor" ".02 .67 .67 1";
+				set "holdingBackLogo::matcolor" ".02 .67 .67 1";
+				
+				transition "holdingBar1::matcolor" ".02 .67 .67 1" ".02 .67 .67 0" "750";
+			}
+
+			onTime 750 {
+				set "holdingBar2::matcolor" ".02 .67 .67 1";
+				set "holdingBar3::matcolor" ".02 .67 .67 1";
+				set "holdingBar4::matcolor" ".02 .67 .67 1";
+				set "holdingBackLogo::matcolor" ".02 .67 .67 1";
+				
+				transition "holdingBar2::matcolor" ".02 .67 .67 1" ".02 .67 .67 0" "750";
+			}
+
+			onTime 1500 {
+				
+				set "holdingBar3::matcolor" ".85 .59 0 1";
+				set "holdingBar4::matcolor" ".85 .59 0 1";
+				set "holdingBackLogo::matcolor" ".85 .59 0 1";
+				
+				transition "holdingBar3::matcolor" ".85 .59 0 1" ".85 .59 0 0" "750";
+			}
+
+			onTime 2250 {
+				set "holdingBar4::matcolor" ".94 .21 .21 1";
+				set "holdingBackLogo::matcolor" ".94 .21 .21 1";
+				
+				transition "holdingBar4::matcolor" ".94 .21 .21 1" ".94 .21 .21 0" "750";
+			}
+
+			windowDef holdingBar1
+			{
+				rect	0,0,640,480
+				visible	1
+				background	"guis/assets/grabber/grabbergui1_locked1d"
+			}
+			windowDef holdingBar2
+			{
+				rect	0,0,640,480
+				visible	1
+				background	"guis/assets/grabber/grabbergui1_locked1c"
+			}
+			windowDef holdingBar3
+			{
+				rect	0,0,640,480
+				visible	1
+				background	"guis/assets/grabber/grabbergui1_locked1b"
+			}
+			windowDef holdingBar4
+			{
+				rect	0,0,640,480
+				visible	1
+				background	"guis/assets/grabber/grabbergui1_locked1a"
+			}
+		}
+		windowDef holdingText
+		{
+			rect	0,183,640,297
+			visible	1
+			forecolor	.94, .21, .21, 1
+			text	"#str_00100094"
+			textscale	1.7
+			textalign	1
+
+			onTime 0 {
+				transition "forecolor" ".94 .21 .21 0" ".94 .21 .21 1" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".94 .21 .21 1" ".94 .21 .21 .3" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".94 .21 .21 .3" ".94 .21 .21 1" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+	}
+	windowDef updateLastState
+	{
+		rect	0,0,0,0
+		visible	0
+		notime	1
+
+		onTime 0 {
+			if("desktop::currentState" == 0) {
+				set "desktop::lastState" "0";
+			}
+			if("desktop::currentState" == 1) {
+				set "desktop::lastState" "1";
+			}
+			if("desktop::currentState" == 2) {
+				set "desktop::lastState" "2";
+			}
+		}
+
+	}
+}

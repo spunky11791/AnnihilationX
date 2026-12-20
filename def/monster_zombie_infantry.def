@@ -1,0 +1,61 @@
+model monster_zombie_marine_helmet {
+	inherit							model_monster_zombie
+	mesh							models/md5/chars/marine.md5mesh
+
+	channel torso					( *Waist )
+	channel legs					( origin Body Body2 *Hips -*Waist )
+	skin							skins/characters/npcs/bloody_marine_body.skin
+}
+
+entityDef monster_zombie_infantry {
+	"inherit"						"monster_zombie_base"
+	"model"							"monster_zombie_marine_helmet"
+	"skin"							"skins/characters/npcs/bloody_marine_body.skin"
+	"health"						"160"
+	"def_head"						"head_marine_helmet"
+	"head_joint"					"Shoulders"
+	"mw_flash"						"1"			// ¿ can use flashlight ?
+}
+
+entityDef monster_zombie_infantry_asian {
+	"inherit"						"monster_zombie_infantry"
+	"model"							"monster_zombie_marine_helmet"
+	"skin"							"skins/characters/npcs/bloody_marine_body.skin"
+	"health"						"130"
+	"def_head"						"asian_zombhead"
+	"head_joint"					"Shoulders"
+	"mw_flash"						"1"			// ¿ can use flashlight ?
+}
+
+entityDef monster_zombie_infantry_stumpy {
+	"inherit"						"monster_zombie_infantry"
+	"model"							"monster_zombie_marine_helmet"
+	"skin"							"skins/characters/npcs/bloody_marine_body.skin"
+	"health"						"110"
+	"def_head"						"head_stump"
+	"head_joint"					"Shoulders"
+	"mw_flash"						"1"			// ¿ can use flashlight ?
+	"gib"					"0"	// dfm
+}
+
+entityDef monster_zombie_infantry_skull {
+	"inherit"						"monster_zombie_infantry"
+	"model"							"monster_zombie_marine_helmet"
+	"skin"							"skins/characters/npcs/bloody_marine_body.skin"
+	"health"						"100"
+	"def_head"						"head_skull"
+	"head_joint"					"Shoulders"
+	"mw_flash"						"1"			// ¿ can use flashlight ?
+	"gib"					"0"	// dfm
+}
+
+entityDef monster_zombie_infantry_nohead {
+	"inherit"						"monster_zombie_infantry"
+	"model"							"monster_zombie_marine_helmet"
+	"skin"							"skins/characters/npcs/bloody_marine_body.skin"
+	"health"						"100"
+	"def_head"						""
+	"head_joint"					"Shoulders"
+	"mw_flash"						"1"			// ¿ can use flashlight ?
+	"gib"					"0"	// dfm
+}

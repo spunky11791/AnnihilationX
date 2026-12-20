@@ -1,0 +1,566 @@
+//=======
+// PLAYER
+//=======
+
+player_climb_ladder { //LOWERED VOLUME
+	minDistance 1
+	maxDistance 20
+	volume -9 //D=-4
+	no_dups
+	sound/player/ladder/step_ladder_01.wav
+	sound/player/ladder/step_ladder_02.wav
+	sound/player/ladder/step_ladder_03.wav
+	sound/player/ladder/step_ladder_04.wav
+	sound/player/ladder/step_ladder_05.wav
+}
+
+player_sounds_footstep { //LOWERED VOLUME
+	minDistance 1
+	maxDistance 30
+	volume -4 //D=-1
+	no_dups
+	sound/ed/player/steps/step01.wav
+	sound/ed/player/steps/step02.wav
+	sound/ed/player/steps/step03.wav
+	sound/ed/player/steps/step10.wav
+}
+
+player_fuck { //NEW SOUND (FOR USE WITH SILLYSTUFF.PK4)
+	minDistance 1
+	maxDistance 15
+	volume 7
+	sound/player/fuck.wav
+}
+
+player_toonga { //NEW SOUND (FOR USE WITH SILLYSTUFF.PK4)
+	minDistance 1
+	maxDistance 15
+	volume -3
+	sound/player/toonga.wav
+}
+
+player_quah { //NEW SOUND (FOR USE WITH SILLYSTUFF.PK4)
+	minDistance 1
+	maxDistance 15
+	volume -3
+	sound/player/quah.wav
+}
+
+player_ninjasqueel { //NEW SOUND (FOR USE WITH SILLYSTUFF.PK4)
+	minDistance 1
+	maxDistance 15
+	volume -3
+	sound/player/ninjasqueel.wav
+}
+
+
+
+//=======
+// PISTOL
+//=======
+
+bullet_impact_flesh {
+	minDistance	1
+	maxDistance	20
+	volume		0
+	sound/weapons/impacts/bullet_flesh/fleshimpact_07.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_08.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_09.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_10.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_11.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_12.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_13.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_14.wav
+}
+
+
+
+//========
+// SHOTGUN
+//========
+
+shotgun_impact_flesh { //NEW SOUND
+	minDistance	1
+	maxDistance	10
+	volume		0
+	sound/weapons/impacts/sg_flesh/sg_flesh_01.wav
+	sound/weapons/impacts/sg_flesh/sg_flesh_02.wav
+	sound/weapons/impacts/sg_flesh/sg_flesh_03.wav
+	sound/weapons/impacts/sg_flesh/sg_flesh_04.wav
+}
+
+player_shotgun_fire { //ADDED SHAKES
+	minDistance	10
+	maxDistance	30
+	volume		9
+	shakes		0.1 //D=unused (new line)
+	sound/weapons/shotgun/wetfire.wav
+	sound/weapons/shotgun/wetfire3.wav
+	sound/weapons/shotgun/wetfire5.wav
+}
+
+
+
+//===========
+// MACHINEGUN
+//===========
+
+player_machinegun_fire { //ADDED SHAKES
+	minDistance	5
+	maxDistance	30
+	volume		14
+	shakes		0.1 //D=unused (new line)
+
+//	sound/ed/machinegun/fire1e.wav
+//	sound/ed/machinegun/fire2e.wav
+//	sound/ed/machinegun/fire3e.wav
+	//sound/ed/machinegun/fire4e.wav
+
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_1v2.wav
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_2v2.wav
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_3v2.wav
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_4v2.wav
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_5v2.wav
+}
+
+player_machinegun_empty {
+	minDistance	10
+	maxDistance	30
+	volume		0
+//R	sound/weapons/machinegun/dryfire/mgdf_01.wav
+//R	sound/weapons/machinegun/dryfire/mgdf_02.wav
+//R	sound/weapons/machinegun/dryfire/mgdf_03.wav
+	sound/weapons/machinegun/mg_mech_01.wav
+	sound/weapons/machinegun/mg_mech_02.wav
+	sound/weapons/machinegun/mg_mech_03.wav
+}
+
+
+
+//=========
+// CHAINGUN
+//=========
+
+player_chaingun_fire { //ADDED SHAKES
+	minDistance	5
+	maxDistance	30
+	volume		3
+	shakes		1.0 //D=unused (new line)
+	unclamped
+
+	sound/ed/chaingun/fire1.wav
+	sound/ed/chaingun/fire2.wav
+	sound/ed/chaingun/fire3.wav
+	sound/ed/chaingun/fire4.wav
+
+	//sound/dane/Chain_Gun_Shot_V3/CHAINGUN_SHOT_1v3.wav
+	//sound/dane/Chain_Gun_Shot_V3/CHAINGUN_SHOT_2v3.wav
+	//sound/dane/Chain_Gun_Shot_V3/CHAINGUN_SHOT_3v3.wav
+	//sound/dane/Chain_Gun_Shot_V3/CHAINGUN_SHOT_4v3.wav
+}
+
+chaingun_impact_flesh {
+	minDistance	1
+	maxDistance	25
+	volume		0
+	sound/weapons/impacts/bullet_flesh/fleshimpact_01.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_01h.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_02.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_02h.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_03.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_03h.wav
+}
+
+
+
+//==========
+// PLASMAGUN
+//==========
+
+plasma_fire { //ADDED SHAKES
+	minDistance	3
+	maxDistance	30
+	volume		5
+	shakes		0.1 //D=unused (new line)
+	sound/ed/plasma/2plasma_fire1.wav
+	sound/ed/plasma/2plasma_fire3.wav
+	sound/ed/plasma/2plasma_fire6.wav
+}
+
+
+
+//===============
+// ROCKETLAUNCHER
+//===============
+
+player_rocketlauncher_empty { //NEW SOUND
+	minDistance	1
+	maxDistance	2
+	volume		0
+	sound/IDO_sounds/rocketlauncher_click.ogg
+	//sound/weapons/machinegun/dryfire/mgdf_01.wav
+}
+
+
+
+//====
+// BFG
+//====
+
+player_bfg_explode {
+	minDistance	10
+	maxDistance	45
+	volume		4
+	unclamped
+	shakes		0.5
+	sound/ed/bfg/bfg_explode1.wav
+}
+
+player_bfg_2explode { //BOOSTED SHAKES
+	minDistance	10
+	maxDistance	45
+	volume		4
+	unclamped
+	shakes		1.0 //D=0.3
+	sound/ed/bfg/bfg_explode2.wav
+}
+
+player_bfg_3explode { //BOOSTED SHAKES
+	minDistance	10
+	maxDistance	45
+	volume		4
+	unclamped
+	shakes		1.5 //D=0.5
+	sound/ed/bfg/bfg_explode3.wav
+}
+
+player_bfg_4explode { //BOOSTED SHAKES
+	minDistance	10
+	maxDistance	45
+	volume		4
+	unclamped
+	shakes		2.0 //D=0.8
+	sound/ed/bfg/bfg_explode4.wav
+}
+
+player_bfg_fartsound { //NEW SOUND
+	minDistance	5
+	maxDistance	30
+	volume		-5
+	sound/ambient/steam/1shot_steamblast_04.wav
+}
+
+
+
+//=========
+// CHAINSAW
+//=========
+
+player_chainsaw_attack { //ADDED SHAKES
+	minDistance	1
+	maxDistance	25
+	volume		0
+	shakes		0.2 //D=unused
+	looping
+	sound/ed/chainsaw/attack.wav
+}
+
+player_chainsaw_stopAttack { //DECREASED VOLUME
+	minDistance	1
+	maxDistance	25
+	volume		-5 //D=-2
+	sound/ed/chainsaw/stop_attack.wav
+}
+
+player_chainsaw_idle { //DECREASED VOLUME
+	minDistance	5
+	maxDistance	25
+	volume		-8 //D=-3
+	looping
+	sound/ed/chainsaw/idle.wav
+}
+
+player_chainsaw_putaway { //DECREASED VOLUME
+	minDistance	1
+	maxDistance	25
+	volume		-5 //D=0
+	sound/ed/chainsaw/put_away.wav
+}
+
+
+
+//=================
+// SEMI-AUTO CLICKS
+//=================
+
+flashlight_click { //NEW SOUND
+	minDistance	1
+	maxDistance	2
+	volume		0
+	sound/items/light_off.ogg
+}
+
+player_pistol_click { //NEW SOUND
+	minDistance	1
+	maxDistance	2
+	volume		0
+	sound/weapons/pistol/pistol_click.wav
+}
+
+player_rocketlauncher_click { //NEW SOUND
+	minDistance	1
+	maxDistance	2
+	volume		-5
+	sound/weapons/rocketlauncher/rocketlauncher_click.wav
+}
+
+
+
+//==========
+// LEFTOVERS
+//==========
+
+flashlight_raise {
+	minDistance	5
+	maxDistance	30
+	volume		0
+//R	sound/weapons/fists/raise_fists_01.wav
+	sound/items/flashlight_pickup.wav
+}
+
+
+
+//=============
+// ZSEC WEAPONS
+//=============
+
+monster_pistol_fire {
+	minDistance	5
+	maxDistance	30
+	volume		4		// 8
+
+	sound/weapons/pistol/fire/pfire_01.wav
+	sound/weapons/pistol/fire/pfire_02.wav
+	sound/weapons/pistol/fire/pfire_03.wav
+
+	//sound/weapons/pistol/pistol_shot.ogg
+
+	//sound/weapons/pistol/pistol_shot_02a.wav
+	//sound/weapons/pistol/pistol_shot_03a.wav
+	//sound/weapons/pistol/pistol_shot_04a.wav
+	//sound/weapons/pistol/pistol_shot_05a.wav
+}
+
+monster_shotgun_fire {
+	minDistance	2
+	maxDistance	30
+	volume		3
+//R	sound/weapons/shotgun/fire/sgfire_01.wav
+//R	sound/weapons/shotgun/fire/sgfire_02.wav
+//R	sound/weapons/shotgun/fire/sgfire_03.wav
+	sound/weapons/shotgun/wetfire.wav
+	sound/weapons/shotgun/wetfire3.wav
+	sound/weapons/shotgun/wetfire5.wav
+}
+
+monster_machinegun_fire {
+	minDistance	2
+	maxDistance	30
+	volume		9 //D=3
+
+//	sound/ed/machinegun/fire1e.wav
+//	sound/ed/machinegun/fire2e.wav
+//	sound/ed/machinegun/fire3e.wav
+	//sound/ed/machinegun/fire4e.wav
+
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_1v2.wav
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_2v2.wav
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_3v2.wav
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_4v2.wav
+	sound/dane/Machine_Gun_Shot_V2/MACHGUN_SHOT_5v2.wav
+}
+
+monster_zombie_commando_cgun_fire {
+	minDistance	2
+	maxDistance	45
+	volume		3
+
+	sound/ed/chaingun/fire1.wav
+	sound/ed/chaingun/fire2.wav
+	sound/ed/chaingun/fire3.wav
+	sound/ed/chaingun/fire4.wav
+
+	//sound/dane/Chain_Gun_Shot_V3/CHAINGUN_SHOT_1v3.wav
+	//sound/dane/Chain_Gun_Shot_V3/CHAINGUN_SHOT_2v3.wav
+	//sound/dane/Chain_Gun_Shot_V3/CHAINGUN_SHOT_3v3.wav
+	//sound/dane/Chain_Gun_Shot_V3/CHAINGUN_SHOT_4v3.wav
+}
+
+monster_zombie_commando_winddown {
+	minDistance	1
+	maxDistance	45
+	volume		-2
+//R	sound/weapons/cgun/wind_down.wav
+	sound/weapons/chaingun/cg_winddown_mix_01.wav
+}
+
+monster_zombie_commando_windup {
+	minDistance	1
+	maxDistance	45
+	volume		-7
+//R	sound/weapons/cgun/wind_up.wav
+	sound/weapons/chaingun/cg_windup_mix_01.wav
+}
+
+
+
+//=========
+// MONSTERS
+//=========
+
+monster_zombie_security_footstep {
+	minDistance	5
+	maxDistance	35
+	volume		-7 //D=-2
+	plain
+	no_dups
+	sound/ed/zombie_pistol/step1.wav
+	sound/ed/zombie_pistol/step2.wav
+	sound/ed/zombie_pistol/step3.wav
+	sound/ed/zombie_pistol/step4.wav
+}
+
+monster_demon_hellknight_melee_1 {
+	minDistance	10
+	maxDistance	45
+	volume		4
+	unclamped
+	no_dups
+	sound/xian/monsters/punch/whoosh_01_l.wav
+	sound/xian/monsters/punch/whoosh_02_l.wav
+	sound/xian/monsters/punch/whoosh_03_l.wav
+	sound/xian/monsters/punch/whoosh_04_l.wav
+}
+
+
+
+//========
+// MUSICAL
+//========
+
+guisounds_menu {
+	volume 0
+	sound/musical/d3theme.wav
+}
+
+//================================================================================
+
+//NEW SOUNDS FOR INFERNAL DEATH ORGY
+
+casings_large_mix {
+	minDistance	1
+	maxDistance	15
+	volume		5
+	no_dups
+	sound/weapons/casings/small_conc_02.wav
+	sound/weapons/casings/small_lino_02.wav
+	sound/weapons/casings/small_single_conc_03.wav
+	sound/weapons/casings/small_metal_02.wav
+}
+
+chaingun_impact_flesh {
+	minDistance	1
+	maxDistance	25
+	volume		8
+	sound/weapons/impacts/bullet_flesh/fleshimpact_01.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_02.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_03.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_04.wav
+	sound/weapons/impacts/bullet_flesh/fleshimpact_06.wav
+}
+
+player_bfg_fartsound {
+	minDistance	5
+	maxDistance	30
+	volume		-5
+	sound/ambient/steam/1shot_steamblast_04.wav
+}
+
+rocket_impact_flesh {
+	minDistance	1
+	maxDistance	25
+	volume		15
+	sound/IDO_sounds/rocketflesh.wav
+}
+
+player_rocketlauncher_empty {
+	minDistance	1
+	maxDistance	20
+	volume		0
+	sound/IDO_sounds/rldf_01.wav
+}
+
+player_rocketlauncher_click {
+	minDistance	1
+	maxDistance	20
+	volume		-5
+	sound/IDO_sounds/rocketlauncher_click.wav
+}
+
+hardwhoosh {
+	minDistance	10
+	maxDistance	35
+	volume		14
+	unclamped
+	no_dups
+	sound/IDO_sounds/hardwhoosh_01.wav
+	sound/IDO_sounds/hardwhoosh_02.wav
+	sound/IDO_sounds/hardwhoosh_03.wav
+	sound/IDO_sounds/hardwhoosh_04.wav
+}
+
+juicy_claw {
+	minDistance	2
+	maxDistance	25
+	volume		10
+	sound/IDO_sounds/juicy_claw.wav
+}
+
+juicy_bite {
+	minDistance	2
+	maxDistance	25
+	volume		10
+	sound/IDO_sounds/juicy_bite.wav
+}
+
+big_juicy_bite {
+	minDistance	2
+	maxDistance	25
+	volume		10
+	sound/IDO_sounds/big_juicy_bite.wav
+}
+
+mp_playerdeath {
+	minDistance	10
+	maxDistance	30
+	volume		0
+	sound/IDO_sounds/mpdeath_01.wav
+	sound/IDO_sounds/mpdeath_02.wav
+	sound/IDO_sounds/mpdeath_03.wav
+	sound/IDO_sounds/mpdeath_04.wav
+}
+
+melee_impact_glass {
+	minDistance	3
+	maxDistance	25
+	volume		3
+	unclamped
+	minSamples	4
+
+	sound/ed/glass/bullet_glass_nobreak_impact1.wav
+	sound/ed/glass/bullet_glass_nobreak_impact2.wav
+	sound/impact/glass/1shot_glassbreak_06.ogg
+	sound/ed/glass/bullet_glass_nobreak_impact3.wav
+	sound/ed/glass/bullet_glass_nobreak_impact4.wav
+	sound/impact/glass/1shot_glassbreak_06.ogg
+}

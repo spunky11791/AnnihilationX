@@ -1,0 +1,674 @@
+/***********************************************************************
+
+monster_demon_vulgar.script
+
+monster_demon_vulgar								- d3 base only -
+
+***********************************************************************/
+
+#define VULGAR_RUNDISTANCE			125			// was 192
+#define VULGAR_WALKTURN				65
+#define VULGAR_ATTACK_RATE			0.5			// was 1.33
+#define VULGAR_DODGE_RATE			0.5			// was 1
+#define VULGAR_LEAP_RATE			2			// was 8
+#define VULGAR_MELEE_LEAP_PAUSE		0.25		// was 1.5
+#define VULGAR_LEAP_SPEED			400			//700 was 650
+#define VULGAR_LEAP_MAXHEIGHT		256			//128 was 48
+#define VULGAR_LEAP_RANGE_MIN		150			// was 200
+#define VULGAR_LEAP_RANGE_MAX		480			// was 480
+#define	VULGAR_PAIN_DELAY			0.25
+#define VULGAR_NOFOVTIME			2.0			// was 4
+
+// anim blend times
+#define	VULGAR_PAIN_TO_IDLE			8
+#define VULGAR_PAIN_TO_PAIN			4
+#define	VULGAR_MELEE_TO_IDLE		4
+#define VULGAR_RANGE_TO_IDLE		4
+#define VULGAR_LEAP_TO_IDLE			4
+#define VULGAR_DODGE_LEFT_TO_IDLE	4
+#define	VULGAR_DODGE_RIGHT_TO_IDLE	4
+#define VULGAR_IDLE_TO_PAIN			4
+#define VULGAR_IDLE_TO_WALK			4
+#define VULGAR_IDLE_TO_RUN			4
+#define VULGAR_WALK_TO_RUN			4
+#define VULGAR_WALK_TO_DODGE_LEFT	4
+#define VULGAR_WALK_TO_DODGE_RIGHT	4
+#define VULGAR_WALK_TO_IDLE			4
+#define VULGAR_WALK_TO_RANGEATTACK	6
+#define VULGAR_WALK_TO_LEAP			4
+#define VULGAR_WALK_TO_MELEE		4
+#define VULGAR_RUN_TO_WALK			4
+#define VULGAR_RUN_TO_IDLE			4
+#define VULGAR_TURRET_TO_IDLE		4
+
+#define VULGAR_CHANCE			0.45	// was 0.45
+
+object monster_demon_vulgar : monster_base {
+	float		nextDodge;
+	float		nextAttack;
+	float		nextLeap;
+	float		nextMelee;
+	float		nextNoFOVAttack;	// dfm
+	vector		jumpVelocity;
+	entity		combat_node;
+	string		range_attack_anim;
+
+	// States
+	void		state_Begin();
+	void		state_Idle();
+
+	// attacks
+	float		check_attacks();
+	void		do_attack( float attack_flags );
+	void		combat_range();
+	void		combat_leap();
+	void		combat_melee();
+	void		combat_dodge_left();
+	void		combat_dodge_right();
+
+	void		init();
+	void		path_jump();
+
+	// torso anim states
+	void		Torso_Idle();
+	void		Torso_Pain();
+	void		Torso_MeleeAttack();
+	void		Torso_RangeAttack();
+	void		Torso_TurretAttack();
+	void		Torso_LeapAttack();
+
+	// legs anim states
+	void		Legs_Idle();
+	void		Legs_Walk();
+	void		Legs_Run();
+	void		Legs_DodgeLeft();
+	void		Legs_DodgeRight();
+
+	void		e2_bumplight();		// Dafama
+};
+
+void monster_demon_vulgar::e2_bumplight() {
+	sys.print( "Swinglight!" );
+	sys.trigger( $vulg_bumplight );
+	sys.trigger( $vulg_bumpspeaker );
+}
+
+/***********************************************************************
+
+	Torso animation control
+
+***********************************************************************/
+
+void monster_demon_vulgar::Torso_Idle() {
+	idleAnim( ANIMCHANNEL_TORSO, "idle" );
+
+	eachFrame {
+		if ( AI_PAIN || !AI_ONGROUND ) { stopMove(); animState( ANIMCHANNEL_TORSO, "Torso_Pain", VULGAR_IDLE_TO_PAIN ); }
+	}
+}
+
+void monster_demon_vulgar::Torso_Pain() {
+	string animname;
+	float nextpain;
+	float currenttime;
+
+	animname = getPainAnim();
+	playAnim( ANIMCHANNEL_TORSO, animname );
+
+	nextpain = sys.getTime() + VULGAR_PAIN_DELAY;
+
+	while( !animDone( ANIMCHANNEL_TORSO, VULGAR_PAIN_TO_IDLE ) ) {
+		if ( AI_PAIN ) {
+			currenttime = sys.getTime();
+			if ( currenttime > nextpain ) {
+				animState( ANIMCHANNEL_TORSO, "Torso_Pain", VULGAR_PAIN_TO_PAIN );
+			}
+		}
+		waitFrame();
+	}
+
+	finishAction( "pain" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", VULGAR_PAIN_TO_IDLE );
+}
+
+void monster_demon_vulgar::Torso_MeleeAttack() {
+	playAnim( ANIMCHANNEL_TORSO, "melee_attack" );
+
+	while( !animDone( ANIMCHANNEL_TORSO, VULGAR_MELEE_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	finishAction( "melee_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", VULGAR_MELEE_TO_IDLE );
+}
+
+void monster_demon_vulgar::Torso_RangeAttack() {
+	//string anim;
+
+	//disablePain();
+	faceEnemy();
+
+	playAnim( ANIMCHANNEL_TORSO, range_attack_anim );
+	while( !animDone( ANIMCHANNEL_TORSO, VULGAR_RANGE_TO_IDLE ) ) {
+		//lookAtEnemy( 1 );				// dfm
+		lookAt( getEnemy(), 1 );
+		waitFrame();
+	}
+
+	allowMovement( true );
+	finishAction( "range_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", VULGAR_RANGE_TO_IDLE );
+}
+
+void monster_demon_vulgar::Torso_TurretAttack() {
+	allowMovement( false );
+	//disablePain();
+	faceEnemy();
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, VULGAR_TURRET_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	finishAction( "turret_attack" );
+	allowMovement( true );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void monster_demon_vulgar::Torso_LeapAttack() {
+	overrideAnim( ANIMCHANNEL_LEGS );
+	//disablePain();
+	faceEnemy();
+	playAnim( ANIMCHANNEL_TORSO, "jump_start" );
+	while( !animDone( ANIMCHANNEL_TORSO, VULGAR_LEAP_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	setBlendFrames( ANIMCHANNEL_TORSO, 2 );		// dfm added
+	attackBegin( "melee_vulgarLeapAttack" );
+	setLinearVelocity( jumpVelocity );
+
+	playCycle( ANIMCHANNEL_TORSO, "jump_loop" );
+	do {
+		waitFrame();
+	} while( !AI_ONGROUND );
+
+	attackEnd();
+	faceEnemy();	// dfm
+	playAnim( ANIMCHANNEL_TORSO, "jump_end" );
+	while( !animDone( ANIMCHANNEL_TORSO, VULGAR_LEAP_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	finishAction( "leap_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", VULGAR_LEAP_TO_IDLE );
+}
+
+/***********************************************************************
+
+	Legs animation control
+
+***********************************************************************/
+
+void monster_demon_vulgar::Legs_Idle() {
+	idleAnim( ANIMCHANNEL_LEGS, "idle" );
+
+	eachFrame {
+		if ( getEnemy() ) {
+			if ( AI_FORWARD && AI_ONGROUND ) { run = true; } else { run = false; }	// dfm
+		} else {
+			run = false;
+		}
+
+		if ( run && AI_FORWARD && AI_ONGROUND )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", VULGAR_IDLE_TO_RUN ); }
+		if ( AI_FORWARD && AI_ONGROUND && !run )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", VULGAR_IDLE_TO_WALK ); }
+	}
+}
+
+void monster_demon_vulgar::Legs_Walk() {
+	playCycle( ANIMCHANNEL_LEGS, "walk" );
+
+	eachFrame {
+		if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", VULGAR_WALK_TO_RUN ); }
+		if ( !AI_FORWARD || !AI_ONGROUND )		{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", VULGAR_WALK_TO_IDLE ); }
+	}
+}
+
+void monster_demon_vulgar::Legs_Run() {
+	playCycle( ANIMCHANNEL_LEGS, "run" );
+
+	eachFrame {
+		if ( !run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", VULGAR_RUN_TO_WALK ); }
+		if ( !AI_FORWARD || !AI_ONGROUND )		{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", VULGAR_RUN_TO_IDLE ); }
+	}
+}
+
+void monster_demon_vulgar::Legs_DodgeLeft() {
+	playAnim( ANIMCHANNEL_LEGS, "evade_left" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, VULGAR_DODGE_LEFT_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	finishAction( "strafe" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", VULGAR_DODGE_LEFT_TO_IDLE );
+}
+
+void monster_demon_vulgar::Legs_DodgeRight() {
+	playAnim( ANIMCHANNEL_LEGS, "evade_right" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, VULGAR_DODGE_RIGHT_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	finishAction( "strafe" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", VULGAR_DODGE_RIGHT_TO_IDLE );
+}
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_vulgar::init
+=====================
+*/
+void monster_demon_vulgar::init() {
+	run_distance	= VULGAR_RUNDISTANCE;
+	walk_turn		= VULGAR_WALKTURN;
+
+	setState( "state_Begin" );
+}
+
+/***********************************************************************
+
+	States
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_vulgar::state_Begin
+=====================
+*/
+void monster_demon_vulgar::state_Begin() {
+	float		demontospawn;									//pbmax start
+	float		teleport_type;
+	entity		new_vulgar;
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 0 );
+
+	teleport_type = getIntKey( "teleport" );
+
+	if ( ( teleport_type > 0 ) && ( sys.random(1) < VULGAR_CHANCE ) && sys.strLeft( getKey("name"), 17 ) == "monster_demon_imp" && sys.strLeft( getKey("classname"), 17 ) == "monster_demon_imp" ) {
+		hide();
+		waitUntil( AI_ACTIVATED );
+		waitUntil( canBecomeSolid() || AI_ONGROUND );
+		becomeSolid();
+		setMoveType( MOVETYPE_STATIC );
+		setNeverDormant( true );
+		trigger_wakeup_targets();
+
+		demontospawn = sys.random(1);		// random number to select the new monster that replace the Imp !
+
+		if (demontospawn < 0.55) {
+			teleport_type = 1;
+			startFx( getKey( "fx_teleport_vulgar" ) );
+			wait( 1.6 );
+		} else {
+			if ( teleport_type == 1 ) {
+				startFx( getKey( "fx_teleport1" ) );
+				wait( 1.6 );
+			} else if ( teleport_type == 2 ) {
+				startFx( getKey( "fx_teleport2" ) );
+				wait( 2.6 );
+			} else if ( teleport_type == 3 ) {
+				startFx( getKey( "fx_teleport3" ) );
+				wait( 3.6 );
+			} else {
+				startFx( getKey( "fx_teleport" ) );
+				wait( 0.6 );
+			}
+		}
+
+		if (demontospawn < 0.40) {
+			new_vulgar = sys.spawn( "monster_demon_vulgar" );
+		} else if (demontospawn < 0.50) {
+			new_vulgar = sys.spawn( "monster_demon_vulgar2" );
+		} else if (demontospawn < 0.60) {
+			new_vulgar = sys.spawn( "monster_demon_phoenix" );
+		} else if (demontospawn < 0.70) {
+			new_vulgar = sys.spawn( "monster_demon_vulgarbranded" );
+		} else if (demontospawn < 0.75) {
+			new_vulgar = sys.spawn( "monster_demon_imp2" );
+		} else if (demontospawn < 0.80) {
+			new_vulgar = sys.spawn( "monster_demon_imp2_crawler" );
+		} else if (demontospawn < 0.83) {
+			new_vulgar = sys.spawn( "monster_demon_impling" );
+		} else if (demontospawn < 0.85) {
+			new_vulgar = sys.spawn( "monster_demon_impling_crawler" );
+		} else if (demontospawn < 0.87) {
+			new_vulgar = sys.spawn( "monster_demon_implord" );
+		} else if (demontospawn < 0.90) {
+			new_vulgar = sys.spawn( "monster_demon_implord_crawler" );
+		} else if (demontospawn < 0.93) {
+			new_vulgar = sys.spawn( "monster_demon_impbranded" );
+		} else if (demontospawn < 0.95) {
+			new_vulgar = sys.spawn( "monster_demon_impbranded_crawler" );
+		} else if (demontospawn < 0.96) {
+			new_vulgar = sys.spawn( "monster_demon_wraith" );
+		} else if (demontospawn < 0.97) {
+			new_vulgar = sys.spawn( "monster_demon_maggot" );
+		} else {
+			new_vulgar = sys.spawn( "monster_demon_pinky" );
+		}
+
+		new_vulgar.setWorldOrigin( self.getWorldOrigin() );
+		new_vulgar.turnTo( self.getCurrentYaw() );
+		//new_vulgar.setEnemy($player1);
+		new_vulgar.setEnemy(getEnemy());
+		new_vulgar.locateEnemy();
+		new_vulgar.faceEnemy();
+		new_vulgar.turnToEntity(getEnemy());
+		new_vulgar.moveToEnemy();								// added by DFM
+		if ( !getEnemy() ) { new_vulgar.moveToCover(); }
+
+		//sys.wait( sys.random(3) + 3 );
+		kill();	//how can i remove death sounds?!?!?!? I have to use kill(), because if i don't useit then the monster do not make triggering !!! (Do NOT use remove() !!!)
+		waitFrame();
+	} else {
+		monster_begin();
+	}															//pbmax end
+
+	setMoveType( MOVETYPE_ANIM );
+	setState( "state_Idle" );
+}
+
+/*
+=====================
+monster_demon_vulgar::state_Idle
+=====================
+*/
+void monster_demon_vulgar::state_Idle() {
+	wait_for_enemy();
+
+	nextLeap		= RandomTime( VULGAR_LEAP_RATE );
+	nextAttack		= RandomTime( VULGAR_ATTACK_RATE );			// DFM
+	nextMelee		= RandomTime( VULGAR_MELEE_LEAP_PAUSE );	// DFM
+	nextDodge		= RandomTime( VULGAR_DODGE_RATE );
+	nextNoFOVAttack = 0;	// dfm
+
+	setState( "state_Combat" );
+}
+
+/***********************************************************************
+
+	attacks
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_vulgar::do_attack
+=====================
+*/
+void monster_demon_vulgar::do_attack( float attack_flags ) {
+	nextNoFOVAttack = sys.getTime() + VULGAR_NOFOVTIME;
+	if ( attack_flags & ATTACK_DODGE_LEFT ) {
+		combat_dodge_left();
+	} else if ( attack_flags & ATTACK_DODGE_RIGHT ) {
+		combat_dodge_right();
+	} else if ( (attack_flags & ATTACK_COMBAT_NODE) && !AI_DEAD && !AI_ENEMY_DEAD ) {
+		combat_ainode( combat_node );
+	} else if ( attack_flags & ATTACK_MELEE ) {
+		combat_melee();
+	} else if ( (attack_flags & ATTACK_LEAP) && !AI_DEAD && !AI_ENEMY_DEAD ) {
+		combat_leap();
+	} else if ( (attack_flags & ATTACK_MISSILE) && !AI_DEAD && !AI_ENEMY_DEAD ) {
+		combat_range();
+	}
+}
+
+/*
+=====================
+monster_demon_vulgar::check_attacks
+=====================
+*/
+float monster_demon_vulgar::check_attacks() {
+	float	range;
+	float 	currentTime;
+	float 	canMelee;
+	float 	attack_flags;
+	float 	checkLeap;
+	float	leap_height;		// dfm
+	float  	t;
+	vector 	vel;
+	vector 	jumpTarget;
+	string	anim;
+
+	attack_flags = 0;
+	currentTime = sys.getTime();
+
+	if ( currentTime >= nextMelee ) {
+		canMelee = testMeleeAttack();
+	} else {
+		canMelee = 0;
+	}
+
+	if ( !canMelee && !canleap ) {
+		if ( ( AI_ENEMY_IN_FOV || AI_PAIN ) && ( currentTime >= nextDodge ) ) {
+			if ( testAnimMove( "evade_left" ) ) {
+				if ( AI_PAIN ) {
+					attack_flags |= ATTACK_DODGE_LEFT;
+				} else if ( enemyRange() < MONSTER_BASE_DODGE_RANGE && sys.random(1) < .05 ) {
+					attack_flags |= ATTACK_DODGE_LEFT;
+				}
+			}
+			if ( testAnimMove( "evade_right" ) ) {
+				if ( AI_PAIN ) {
+					attack_flags |= ATTACK_DODGE_RIGHT;
+				} else if ( enemyRange() < MONSTER_BASE_DODGE_RANGE && sys.random(1) < .05 ) {
+					attack_flags |= ATTACK_DODGE_RIGHT;
+				}
+
+				// if we can dodge either direction, pick one
+				if ( AI_PAIN && attack_flags & ATTACK_DODGE_LEFT ) {
+					if ( sys.random( 100 ) < 50 ) {
+						attack_flags &= ~ATTACK_DODGE_RIGHT;
+					} else {
+						attack_flags &= ~ATTACK_DODGE_LEFT;
+					}
+				}
+			}
+		}
+
+		combat_node = getCombatNode();
+		if ( combat_node ) {
+			attack_flags |= ATTACK_COMBAT_NODE;
+		}
+	}
+
+	if ( ( ( sys.getTime() > nextNoFOVAttack ) && AI_ENEMY_VISIBLE ) || AI_ENEMY_IN_FOV || canleap ) {
+		if ( canMelee && !canleap ) {
+			attack_flags |= ATTACK_MELEE;
+			return attack_flags;	// dfm
+		}
+
+		range = enemyRange();
+		if ( ( range >= VULGAR_LEAP_RANGE_MIN ) && ( range < VULGAR_LEAP_RANGE_MAX ) && ( currentTime >= nextLeap ) ) {
+			if ( canHitEnemy() || canleap ) {
+				t = animLength( ANIMCHANNEL_TORSO, "jump_start" );
+				jumpTarget = predictEnemyPos( t );
+				leap_height = (range / 1.25);		// dfm
+				if ( leap_height > VULGAR_LEAP_MAXHEIGHT ) { leap_height = VULGAR_LEAP_MAXHEIGHT; }	// dfm
+				jumpVelocity = getJumpVelocity( jumpTarget, VULGAR_LEAP_SPEED + range, leap_height );
+				if ( jumpVelocity != '0 0 0' ) {
+					attack_flags |= ATTACK_LEAP;
+					return attack_flags;	// dfm
+				} else {
+					// check if we can leap again in 2 seconds
+					nextLeap = DelayTime( 2 );
+				}
+			}
+		}
+
+		if ( !canReachEnemy() || ( currentTime >= nextAttack ) ) {
+			range_attack_anim = chooseAnim( ANIMCHANNEL_LEGS, "range_attack" );
+			if ( canHitEnemyFromAnim( range_attack_anim ) ) {
+				attack_flags |= ATTACK_MISSILE;
+			}
+
+			anim = chooseAnim( ANIMCHANNEL_LEGS, "range_attack" );
+			if ( testAnimMoveTowardEnemy( anim ) ) {
+				if ( canHitEnemyFromAnim( anim ) ) {
+					range_attack_anim = anim;
+					attack_flags |= ATTACK_MISSILE;
+				}
+			}
+		}
+	}
+
+	return attack_flags;
+}
+
+/*
+=====================
+monster_demon_vulgar::combat_range
+=====================
+*/
+void monster_demon_vulgar::combat_range() {
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_RangeAttack", VULGAR_WALK_TO_RANGEATTACK );
+	waitAction( "range_attack" );
+
+	// don't attack for a bit
+	nextAttack = DelayTime( VULGAR_ATTACK_RATE );
+	nextNoFOVAttack = sys.getTime() + VULGAR_NOFOVTIME;
+}
+
+/*
+=====================
+monster_demon_vulgar::combat_leap
+=====================
+*/
+void monster_demon_vulgar::combat_leap() {
+	stopMove();
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_LeapAttack", VULGAR_WALK_TO_LEAP );
+	waitAction( "leap_attack" );
+	nextLeap = DelayTime( VULGAR_LEAP_RATE );
+	nextMelee = DelayTime( VULGAR_MELEE_LEAP_PAUSE );
+	nextAttack = DelayTime( 0.7 );
+	moveToEnemy();
+}
+
+/*
+=====================
+monster_demon_vulgar::combat_melee
+=====================
+*/
+void monster_demon_vulgar::combat_melee() {
+	//lookAtEnemy( 100 );				// dfm
+	lookAt( getEnemy(), 100 );
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_MeleeAttack", VULGAR_WALK_TO_MELEE );
+	waitAction( "melee_attack" );
+	//lookAtEnemy( 1 );				// dfm
+	lookAt( getEnemy(), 1 );
+}
+
+/*
+=====================
+monster_demon_vulgar::combat_dodge_left
+=====================
+*/
+void monster_demon_vulgar::combat_dodge_left() {
+	//if ( !AI_FORWARD ) {
+	//	run = false;
+	//}
+	//stopMove();	// commented by DFM
+	faceEnemy();
+	turnTo(getCurrentYaw() - 90);		// dfm
+	animState( ANIMCHANNEL_LEGS, "Legs_DodgeLeft", VULGAR_WALK_TO_DODGE_LEFT );
+	waitAction( "strafe" );
+	nextDodge = DelayTime( VULGAR_DODGE_RATE );
+}
+
+/*
+=====================
+monster_demon_vulgar::combat_dodge_right
+=====================
+*/
+void monster_demon_vulgar::combat_dodge_right() {
+	//if ( !AI_FORWARD ) {
+	//	run = false;
+	//}
+	//stopMove();	// commented by DFM
+	faceEnemy();
+	turnTo(getCurrentYaw() - 90);		// dfm
+	animState( ANIMCHANNEL_LEGS, "Legs_DodgeRight", VULGAR_WALK_TO_DODGE_RIGHT );
+	waitAction( "strafe" );
+	nextDodge = DelayTime( VULGAR_DODGE_RATE );
+}
+
+/*
+=====================
+monster_demon_vulgar::path_jump
+=====================
+*/
+void monster_demon_vulgar::path_jump() {
+	entity target;
+	vector dir;
+	vector jumpTarget;
+
+	// walk to the path entity first
+	path_corner();
+
+	if ( checkForEnemy( true ) ) {
+		return;
+	}
+
+	target = current_path.randomPath();
+	if ( !target ) {
+		sys.error( "missing target for '" + current_path.getName() + "'" );
+		wander();	// dfm
+	}
+	jumpTarget = target.getOrigin();
+	if ( !current_path.getKey( "up" ) ) {
+		jumpVelocity = getJumpVelocity( jumpTarget, VULGAR_LEAP_SPEED, 1024 );
+		if ( jumpVelocity == '0 0 0' ) {
+			sys.error( "Monster '" + getName() + "' couldn't make jump from '" + current_path.getName() + "' to '" + target.getName() + "'" );
+		}
+	} else {
+		float forward = current_path.getFloatKey( "forward" );
+		if ( forward <= 0 ) {
+			sys.error( "Invalid forward velocity on path_jump entity '" + current_path.getName() + "'\n" );
+			sys.error( "Forward: '" + forward + "'\n" );	// dfm
+			forward = 50;	// dfm
+		}
+		dir = jumpTarget - getOrigin();
+		dir_z = 0;
+		dir = sys.vecNormalize( dir );
+		dir = dir * forward;
+		dir_z = current_path.getFloatKey( "up" );
+		jumpVelocity = dir;
+	}
+
+	stopMove();
+	turnToPos( jumpTarget );
+	while( !facingIdeal() ) {
+		if ( checkForEnemy( true ) ) {
+			return;
+		}
+		waitFrame();
+	}
+
+	animState( ANIMCHANNEL_TORSO, "Torso_LeapAttack", 4 );
+	waitAction( "leap_attack" );
+
+	stopMove();
+}

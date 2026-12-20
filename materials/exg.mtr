@@ -1,0 +1,23 @@
+lights/d3refrag/exg
+{   
+
+   {
+      forceHighQuality
+      map   lights//d3refrag/exg.tga
+      colored
+      zeroClamp
+   }
+}
+
+
+lights/d3refrag/dom
+{   
+
+   {
+      forceHighQuality
+      map   lights//d3refrag/dom.tga
+      colored
+      zeroClamp
+   }
+}
+

@@ -1,0 +1,52 @@
+CM "1.00"
+
+0
+
+collisionModel "models/mapobjects/lab/newfridge/newfridge.lwo" {
+	vertices { /* numVertices = */ 8
+	/* 0 */ ( 19 -10 0 )
+	/* 1 */ ( -19 -10 0 )
+	/* 2 */ ( -19 31 0 )
+	/* 3 */ ( 19 31 0 )
+	/* 4 */ ( -19 -10 83 )
+	/* 5 */ ( 19 -10 83 )
+	/* 6 */ ( 19 31 83 )
+	/* 7 */ ( -19 31 83 )
+	}
+	edges { /* numEdges = */ 13
+	/* 0 */ ( 0 0 ) 0 0
+	/* 1 */ ( 0 1 ) 0 2
+	/* 2 */ ( 1 2 ) 0 2
+	/* 3 */ ( 2 3 ) 0 2
+	/* 4 */ ( 3 0 ) 0 2
+	/* 5 */ ( 4 5 ) 0 2
+	/* 6 */ ( 5 6 ) 0 2
+	/* 7 */ ( 6 7 ) 0 2
+	/* 8 */ ( 7 4 ) 0 2
+	/* 9 */ ( 0 5 ) 0 2
+	/* 10 */ ( 4 1 ) 0 2
+	/* 11 */ ( 3 6 ) 0 2
+	/* 12 */ ( 2 7 ) 0 2
+	}
+	nodes {
+	( -1 0 )
+	}
+	polygons {
+	4 ( -2 -10 -8 -12 ) ( -1 0 0 ) 19 ( -19 -10 0 ) ( -19 31 83 ) "textures/common/moveableclipmodel"
+	4 ( -3 12 -7 -11 ) ( 0 1 0 ) 31 ( -19 31 0 ) ( 19 31 83 ) "textures/common/moveableclipmodel"
+	4 ( -4 11 -6 -9 ) ( 1 0 0 ) 19 ( 19 -10 0 ) ( 19 31 83 ) "textures/common/moveableclipmodel"
+	4 ( -1 9 -5 10 ) ( 0 -1 0 ) 10 ( -19 -10 0 ) ( 19 -10 83 ) "textures/common/moveableclipmodel"
+	4 ( 5 6 7 8 ) ( 0 0 1 ) 83 ( -19 -10 83 ) ( 19 31 83 ) "textures/common/moveableclipmodel"
+	4 ( 1 2 3 4 ) ( 0 0 -1 ) 0 ( -19 -10 0 ) ( 19 31 0 ) "textures/common/moveableclipmodel"
+	}
+	brushes {
+	6 {
+		( 0 0 -1 ) 0
+		( 0 0 1 ) 83
+		( 0 -1 0 ) 10
+		( 1 0 0 ) 19
+		( 0 1 0 ) 31
+		( -1 0 0 ) 19
+	} ( -19 -10 0 ) ( 19 31 83 ) "solid"
+	}
+}

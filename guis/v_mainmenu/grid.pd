@@ -1,0 +1,1164 @@
+////////////////////////////////////////////////////////////// *** Venom Edit ***
+
+	windowDef LineH1 {
+		rect 		5, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH2 {
+		rect 		10, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH3 {
+		rect 		15, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH4 {
+		rect 		20, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH5 {
+		rect 		25, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH6 {
+		rect 		30, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH7 {
+		rect 		35, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH8 {
+		rect 		40, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH9 {
+		rect 		45, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH10 {
+		rect 		50, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH11 {
+		rect 		55, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH12 {
+		rect 		60, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH13 {
+		rect 		65, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH14 {
+		rect 		70, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH15 {
+		rect 		75, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH16 {
+		rect 		80, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH17 {
+		rect 		85, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH18 {
+		rect 		90, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH19 {
+		rect 		95, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineH20 {
+		rect 		100, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH21 {
+		rect 		105, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH22 {
+		rect 		110, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH23 {
+		rect 		115, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH24 {
+		rect 		120, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH25 {
+		rect 		125, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH26 {
+		rect 		130, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH27 {
+		rect 		135, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH28 {
+		rect 		140, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH29 {
+		rect 		145, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH30 {
+		rect 		150, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH31 {
+		rect 		155, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+ 	windowDef LineH32 {
+		rect 		160, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH33 {
+		rect 		165, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH34 {
+		rect 		170, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH35 {
+		rect 		175, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH36 {
+		rect 		180, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH37 {
+		rect 		185, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH38 {
+		rect 		190, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH39 {
+		rect 		195, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineH40 {
+		rect 		200, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH41 {
+		rect 		205, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH42 {
+		rect 		210, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH43 {
+		rect 		215, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH44 {
+		rect 		220, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH45 {
+		rect 		225, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH46 {
+		rect 		230, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH47 {
+		rect 		235, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH48 {
+		rect 		240, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH49 {
+		rect 		245, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH50 {
+		rect 		250, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH51 {
+		rect 		255, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+ 	windowDef LineH52 {
+		rect 		260, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH53 {
+		rect 		265, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH54 {
+		rect 		270, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH55 {
+		rect 		275, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH56 {
+		rect 		280, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH57 {
+		rect 		285, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH58 {
+		rect 		290, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH59 {
+		rect 		295, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineH60 {
+		rect 		300, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH61 {
+		rect 		305, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH62 {
+		rect 		310, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH63 {
+		rect 		315, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH64 {
+		rect 		320, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH65 {
+		rect 		325, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH66 {
+		rect 		330, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH67 {
+		rect 		335, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH68 {
+		rect 		340, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH69 {
+		rect 		345, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH70 {
+		rect 		350, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH71 {
+		rect 		355, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+ 	windowDef LineH72 {
+		rect 		360, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH73 {
+		rect 		365, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH74 {
+		rect 		370, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH75 {
+		rect 		375, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH76 {
+		rect 		380, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH77 {
+		rect 		385, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH78 {
+		rect 		390, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH79 {
+		rect 		395, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineH80 {
+		rect 		400, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH81 {
+		rect 		405, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH82 {
+		rect 		410, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH83 {
+		rect 		415, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH84 {
+		rect 		420, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH85 {
+		rect 		425, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH86 {
+		rect 		430, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH87 {
+		rect 		435, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH88 {
+		rect 		440, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH89 {
+		rect 		445, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH90 {
+		rect 		450, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH91 {
+		rect 		455, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+ 	windowDef LineH92 {
+		rect 		460, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH93 {
+		rect 		465, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH94 {
+		rect 		470, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH95 {
+		rect 		475, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH96 {
+		rect 		480, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineH97 {
+		rect 		485, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH98 {
+		rect 		490, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineH99 {
+		rect 		495, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineHA0 {
+		rect 		500, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHA1 {
+		rect 		505, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineHA2 {
+		rect 		510, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHA3 {
+		rect 		515, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHA4 {
+		rect 		520, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHA5 {
+		rect 		525, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHA6 {
+		rect 		530, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineHA7 {
+		rect 		535, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHA8 {
+		rect 		540, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHA9 {
+		rect 		545, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHB0 {
+		rect 		550, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHB1 {
+		rect 		555, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+ 	windowDef LineHB2 {
+		rect 		560, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHB3 {
+		rect 		565, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHB4 {
+		rect 		570, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHB5 {
+		rect 		575, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHB6 {
+		rect 		580, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineHB7 {
+		rect 		585, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHB8 {
+		rect 		590, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHB9 {
+		rect 		595, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineHC0 {
+		rect 		600, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHC1 {
+		rect 		605, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineHC2 {
+		rect 		610, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHC3 {
+		rect 		615, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHC4 {
+		rect 		620, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHC5 {
+		rect 		625, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineHC6 {
+		rect 		630, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+	windowDef LineHC7 {
+		rect 		635, 0, 1, 480
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+////////////////////////////////////////////////////////////////////////////
+
+	windowDef LineV1 {
+		rect 		0, 5, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV2 {
+		rect 		0, 10, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV3 {
+		rect 		0, 15, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV4 {
+		rect 		0, 20, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV5 {
+		rect 		0, 25, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV6 {
+		rect 		0, 30, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV7 {
+		rect 		0, 35, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV8 {
+		rect 		0, 40, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV9 {
+		rect 		0, 45, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV10 {
+		rect 		0, 50, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV11 {
+		rect 		0, 55, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV12 {
+		rect 		0, 60, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV13 {
+		rect 		0, 65, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV14 {
+		rect 		0, 70, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV15 {
+		rect 		0, 75, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV16 {
+		rect 		0, 80, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV17 {
+		rect 		0, 85, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV18 {
+		rect 		0, 90, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV19 {
+		rect 		0, 95, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineV20 {
+		rect 		0, 100, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV21 {
+		rect 		0, 105, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV22 {
+		rect 		0, 110, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV23 {
+		rect 		0, 115, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV24 {
+		rect 		0, 120, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV25 {
+		rect 		0, 125, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV26 {
+		rect 		0, 130, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV27 {
+		rect 		0, 135, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV28 {
+		rect 		0, 140, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV29 {
+		rect 		0, 145, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV30 {
+		rect 		0, 150, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV31 {
+		rect 		0, 155, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV32 {
+		rect 		0, 160, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV33 {
+		rect 		0, 165, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV34 {
+		rect 		0, 170, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV35 {
+		rect 		0, 175, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV36 {
+		rect 		0, 180, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV37 {
+		rect 		0, 185, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV38 {
+		rect 		0, 190, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV39 {
+		rect 		0, 195, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineV40 {
+		rect 		0, 200, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV41 {
+		rect 		0, 205, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV42 {
+		rect 		0, 210, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV43 {
+		rect 		0, 215, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV44 {
+		rect 		0, 220, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV45 {
+		rect 		0, 225, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV46 {
+		rect 		0, 230, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV47 {
+		rect 		0, 235, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV48 {
+		rect 		0, 240, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV49 {
+		rect 		0, 245, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV50 {
+		rect 		0, 250, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV51 {
+		rect 		0, 255, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV52 {
+		rect 		0, 260, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV53 {
+		rect 		0, 265, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV54 {
+		rect 		0, 270, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV55 {
+		rect 		0, 275, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV56 {
+		rect 		0, 280, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV57 {
+		rect 		0, 285, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV58 {
+		rect 		0, 290, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV59 {
+		rect 		0, 295, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineV60 {
+		rect 		0, 300, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV61 {
+		rect 		0, 305, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV62 {
+		rect 		0, 310, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV63 {
+		rect 		0, 315, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV64 {
+		rect 		0, 320, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV65 {
+		rect 		0, 325, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV66 {
+		rect 		0, 330, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV67 {
+		rect 		0, 335, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV68 {
+		rect 		0, 340, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV69 {
+		rect 		0, 345, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV70 {
+		rect 		0, 350, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV71 {
+		rect 		0, 355, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV72 {
+		rect 		0, 360, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV73 {
+		rect 		0, 365, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV74 {
+		rect 		0, 370, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV75 {
+		rect 		0, 375, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV76 {
+		rect 		0, 380, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV77 {
+		rect 		0, 385, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV78 {
+		rect 		0, 390, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV79 {
+		rect 		0, 395, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+
+/////
+
+	windowDef LineV80 {
+		rect 		0, 400, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV81 {
+		rect 		0, 405, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV82 {
+		rect 		0, 410, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV83 {
+		rect 		0, 415, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV84 {
+		rect 		0, 420, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV85 {
+		rect 		0, 425, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV86 {
+		rect 		0, 430, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV87 {
+		rect 		0, 435, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV88 {
+		rect 		0, 440, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV89 {
+		rect 		0, 445, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV90 {
+		rect 		0, 450, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV91 {
+		rect 		0, 455, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV92 {
+		rect 		0, 460, 640, 1
+		backcolor	0.6, 1, 1, 0.035
+		visible		1
+	}
+
+	windowDef LineV93 {
+		rect 		0, 465, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV94 {
+		rect 		0, 470, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}
+	windowDef LineV95 {
+		rect 		0, 475, 640, 1
+		backcolor	0.6, 1, 1, 0.015
+		visible		1
+	}

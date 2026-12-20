@@ -1,0 +1,32 @@
+entityDef damage_archvileincinerate {
+	"damage"			"20"				// was 20
+	"kickDir"			"1 0 0"
+
+	"mtr_blob"			"genericDamage"
+	"blob_time"			"300"
+	"blob_size"			"400"
+	"blob_offset_x"			"400"
+
+	"knockback"			"20"				// was 10
+
+	"smoke_wound_flesh"		"torso_fire.prt"
+	//"smoke_wound_flesh"		"hh_smoke6.prt"			// dfm
+	//"mtr_wound_flesh"		"textures/decals/plasmahurt01"	// was org. "hurt02", mod. "shotwound1"
+	"mtr_wound_flesh"		"textures/decals/ballburn01"
+	"mtr_wound_metal"		"textures/decals/hurtmetal"
+	"mtr_splat_flesh"		"textures/decals/dsplat2"
+	"mtr_splat_flesh2"		"textures/decals/dsplat5"
+	"mtr_splat_flesh3"		"textures/decals/dsplat7"
+	"mtr_splat_flesh4"		"textures/decals/dsplat11"
+
+	"kick_time"			"400"
+	"kick_amplitude"		"1"
+
+	"dv_time"			"100"
+
+	"gib"				"1"
+	"burn"				"1"
+
+	"snd_burn"			"monster_demon_archvile_burn"
+	"snd_flesh"			"monster_demon_tick_burn"
+}

@@ -1,0 +1,783 @@
+windowDef Desktop
+{
+	rect	0 ,0 ,640 ,480
+	matcolor	1,1,1,1
+	visible	1
+	float	"currentState"	-1
+	float	"lastState"	-1
+
+	onEvent {
+		//Scanning
+		if ("gui::grabber_state" == 0 && currentState != 0) {
+			//Update the state variables
+			resetTime "updateLastState" "0";
+			set "currentState" "0";
+			
+			//Display the corrent stuff
+			set "scan::visible" "1" ;
+			set "locked::visible" "0" ;
+			set "holding::visible" "0" ;
+			set "recharge::visible" "0" ;
+			resetTime "scanBack" "0"; 
+			resetTime "scanText" "0"; 
+		}
+		
+		//Locked
+		if ("gui::grabber_state" == 1 && currentState != 1) {
+			//Update the state variables
+			resetTime "updateLastState" "0";
+			set "currentState" "1";
+			
+			//Display the corrent stuff
+			set "scan::visible" "0" ;
+			set "locked::visible" "1" ;
+			set "holding::visible" "0" ;
+			set "recharge::visible" "0" ;
+			resetTime "lockedBack" "0"; 
+			resetTime "lockedText" "0";
+		}
+		
+		//Holding
+		if ("gui::grabber_state" == 2 && currentState != 2) {
+			//Update the state variables
+			resetTime "updateLastState" "0";
+			set "currentState" "2";
+			
+			//Display the corrent stuff
+			set "scan::visible" "0" ;
+			set "locked::visible" "0" ;
+			set "holding::visible" "1" ;
+			set "recharge::visible" "0" ;
+			resetTime "holdingBack" "0";
+			resetTime "holdingText" "0";
+			resetTime "holdingBars" "0";
+		}
+		
+		//Recharge
+		if ("gui::grabber_state" == 3 && currentState != 3) {
+			//Update the state variables
+			resetTime "updateLastState" "0";
+			set "currentState" "3";
+			
+			//Display the corrent stuff
+			set "scan::visible" "0" ;
+			set "locked::visible" "0" ;
+			set "holding::visible" "0" ;
+			set "recharge::visible" "1" ;
+			resetTime "rechargeBack" "0" ;
+			resetTime "rechargeBar" "0" ;
+			resetTime "rechargeText" "0" ; 
+		}
+	}
+
+	windowDef scan
+	{
+		rect	0,0,640,480
+		visible	1
+		windowDef scanBack
+		{
+			rect	0 ,0 ,640 ,480
+			matcolor	.02, .67, .67, 1
+			background	"guis/assets/grabber/grabbergui1"
+			visible	1
+			notime	1
+
+			onTime 0 {
+				if ( "desktop::lastState" == 1 ) {
+					transition "matcolor" ".85 .59 0 1" ".02 .67 .67 1" "500";		
+				}
+				if ( "desktop::lastState" == 2 ) {
+					transition "matcolor" ".94 .21 .21 1" ".02 .67 .67 1" "500";		
+				}
+			}
+
+		}
+		windowDef Circ11
+		{
+			rect	153,114,348,248
+			visible	1
+			background	"gui/spincircfull2"
+			matcolor	.02, .67 , .67,0.1
+			notime	1
+
+			onTime 0 {
+				set "Circ1::rect" "16 58 248 248" ;
+				set "Circ1::matcolor" "1 1 1 0.1" ;
+				set "Circ2::rect" "47 87 188 -188" ;
+				set "Circ2::matcolor" "1 1 1 0.2" ;		
+				set "Circ3::rect" "67 108 145 -145" ;
+				set "Circ3::matcolor" "1 1 1 0.3" ;		
+				set "Circ4::rect" "84 123 114 114" ;
+				set "Circ4::matcolor" "1 1 1 0.4" ;		
+				
+				transition "Circ1::rect" "16 58 248 248" "110 146 73 74" "400" "0.5" "0" ;
+				transition "Circ1::matcolor" "1 1 1 0.1" "0 0 0 0" "400" ;
+			}
+
+			onTime 40 {	
+				transition "Circ2::rect" "47 87 188 -188" "110 146 73 -74" "400" "0.5" "0" ;
+				transition "Circ2::matcolor" "1 1 1 0.2" "0 0 0 0" "400" ;		
+			}
+
+			onTime 80 {	
+				transition "Circ3::rect" "67 108 145 -145" "110 146 73 -74" "400" "0.5" "0" ;
+				transition "Circ3::matcolor" "1 1 1 0.3" "0 0 0 0" "400" ;		
+			}
+
+			onTime 120 {	
+				transition "Circ4::rect" "84 123 114 114" "110 146 73 74" "400" "0.5" "0" ;
+				transition "Circ4::matcolor" "1 1 1 0.4" "0 0 0 0" "400" ;		
+			}
+
+			onTime 520 {
+				set "CircClip::rect" "0 0 0 0" ;
+			}
+
+		}
+		windowDef Circ21
+		{
+			rect	183,143,288,-188
+			visible	1
+			background	"gui/spincircfull2"
+			matcolor	.02, .67 , .67,0.2
+		}
+		windowDef Circ31
+		{
+			rect	203,164,245,-145
+			visible	1
+			background	"gui/spincircfull1"
+			matcolor	.02, .67 , .67,0.3
+		}
+		windowDef Circ41
+		{
+			rect	230,179,194,114
+			visible	1
+			background	"gui/spincircfull1"
+			matcolor	.02, .67 , .67,0.4
+		}
+		windowDef scanText
+		{
+			rect	0,183,640,395
+			visible	1
+			forecolor	.02, .67, .67, .5
+			text	"#str_00100092"
+			textScale	1.7
+			textAlign	1
+			textoffset	100
+
+			onTime 0 {
+				transition "forecolor" ".02 .67 .67 0" ".02 .67 .67 .5" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".02 .67 .67 1" ".02 .67 .67 .1" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".02 .67 .67 .3" ".02 .67 .67 .5" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+		windowDef scanText1
+		{
+			rect	3,187,640,395
+			visible	1
+			forecolor	.02, .67, .67, 1
+			text	"#str_00100092"
+			textScale	1.7
+			textAlign	1
+			textoffset	100
+
+			onTime 0 {
+				transition "forecolor" ".02 .67 .67 0" ".02 .67 .67 1" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".02 .67 .67 1" ".02 .67 .67 .3" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".02 .67 .67 .3" ".02 .67 .67 1" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+		windowDef Arrow2
+		{
+			rect	320,268,237,101
+			matcolor	.02, .67 , .67  ,1
+			visible	1
+			background	"gui/airlock/harrow"
+		}
+		windowDef Arrow3
+		{
+			rect	82,268,-238,101
+			matcolor	.02, .67 , .67  ,1
+			visible	1
+			background	"gui/airlock/harrow"
+		}
+		windowDef Arrow31
+		{
+			rect	107,151,-213,60
+			matcolor	.02, .67 , .67  ,1
+			visible	1
+			background	"gui/airlock/harrow"
+		}
+		windowDef Arrow21
+		{
+			rect	320,151,207,60
+			matcolor	.02, .67 , .67  ,1
+			visible	1
+			background	"gui/airlock/harrow"
+		}
+	}
+	windowDef locked
+	{
+		rect	0,0,640,480
+		visible	0
+		windowDef lockedBack
+		{
+			rect	0 ,0 ,640 ,480
+			matcolor	.85, .59, 0, 1
+			background	"guis/assets/grabber/grabbergui1a"
+			visible	1
+			notime	1
+
+			onTime 0 {
+				
+				
+				if ( "desktop::lastState" == 0 ) {
+					transition "matcolor" ".02 .67 .67 1" ".85 .59 0 1" "500";		
+				}
+				if ( "desktop::lastState" == 2 ) {
+					transition "matcolor" ".94 .21 .21 1" ".85 .59 0 1" "500";		
+				}
+			}
+
+		}
+		windowDef Circ1
+		{
+			rect	153,114,348,248
+			visible	1
+			background	"gui/spincircfull2"
+			matcolor	.85,.59,0,0.1
+			notime	1
+
+			onTime 0 {
+				set "Circ1::rect" "16 58 248 248" ;
+				set "Circ1::matcolor" "1 1 1 0.1" ;
+				set "Circ2::rect" "47 87 188 -188" ;
+				set "Circ2::matcolor" "1 1 1 0.2" ;		
+				set "Circ3::rect" "67 108 145 -145" ;
+				set "Circ3::matcolor" "1 1 1 0.3" ;		
+				set "Circ4::rect" "84 123 114 114" ;
+				set "Circ4::matcolor" "1 1 1 0.4" ;		
+				
+				transition "Circ1::rect" "16 58 248 248" "110 146 73 74" "400" "0.5" "0" ;
+				transition "Circ1::matcolor" "1 1 1 0.1" "0 0 0 0" "400" ;
+			}
+
+			onTime 40 {	
+				transition "Circ2::rect" "47 87 188 -188" "110 146 73 -74" "400" "0.5" "0" ;
+				transition "Circ2::matcolor" "1 1 1 0.2" "0 0 0 0" "400" ;		
+			}
+
+			onTime 80 {	
+				transition "Circ3::rect" "67 108 145 -145" "110 146 73 -74" "400" "0.5" "0" ;
+				transition "Circ3::matcolor" "1 1 1 0.3" "0 0 0 0" "400" ;		
+			}
+
+			onTime 120 {	
+				transition "Circ4::rect" "84 123 114 114" "110 146 73 74" "400" "0.5" "0" ;
+				transition "Circ4::matcolor" "1 1 1 0.4" "0 0 0 0" "400" ;		
+			}
+
+			onTime 520 {
+				set "CircClip::rect" "0 0 0 0" ;
+			}
+
+		}
+		windowDef Circ2
+		{
+			rect	183,143,288,-188
+			visible	1
+			background	"gui/spincircfull2"
+			matcolor	.85,.59,0,0.2
+		}
+		windowDef Circ3
+		{
+			rect	203,164,245,-145
+			visible	1
+			background	"gui/spincircfull1"
+			matcolor	.85,.59,0,0.3
+		}
+		windowDef Circ4
+		{
+			rect	230,179,194,114
+			visible	1
+			background	"gui/spincircfull1"
+			matcolor	.85,.59,0,0.4
+		}
+		windowDef spin1a
+		{
+			rect	61,9,534,467
+			background	"gui/spintest"
+			matcolor	.89, .59, 0, 0.6
+			visible	1
+		}
+		windowDef spin1b
+		{
+			rect	101,50,-456,-411
+			background	"gui/spintest"
+			matcolor	1, 1, 0.6, 0.08
+			visible	1
+		}
+		windowDef SpinCircR1
+		{
+			rect	214,162,225,151
+			visible	1
+			background	"gui/caves/cranespinthin"
+			matcolor	0,0,0,0.5
+		}
+		windowDef lockedText
+		{
+			rect	0,183,640,297
+			visible	1
+			forecolor	.85, .59, 0, .5
+			text	"#str_00100093"
+			textScale	1.7
+			textAlign	1
+			notime	1
+
+			onTime 0 {
+				transition "forecolor" ".85 .59 0 0" ".85 .59 0 .5" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".85 .59 0 1" ".85 .59 0 .1" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".85 .59 0 .3" ".85 .59 0 .5" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+		windowDef lockedText1
+		{
+			rect	5,186,640,297
+			visible	1
+			forecolor	.85, .59, 0, .8
+			text	"#str_00100093"
+			textScale	1.7
+			textAlign	1
+			notime	1
+
+			onTime 0 {
+				transition "forecolor" ".85 .59 0 0" ".85 .59 0 .8" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".85 .59 0 1" ".85 .59 0 0" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".85 .59 0 .3" ".85 .59 0 .8" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+	}
+	windowDef holding
+	{
+		rect	0,0,640,480
+		visible	0
+		windowDef holdingBack
+		{
+			rect	0 ,0 ,640 ,480
+			matcolor	.94, .21, .21, 1
+			background	"guis/assets/grabber/grabbergui1a"
+			visible	1
+			notime	1
+
+			onTime 0 {
+				if ( "desktop::lastState" == 0 ) {
+					transition "matcolor" ".02 .67 .67 1" ".94 .21 .21 1" "500";		
+				}
+				if ( "desktop::lastState" == 1 ) {
+					transition "matcolor" ".85 .59 0 1" ".94 .21 .21 1" "500";		
+				}
+			}
+
+		}
+		windowDef Circ12
+		{
+			rect	153,114,348,248
+			visible	1
+			background	"gui/spincircfull2"
+			matcolor	.94, .21, .21, 0.1
+			notime	1
+
+			onTime 0 {
+				set "Circ1::rect" "16 58 248 248" ;
+				set "Circ1::matcolor" "1 1 1 0.1" ;
+				set "Circ2::rect" "47 87 188 -188" ;
+				set "Circ2::matcolor" "1 1 1 0.2" ;		
+				set "Circ3::rect" "67 108 145 -145" ;
+				set "Circ3::matcolor" "1 1 1 0.3" ;		
+				set "Circ4::rect" "84 123 114 114" ;
+				set "Circ4::matcolor" "1 1 1 0.4" ;		
+				
+				transition "Circ1::rect" "16 58 248 248" "110 146 73 74" "400" "0.5" "0" ;
+				transition "Circ1::matcolor" "1 1 1 0.1" "0 0 0 0" "400" ;
+			}
+
+			onTime 40 {	
+				transition "Circ2::rect" "47 87 188 -188" "110 146 73 -74" "400" "0.5" "0" ;
+				transition "Circ2::matcolor" "1 1 1 0.2" "0 0 0 0" "400" ;		
+			}
+
+			onTime 80 {	
+				transition "Circ3::rect" "67 108 145 -145" "110 146 73 -74" "400" "0.5" "0" ;
+				transition "Circ3::matcolor" "1 1 1 0.3" "0 0 0 0" "400" ;		
+			}
+
+			onTime 120 {	
+				transition "Circ4::rect" "84 123 114 114" "110 146 73 74" "400" "0.5" "0" ;
+				transition "Circ4::matcolor" "1 1 1 0.4" "0 0 0 0" "400" ;		
+			}
+
+			onTime 520 {
+				set "CircClip::rect" "0 0 0 0" ;
+			}
+
+		}
+		windowDef Circ22
+		{
+			rect	183,143,288,-188
+			visible	1
+			background	"gui/spincircfull2"
+			matcolor	.94, .21, .21, 0.2
+		}
+		windowDef Circ32
+		{
+			rect	203,164,245,-145
+			visible	1
+			background	"gui/spincircfull1"
+			matcolor	.94, .21, .21, 0.3
+		}
+		windowDef Circ42
+		{
+			rect	230,179,194,114
+			visible	1
+			background	"gui/spincircfull1"
+			matcolor	.94, .21, .21, 0.4
+		}
+		windowDef lockedspin
+		{
+			rect	61,9,534,467
+			background	"gui/spintest"
+			matcolor	.94, .21, .21, .5
+			visible	1
+		}
+		windowDef locked
+		{
+			rect	98,36,-456,-411
+			background	"gui/grabberlocked"
+			matcolor	.94, .21, .21, .8
+			visible	1
+
+			onTime 0 {
+				transition "forecolor" ".94 .21 .21 0" ".94 .21 .21 .5" "500";
+			}
+
+			onTime 300 {
+				transition "forecolor" ".94 .21 .21 1" ".94 .21 .21 .1" "500";
+			}
+
+			onTime 800 {
+				transition "forecolor" ".94 .21 .21 .3" ".94 .21 .21 .5" "500";
+			}
+
+			onTime 1200 {
+				resetTime 300;
+			}
+
+		}
+		windowDef holdingText
+		{
+			rect	0,183,640,297
+			visible	1
+			forecolor	.94, .21, .21, .5
+			text	"#str_00100094"
+			textScale	1.7
+			textAlign	1
+
+			onTime 0 {
+				transition "forecolor" ".94 .21 .21 0" ".94 .21 .21 .5" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".94 .21 .21 1" ".94 .21 .21 .1" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".94 .21 .21 .3" ".94 .21 .21 .5" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+		windowDef holdingText1
+		{
+			rect	4,186,640,297
+			visible	1
+			forecolor	.94, .21, .21, 1
+			text	"#str_00100094"
+			textScale	1.7
+			textAlign	1
+
+			onTime 0 {
+				transition "forecolor" ".94 .21 .21 0" ".94 .21 .21 1" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".94 .21 .21 1" ".94 .21 .21 .3" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".94 .21 .21 .3" ".94 .21 .21 1" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+	}
+	windowDef recharge
+	{
+		rect	0, 0, 640, 480
+		visible	0
+		windowDef rechargeBack
+		{
+			rect	0 ,0 ,640 ,480
+			matcolor	.94, .21, .21, 1
+			background	"guis/assets/grabber/grabbergui1a"
+			visible	1
+			notime	1
+
+			onTime 0 {
+				transition "matcolor" ".94 .21 .21 1" ".02 .67 .67 1" "1000";		
+			}
+
+		}
+		windowDef Circ121
+		{
+			rect	153,114,348,248
+			visible	1
+			background	"gui/spincircfull2"
+			matcolor	.94, .21, .21, 0.1
+			notime	1
+
+			onTime 0 {
+				set "Circ1::rect" "16 58 248 248" ;
+				set "Circ1::matcolor" "1 1 1 0.1" ;
+				set "Circ2::rect" "47 87 188 -188" ;
+				set "Circ2::matcolor" "1 1 1 0.2" ;		
+				set "Circ3::rect" "67 108 145 -145" ;
+				set "Circ3::matcolor" "1 1 1 0.3" ;		
+				set "Circ4::rect" "84 123 114 114" ;
+				set "Circ4::matcolor" "1 1 1 0.4" ;		
+				
+				transition "Circ1::rect" "16 58 248 248" "110 146 73 74" "400" "0.5" "0" ;
+				transition "Circ1::matcolor" "1 1 1 0.1" "0 0 0 0" "400" ;
+			}
+
+			onTime 40 {	
+				transition "Circ2::rect" "47 87 188 -188" "110 146 73 -74" "400" "0.5" "0" ;
+				transition "Circ2::matcolor" "1 1 1 0.2" "0 0 0 0" "400" ;		
+			}
+
+			onTime 80 {	
+				transition "Circ3::rect" "67 108 145 -145" "110 146 73 -74" "400" "0.5" "0" ;
+				transition "Circ3::matcolor" "1 1 1 0.3" "0 0 0 0" "400" ;		
+			}
+
+			onTime 120 {	
+				transition "Circ4::rect" "84 123 114 114" "110 146 73 74" "400" "0.5" "0" ;
+				transition "Circ4::matcolor" "1 1 1 0.4" "0 0 0 0" "400" ;		
+			}
+
+			onTime 520 {
+				set "CircClip::rect" "0 0 0 0" ;
+			}
+
+		}
+		windowDef Circ221
+		{
+			rect	183,143,288,-188
+			visible	1
+			background	"gui/spincircfull2"
+			matcolor	.94, .21, .21, 0.2
+		}
+		windowDef Circ321
+		{
+			rect	203,164,245,-145
+			visible	1
+			background	"gui/spincircfull1"
+			matcolor	.94, .21, .21, 0.3
+		}
+		windowDef Circ421
+		{
+			rect	230,179,194,114
+			visible	1
+			background	"gui/spincircfull1"
+			matcolor	.94, .21, .21, 0.4
+		}
+		windowDef rechargeBar
+		{
+			rect	100,290,0,48
+			visible	1
+			backcolor	.94, .21, .21, .5
+
+			onTime 0 {
+				transition "rect" "100 290 0 48" "100 290 446 48" "800"
+			}
+
+		}
+		windowDef rechargeText
+		{
+			rect	0,183,640,395
+			visible	1
+			forecolor	.94, .21, .21, .5
+			text	"#str_00100095"
+			textScale	1.7
+			textAlign	1
+			textoffset	100
+
+			onTime 0 {
+				transition "forecolor" ".94 .21 .21 .3" ".94 .21 .21 .5" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".94 .21 .21 1" ".94 .21 .21 .1" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".94 .21 .21 .7" ".94 .21 .21 .5" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+		windowDef rechargeText1
+		{
+			rect	4,187,640,395
+			visible	1
+			forecolor	.94, .21, .21, 1
+			text	"#str_00100095"
+			textScale	1.7
+			textAlign	1
+			textoffset	100
+
+			onTime 0 {
+				transition "forecolor" ".94 .21 .21 .3" ".94 .21 .21 1" "500";
+			}
+
+			onTime 500 {
+				transition "forecolor" ".94 .21 .21 1" ".94 .21 .21 .7" "500";
+			}
+
+			onTime 1000 {
+				transition "forecolor" ".94 .21 .21 .7" ".94 .21 .21 1" "500";
+			}
+
+			onTime 1500 {
+				resetTime 500;
+			}
+
+		}
+	}
+	windowDef updateLastState
+	{
+		rect	0,0,0,0
+		visible	0
+		notime	1
+
+		onTime 0 {
+			if("desktop::currentState" == 0) {
+				set "desktop::lastState" "0";
+			}
+			if("desktop::currentState" == 1) {
+				set "desktop::lastState" "1";
+			}
+			if("desktop::currentState" == 2) {
+				set "desktop::lastState" "2";
+			}
+			if("desktop::currentState" == 3) {
+				set "desktop::lastState" "3";
+			}
+		}
+
+	}
+	windowDef dirt
+	{
+		rect	65,100,-504,295
+		matcolor	1,1,1,1
+		background	"guis/assets/common/dirt4"
+		visible	1
+	}
+	windowDef scanlines
+	{
+		rect	64,84,-511,311
+		matcolor	0.1,0.1,0.1,1
+		background	"gui/test/gui_scanlines5"
+		visible	1
+	}
+	windowDef Reflect
+	{
+		rect	67,94,-505,315
+		matcolor	1 ,1 ,1 ,0.1
+		visible	1
+		background	"gui/reflect1"
+	}
+	windowDef Logo
+	{
+		rect	199,138,248,198
+		background	"gui/addlogo"
+		matcolor	0.15 ,0.1 ,0.05 , 0.2
+		visible	1
+	}
+	windowDef GlassScratch1
+	{
+		rect	69,96,501,-308
+		background	"guis/assets/common/scratch1d"
+		visible	1
+		matcolor	0,0,0,0.6
+	}
+	windowDef GlassScratch
+	{
+		rect	68,95,501,-308
+		background	"gui/common/scratch1d"
+		visible	1
+		matcolor	0.7,0.7,0.7,1
+	}
+}

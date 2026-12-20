@@ -1,0 +1,593 @@
+//********************************************************************************************************************************//
+
+//--PRIMARY MENU--//
+
+//********************************************************************************************************************************//
+
+
+// External grid mouse enter/exit transitions
+	windowDef gridFile {
+		rect		0,0,640,400
+
+	#include "guis/v_mainmenu/grid_mousetracker.pd"
+
+	}
+
+// TOP MAIN SCREEN BORDER
+
+	//top border bar
+	windowDef TopSmallBorder {
+		rect		0, 0, 568, 9
+		background	"gui/mainmenu/border_small"
+		matcolor	0.45 ,0.6 ,0.7 ,.4
+		noevents	1
+	}
+
+	//top left curved corner
+	windowDef TopLargeBorder {
+		rect		568, 0, 72, 72
+		background	"gui/mainmenu/border_corner"
+		matcolor	0.45 ,0.6 ,0.7 ,.4
+		noevents	1
+	}
+
+// BOTTOM BUTTON BORDER
+
+	//bottom border left curve
+	windowDef BottomLeftAngleBorder {
+		rect		-2, 450, 24, 24
+		background	"gui/v_mainmenu/vborderb_corner2a"
+		matcolor	0.45 ,0.55 ,0.7 ,0.11
+		noevents	1
+	}
+
+	//bottom border small line
+	windowDef BottomSmallBorder {
+		rect		22, 450, 336, 24
+		background	"gui/v_mainmenu/vborderb_line2a"
+		matcolor	0.45 ,0.55 ,0.7 ,0.11
+		noevents	1
+	}
+
+	//bottom border right curve
+	windowDef BottomRightAngleBorder {
+		rect		358, 450, 24, 24
+		background	"gui/v_mainmenu/vborderb_corner2a"
+		matcolor	0.45 ,0.55 ,0.7 ,0.11
+                matscalex       -1
+		noevents	1
+	}
+
+	//bottom border tall line
+	windowDef BottomTallBorder {
+		rect		382, 450, 258, 24
+		background	"gui/v_mainmenu/vborderb_line2b"
+		matcolor	0.45 ,0.55 ,0.7 ,0.11
+		noevents	1
+	}
+
+	//bottom border tall line
+	windowDef BottomTallBorder2 {
+		rect		0, 474, 640, 32
+		background	"gui/v_mainmenu/vborderb_line2c"
+		matcolor	0.45 ,0.55 ,0.7 ,0.11
+		noevents	1
+	}
+
+//BOTTOM BUTTON SPACER R
+
+	//middle left corner
+	windowDef MiddleLeftAngle {
+		rect		186, 449, 16, 16
+		background	"gui/v_mainmenu/vbutton1_L"
+		matcolor	0.6 ,0.85 ,0.8 ,0.08
+		noevents	1
+	}
+
+	//middle border tall line
+	windowDef MiddleTallBorder {
+		rect		202, 449, 152, 16
+		background	"gui/v_mainmenu/vbutton1_M"
+		matcolor	0.6 ,0.85 ,0.8 ,0.08
+		noevents	1
+	}
+
+	//middle right angle
+	windowDef MiddleLeftAngle {
+		rect		354, 449, 16, 16
+		background	"gui/v_mainmenu/vbutton1_R"
+		matcolor	0.6 ,0.85 ,0.8 ,0.08
+		noevents	1
+	}
+
+
+//BOTTOM BUTTON SPACER L
+
+	//middle left corner
+	windowDef MiddleLeftAngle {
+		rect		10, 449, -16, 16
+		background	"gui/v_mainmenu/vbutton1_R"
+		matcolor	0.6 ,0.85 ,0.8 ,0.08
+		noevents	1
+	}
+
+	//middle border tall line
+	windowDef MiddleTallBorder {
+		rect		26, 449, 150, 16
+		background	"gui/v_mainmenu/vbutton1_M"
+		matcolor	0.6 ,0.85 ,0.8 ,0.08
+		noevents	1
+	}
+
+	//middle right angle
+	windowDef MiddleLeftAngle {
+		rect		176, 449, 16, 16
+		background	"gui/v_mainmenu/vbutton1_R"
+		matcolor	0.6 ,0.85 ,0.8 ,0.08
+		noevents	1
+	}
+
+
+//OPTIONS BUTTON BACKGROUND
+
+//////////////////////////////////////////////////////////////////////////////////////////////// <============
+
+//NEW GAME BUTTON BACKGROUND
+
+	//new game button middle
+	windowDef NewGameBtnMiddle {
+		rect		0, 423, 120, 28
+		noevents	1
+		
+		//new game button middle
+		windowDef NewGameBtnMiddleBGGray {
+			rect		0, 0, 120, 28
+			background	"gui/v_mainmenu/vbutton2_M"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//new game button middle
+		windowDef NewGameBtnMiddleBG {
+			rect		0, 0, 120, 28
+			background	"gui/v_mainmenu/vbutton2_M"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//new game button middle HIGHLIGHT
+		windowDef NewGameBtnMiddleH {
+			rect		0, 0, 120, 28
+			background	"gui/v_mainmenu/vbutton2_M_highlight"
+			matcolor	0, 0, 0, 1 //0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//new game button middle Glow
+		windowDef NewGameBtnMiddleG {
+			rect		0, 0, 120, 28
+			background	"gui/v_mainmenu/vbutton2_M_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+	//new game button right edge
+	windowDef NewGameBtnRCorner {
+		rect		120, 423, 28, 28
+		noevents	1
+		
+		//new game button right edge
+		windowDef NewGameBtnRCornerBGGray {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//new game button right edge
+		windowDef NewGameBtnRCornerBG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//new game button right edge HIGHLIGHT
+		windowDef NewGameBtnRCornerH {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R_highlight"
+			matcolor	0, 0, 0, 1 //0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//new game button right edge Glow
+		windowDef NewGameBtnRCornerG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+
+//LOAD GAME BUTTON BACKGROUND
+
+	//load game button left edge
+	windowDef LoadBtnLCorner {
+		rect		124, 423, 28, 28
+		noevents	1
+		
+		//load game button left edge
+		windowDef LoadBtnLCornerBGGray {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//load game button left edge
+		windowDef LoadBtnLCornerBG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//load game button left edge HIGHLIGHT
+		windowDef LoadBtnLCornerH {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//load game button left edge Glow
+		windowDef LoadBtnLCornerG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+	//load game button middle
+	windowDef LoadBtnMiddle {
+		rect		152, 423, 100, 28
+		noevents	1
+		
+		//load game button middle
+		windowDef LoadBtnMiddleBGGray {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//load game button middle
+		windowDef LoadBtnMiddleBG {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//load game button middle HIGHLIGHT
+		windowDef LoadBtnMiddleH {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//load game button middle Glow
+		windowDef LoadBtnMiddleG {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+	//load game button right edge
+	windowDef LoadBtnRCorner {
+		rect		252, 423, 28, 28
+		noevents	1
+		
+		//load game button right edge
+		windowDef LoadBtnRCornerBGGray {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//load game button right edge
+		windowDef LoadBtnRCornerBG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//load game button right edge HIGHLIGHT
+		windowDef LoadBtnRCornerH {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//load game button right edge Glow
+		windowDef LoadBtnRCornerG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+//MULTIPLAYER BUTTON BACKGROUND
+
+	//Multiplayer game button left edge
+	windowDef MultiplayerBtnLCorner {
+		rect		256, 423, 28, 28
+		noevents	1
+		
+		//Multiplayer game button left edge
+		windowDef MultiplayerBtnLCornerBGGray {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//Multiplayer game button left edge
+		windowDef MultiplayerBtnLCornerBG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Multiplayer game button left edge HIGHLIGHT
+		windowDef MultiplayerBtnLCornerH {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Multiplayer game button left edge Glow
+		windowDef MultiplayerBtnLCornerG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+	//Multiplayer game button middle
+	windowDef MultiplayerBtnMiddle {
+		rect		284, 423, 100, 28
+		noevents	1
+		
+		//Multiplayer game button middle
+		windowDef MultiplayerBtnMiddleBGGray {
+			rect		0, 0, 120, 28
+			background	"gui/v_mainmenu/vbutton2_M"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//Multiplayer game button middle
+		windowDef MultiplayerBtnMiddleBG {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Multiplayer game button middle HIGHLIGHT
+		windowDef MultiplayerBtnMiddleH {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Multiplayer game button middle Glow
+		windowDef MultiplayerBtnMiddleG {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+	//Multiplayer game button right edge
+	windowDef MultiplayerBtnRCorner {
+		rect		384, 423, 28, 28
+		noevents	1
+		
+		//Multiplayer game button right edge
+		windowDef MultiplayerBtnRCornerBGGray {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//Multiplayer game button right edge
+		windowDef MultiplayerBtnRCornerBG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Multiplayer game button right edge HIGHLIGHT
+		windowDef MultiplayerBtnRCornerH {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Multiplayer game button right edge Glow
+		windowDef MultiplayerBtnRCornerG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+//Options BUTTON BACKGROUND
+
+	//Options game button left edge
+	windowDef OptionsBtnLCorner {
+		rect		388, 423, 28, 28
+		noevents	1
+		
+		//Options game button left edge
+		windowDef OptionsBtnLCornerBGGray {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//Options game button left edge
+		windowDef OptionsBtnLCornerBG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Options game button left edge HIGHLIGHT
+		windowDef OptionsBtnLCornerH {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Options game button left edge Glow
+		windowDef OptionsBtnLCornerG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_L_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+	//Options game button middle
+	windowDef OptionsBtnMiddle {
+		rect		416, 423, 80, 28
+		noevents	1
+		
+		//Options game button middle
+		windowDef OptionsBtnMiddleBGGray {
+			rect		0, 0, 120, 28
+			background	"gui/v_mainmenu/vbutton2_M"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//Options game button middle
+		windowDef OptionsBtnMiddleBG {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Options game button middle HIGHLIGHT
+		windowDef OptionsBtnMiddleH {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Options game button middle Glow
+		windowDef OptionsBtnMiddleG {
+			rect		0, 0, 100, 28
+			background	"gui/v_mainmenu/vbutton2_M_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}
+
+	//Options game button right edge
+	windowDef OptionsBtnRCorner {
+		rect		496, 423, 28, 28
+		noevents	1
+		
+		//Options game button right edge
+		windowDef OptionsBtnRCornerBGGray {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R"
+			matcolor	0.45 ,0.45 ,0.45 ,0.3
+			noevents	1
+			visible		("gui::inGame" == 2)
+		}
+		//Options game button right edge
+		windowDef OptionsBtnRCornerBG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R"
+			matcolor	0.45 ,0.55 ,0.7 ,0.3
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Options game button right edge HIGHLIGHT
+		windowDef OptionsBtnRCornerH {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R_highlight"
+			matcolor	1, 1, 1 ,0
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+
+		//Options game button right edge Glow
+		windowDef OptionsBtnRCornerG {
+			rect		0, 0, 28, 28
+			background	"gui/v_mainmenu/vbutton2_R_glow"
+			matcolor	0.55 ,0.65 ,0.75 ,0.5
+			noevents	1
+			visible		("gui::inGame" != 2)
+		}
+	}

@@ -1,0 +1,667 @@
+//********************************************************************************************************************************//
+
+//--LOAD GAME SCREEN--//
+
+//********************************************************************************************************************************//
+
+//LoadGame BACKGROUND
+
+	windowDef LoadGameBackground {
+		rect		0, 0, 640, 480
+		visible 0
+
+//CONTENT AREA
+
+		//background part 1
+		windowDef LoadGameBgMain1 {
+			rect		64, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 2
+		windowDef LoadGameBgMain2a {
+			rect		96, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2b {
+			rect		128, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2c {
+			rect		160, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2d {
+			rect		192, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2e {
+			rect		224, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2f {
+			rect		256, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2g {
+			rect		288, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2h {
+			rect		320, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2i {
+			rect		352, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2j {
+			rect		384, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2k {
+			rect		416, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef LoadGameBgMain2l {
+			rect		448, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2m {
+			rect		480, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain2n {
+			rect		512, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 3
+		windowDef LoadGameBgMain3 {
+			rect		544, 64, -32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 4
+		windowDef LoadGameBgMain4 {
+			rect		64, 96, -32, 224
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       8
+			noevents	1
+		}
+		//background part 5
+		windowDef LoadGameBgMain5 {
+			rect		96, 96, 448, 256
+			backcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 6
+		windowDef LoadGameBgMain6 {
+			rect		544, 96, 32, 224
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       8
+			noevents	1
+		}
+		//background part 7
+		windowDef LoadGameBgMain7 {
+			rect		64, 320, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+  			noevents	1
+		}
+		//background part 8
+		windowDef LoadGameBgMain8 {
+			rect		544, 320, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 9
+		windowDef LoadGameBgMain9 {
+			rect		64, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 10
+		windowDef LoadGameBgMain10a {
+			rect		96, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10b {
+			rect		128, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10c {
+			rect		160, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10d {
+			rect		192, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10e {
+			rect		224, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10f {
+			rect		256, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10g {
+			rect		288, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10h {
+			rect		320, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10i {
+			rect		352, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10j {
+			rect		384, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10k {
+			rect		416, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef LoadGameBgMain10l {
+			rect		448, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10m {
+			rect		480, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef LoadGameBgMain10n {
+			rect		512, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 11
+		windowDef LoadGameBgMain11 {
+			rect		544, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 12
+		windowDef LoadGameBgMain12 {
+			rect		64, 64, 512, 320
+			background	"gui/v_mainmenu/vswarm"
+			matcolor	1, 1, 1, 0
+			noevents	1
+		}
+
+//LOAD button
+		//LoadGame Load button left edge
+		windowDef LoadGameLoadCorner {
+			rect		256, 368, 32, 32
+			noevents	1
+	
+			//LoadGame Load button left edge
+			windowDef LoadGameLoadCornerBG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//LoadGame Load button left edge Glow
+			windowDef LoadGameLoadCornerG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//LoadGame Load button middle
+		windowDef LoadGameLoadMiddle {
+			rect		288, 368, 64, 32
+			noevents	1
+	
+			//LoadGame Load button middle
+			windowDef LoadGameLoadMiddleBG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//LoadGame Load button middle Glow
+			windowDef LoadGameLoadMiddleG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+	
+		//LoadGame Load button right edge
+		windowDef LoadGameLoadRCorner {
+			rect		352, 368, 32, 32
+			noevents	1
+	
+			//LoadGame Load button right edge
+			windowDef LoadGameLoadRCornerBG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//LoadGame Load button right edge Glow
+			windowDef LoadGameLoadRCornerG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+//DELETE button
+		//LoadGame Delete button left edge
+		windowDef LoadGameDeleteCorner {
+			rect		416, 368, 32, 32
+			noevents	1
+	
+			//LoadGame Delete button left edge
+			windowDef LoadGameDeleteCornerBG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//LoadGame Delete button left edge Glow
+			windowDef LoadGameDeleteCornerG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//LoadGame Delete button middle
+		windowDef LoadGameDeleteMiddle {
+			rect		448, 368, 64, 32
+			noevents	1
+	
+			//LoadGame Delete button middle
+			windowDef LoadGameDeleteMiddleBG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//LoadGame Delete button middle Glow
+			windowDef LoadGameDeleteMiddleG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+	
+		//LoadGame Delete button right edge
+		windowDef LoadGameDeleteRCorner {
+			rect		512, 368, 32, 32
+			noevents	1
+	
+			//LoadGame Delete button right edge
+			windowDef LoadGameDeleteRCornerBG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//LoadGame Delete button right edge Glow
+			windowDef LoadGameDeleteRCornerG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//Title bar
+		windowDef LGTitleBar {
+			rect		89, 104, 460, 1
+			backcolor	0.55, 0.65, 0.75, 0.35
+			noevents	1
+		}
+
+	}
+
+	//section Load Game content
+	windowDef LoadGameContent {
+		rect		90, 80, 458, 336
+		visible 0
+
+		//Title
+		windowDef LGTitleText {
+		        rect		0, 0, 240, 16
+			text		"#str_02187"
+		        textscale	0.35
+		        font "fonts/micro" //"fonts/bank"
+		        forecolor	1, 1, 1, .9 //.25
+		}
+		//black background
+		windowDef LGCBG1 {
+			rect		0, 46, 458, 160
+			backcolor	0, 0, 0, 0.5
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+
+		        windowDef LGCLevelshot1 {
+		        	rect		1, -104, 455, 368
+		         	background	"gui::loadgame_shot"
+		          	matcolor 	1, 1, 1, .5
+		             	noevents	1
+		        }
+		        windowDef LGCLevelshot2 {
+		        	rect		1, -104, 455, 368
+		         	background	"gui/v_mainmenu/vbeam"
+		          	matcolor 	1, 1, 1, .75
+		             	noevents	1
+		        }
+		}
+
+		//LOAD GAME CONTENT
+		windowDef LGCLoadGames {
+			rect		4, 47, 452, 157
+
+			listDef LGCLoadList {
+				rect	0, 0, 452, 157
+				foreColor	1, 1, 1, 1
+				bordercolor	0.3 ,0.52 ,0.5 ,0.5
+				textscale	0.25
+				listName	"loadGame"
+				tabstops	"2, 308, 380"
+				font	"fonts/an"
+
+				onAction {
+					set "cmd" "play guisounds_click3" ;
+					set "cmd" "updateSaveGameInfo" ;
+					resetTime "LGCBtn1" "0" ;
+					resetTime "LGCBtn2" "0" ;
+				}
+
+				onEnter {
+					set "cmd" "play guisounds_menuclickup" ; 
+					set "cmd" "loadGame" ;
+				}
+			}
+		}
+
+		//Title Text
+			windowDef LGCText1 {
+			rect		10, 38, 195, 10
+			text		"#str_02181"
+			font		"fonts/bank"
+			textscale	0.25
+			textaligny	-9
+			forecolor	0.6, 0.8, 0.8, 1
+		}
+
+		//Title Text
+		windowDef LGCText2 {
+			rect		312, 38, 195, 10
+			text		"#str_02182"
+			font		"fonts/bank"
+			textscale	0.25
+			textaligny	-9
+			forecolor	0.6, 0.8, 0.8, 1
+		}
+
+		//Title Text
+		windowDef LGCText3 {
+			rect		384, 38, 195, 10
+			text		"#str_02183"
+			font		"fonts/bank"
+			textscale	0.25
+			textaligny	-9
+			forecolor	0.6, 0.8, 0.8, 1
+		}
+
+		windowDef LGCLevelshot {
+			rect		8, 218, 75, 60
+			background	"gui::loadgame_shot"
+			matcolor 	1, 1, 1, 1
+			bordersize 	1  
+			bordercolor 	0.4, 0.6, 0.6, 1 
+			noevents	1
+		}
+
+		//LOAD GAME CONTENT
+		windowDef LGCLoadGameSpecific {
+			rect		96, 218, 240, 64
+
+			//Title Text
+			windowDef LGCTextTempS0 {
+				rect		0, 6, 240, 60
+				text		"gui::saveGameName"
+				font		"fonts/bank"
+				textscale	0.24
+				textaligny	-9
+				forecolor	0.6, 0.8, 0.8, 1
+				visible 0
+			}
+			//Title Text
+			windowDef LGCTextTempS1 {
+				rect		0, 21, 240, 60
+				text		"gui::saveGameDifficulty"
+				font		"fonts/bank"
+				textscale	0.24
+				textaligny	-9
+				forecolor	0.6, 0.8, 0.8, 1
+				visible 0
+			}
+			//Title Text
+			windowDef LGCTextTempS2 {
+				rect		0, 51, 240, 10
+				text		"gui::saveGameDate"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-9
+				forecolor	1, 1, 1, 1
+			}
+			windowDef LGCTextTempS3 {
+				rect		0, 36, 240, 10
+				text		"gui::saveGameTime"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-9
+				textalign	0
+				forecolor	0.6, 0.8, 0.8, 1
+				visible 1
+			}
+		}
+
+		//button 1
+		windowDef LGCBtn1 {
+		        rect		160, 294, 128, 24
+		        text		"#str_02188"
+		        textscale	0.25
+		        textalign	1
+		        textaligny	3
+		        forecolor	0.6, 1, 1, 1
+
+			onTime 0 {
+				if ( "gui::loadGame_sel_0" >= 0 ) {
+					set "forecolor" "0.6 1 1 1" ;
+					set "LGCBtn1EdgeG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "LGCBtn1BorderG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "LGCBtn1CornerG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "noevents" "0"
+				} else {
+					set "forecolor" "1 1 1 0.5" ;
+					set "LGCBtn1EdgeG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "LGCBtn1BorderG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "LGCBtn1CornerG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "noevents" "1"
+				}
+			}
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "LoadGameLoadCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "LoadGameLoadMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "LoadGameLoadRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "LoadGameLoadCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "LoadGameLoadMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "LoadGameLoadRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02189" ;
+				set "ToolTip2::text" "#str_02189" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "LoadGameLoadCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "LoadGameLoadMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "LoadGameLoadRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "LoadGameLoadCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "LoadGameLoadMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "LoadGameLoadRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ;
+			}
+			onActionRelease {
+				set	"cmd"	"loadGame" ;
+			}			
+		}
+
+		//button 2
+		windowDef LGCBtn2 {
+			rect		320, 294, 128, 24
+			text		"#str_02190" // Delete
+			textscale	0.25
+		        textalign	1
+			textaligny	4
+			forecolor	0.6, 1, 1, 1
+
+			onTime 0 {
+				if ( "gui::loadGame_sel_0" >= 0 ) {
+					set "forecolor" "0.6 1 1 1" ;
+					set "LGCBtn2EdgeG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "LGCBtn2BorderG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "LGCBtn2CornerG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "noevents" "0"
+				} else {
+					set "forecolor" "1 1 1 0.5" ;
+					set "LGCBtn2EdgeG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "LGCBtn2BorderG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "LGCBtn2CornerG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "noevents" "1"
+				}
+			}
+	
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "LoadGameDeleteCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "LoadGameDeleteMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "LoadGameDeleteRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "LoadGameDeleteCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "LoadGameDeleteMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "LoadGameDeleteRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02191" ;
+				set "ToolTip2::text" "#str_02191" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "LoadGameDeleteCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "LoadGameDeleteMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "LoadGameDeleteRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "LoadGameDeleteCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "LoadGameDeleteMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "LoadGameDeleteRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				resetTime "AnimDeleteSavedGameUp" "0" ;
+			}
+		}
+	}
+

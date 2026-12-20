@@ -1,0 +1,12 @@
+
+textures/custom/plain/red
+{
+	specularmap		textures/custom/plain/red_s.tga
+	diffusemap        textures/custom/plain/red_d.tga
+}
+
+textures/custom/plain/black
+{
+	specularmap		textures/custom/plain/black_s.tga
+	diffusemap        textures/custom/plain/black_d.tga
+}

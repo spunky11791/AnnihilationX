@@ -1,0 +1,25 @@
+particle matrixparticle {
+	depthHack	20
+	{
+		count			1
+		material		textures/sfx/vpring1
+		time			0.600
+		cycles			1.000
+		bunching		1.000
+		distribution		rect 8.000 8.000 8.000 
+		direction		cone "90.000" 
+		orientation		view 
+		speed			"0.000" 
+		size			"86.000"  to "140.000"
+		aspect			"1.000" 
+		randomDistribution	1
+		boundsExpansion		0.000
+		fadeIn			0.050
+		fadeOut			0.800
+		fadeIndex		0.000
+		color 			1.000 1.000 1.000 1.000
+		fadeColor 		0.000 0.000 0.000 0.000
+		offset 			0.000 0.000 30.000
+		gravity 		1.000
+	}
+}

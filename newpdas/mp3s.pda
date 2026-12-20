@@ -1,0 +1,251 @@
+
+// This video is given to you when you first pick up the PDA
+video marine_sop {
+	name		"Marine Command Briefing"
+	info		"Creator: Marine HQ\nDate: 03/11/45\n\nStandard Operating Procedures on Mars\n"
+	video		"video/video_marine_sops"
+	audio		"video_marine_sops"
+	
+}
+
+// These videos can be picked up later:
+
+video music1 {
+	name		"Chimaira - Stigmurder"
+	info		" "
+	video		" "
+	audio		"audiolog_stig"
+	
+}
+
+video music2 {
+	name		"Satyricon - K.I.N.G."
+	info		" "
+	video		" "
+	audio		"audiolog_king"
+	
+}
+
+video music3 {
+	name		"Devourment - Anal Electrocution"
+	info		" "
+	video		" "
+	audio		"audiolog_ae"
+	
+}
+
+video music4 {
+	name		"Disturbed - Stricken"
+	info		" "
+	video		" "
+	audio		"audiolog_stricken"
+	
+}
+
+video music5 {
+	name		"Cradle Of Filth - Better To Reign In Hell"
+	info		" "
+	video		" "
+	audio		"audiolog_btrih"
+	
+}
+
+video music6 {
+	name		"Spineshank - New Desease"
+	info		" "
+	video		" "
+	audio		"audiolog_darth"
+	
+}
+
+video music7 {
+	name		"Killswitch Engage - This Fire Burns"
+	info		" "
+	video		" "
+	audio		"audiolog_TFB"
+	
+}
+
+video music8 {
+	name		"Disturbed & KoRn - Forsaken"
+	info		" "
+	video		" "
+	audio		"audiolog_dk"
+	
+}
+
+video music9 {
+	name		"KoRn - Falling Away From Me"
+	info		" "
+	video		" "
+	audio		"audiolog_fafm"
+	
+}
+
+video music0 {
+	name		"Mnemic - Blood Stained"
+	info		" "
+	video		" "
+	audio		"audiolog_blood"
+	
+}
+
+video music11 {
+	name		"Sepultura - Convicted In Life"	
+	info		" "
+	video		" "
+	audio		"audiolog_leet"
+	
+}
+
+video music12 {
+	name		"Mnemic - Tattoos"
+	info		" "
+	video		" "
+	audio		"audiolog_tattoos"
+	
+}
+
+video music13 {
+	name		"Lamb Of God - Redneck"	
+	info		" "
+	video		" "
+	audio		"audiolog_redneck"	
+	
+}
+
+video music14 {
+	name		"Sonic Adv.2 OST - Space Trip Steps"
+	info		" "
+	video		" "
+	audio		"audiolog_sts"
+	
+}
+
+video music15 {
+	name		"Sonic Clang - E1M1"
+	info		" "
+	video		" "
+	audio		"audiolog_sc"
+	
+}
+
+video music16 {
+	name		"Limp Bizkit - My Way"
+	info		" "
+	video		" "
+	audio		"audiolog_myway"
+	
+}
+
+video music17 {
+	name		"Linkin Park Rean. - Pts.of.athrty"
+	info		" "
+	video		" "
+	audio		"audiolog_pts"
+	
+}
+
+video music18 {
+	name		"Unknown - Dum Da De Doo"
+	info		" "
+	video		" "
+	audio		"audiolog_dum"
+	
+}
+
+video music19 {
+	name		"Neurological - X-Factor"
+	info		" "
+	video		" "
+	audio		"audiolog_xfactor"
+	
+}
+
+video music20 {
+	name		"Darude - Sandstorm"
+	info		" "
+	video		" "
+	audio		"audiolog_sandstorm"
+	
+}
+
+video music21 {
+	name		"Flyleaf - Fully Alive"
+	info		" "
+	video		" "
+	audio		"audiolog_fa"
+	
+}
+
+video music22 {
+	name		"Slayer - Bloodline"
+	info		" "
+	video		" "
+	audio		"audiolog_bloodline"
+	
+}
+
+video music23 {
+	name		"Static-X - Kill Your Idols"
+	info		" "
+	video		" "
+	audio		"audiolog_KYI"
+	
+}
+
+video music24 {
+	name		"Comedy - Werecow"
+	info		" "
+	video		" "
+	audio		"audiolog_werecow"
+	
+}
+
+
+video music25 {
+	name		"Scar Symmetry - Illusionist"
+	info		" "
+	video		" "
+	audio		"audiolog_illusionist"
+	
+}
+
+video music26 {
+	name		"Devildriver - End Of The Line"
+	info		" "
+	video		" "
+	audio		"audiolog_end"
+	
+}
+
+video music27 {
+	name		"Devildriver - Swinging The Dead"
+	info		" " 
+	video		" "
+	audio		"audiolog_swinging"
+}
+
+video music28 {
+	name		"In Flames - Trigger"
+	info		" "
+	video		" "
+	audio		"audiolog_trigger"
+}
+
+video music29 {
+	name		"Devildriver - Meet The Wretched"
+	info		" "
+	video		" "
+	audio		"audiolog_meet"
+}
+
+
+	
+
+
+
+
+
+
+

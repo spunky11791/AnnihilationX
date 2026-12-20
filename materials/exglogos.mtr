@@ -1,0 +1,54 @@
+textures/d3refrag/Flowers
+{
+  qer_editorimage		textures/d3refrag/flowers_ed.tga
+  diffusemap    		textures/d3refrag/flowers_d.tga		
+}	
+
+textures/d3refrag/extremegaming
+{
+  qer_editorimage		textures/d3refrag/extremegaming_ed.tga
+  diffusemap    		textures/d3refrag/extremegaming_d.tga		
+}
+
+textures/d3refrag/webpage
+{
+  qer_editorimage		textures/d3refrag/webpage_ed.tga
+  diffusemap    		textures/d3refrag/webpage_d.tga		
+}
+
+textures/d3refrag/congrats
+{
+  qer_editorimage		textures/d3refrag/congrats_ed.tga
+  diffusemap    		textures/d3refrag/congrats_d.tga		
+}
+
+textures/d3refrag/chick1
+{
+  qer_editorimage		textures/d3refrag/chick1_ed.tga
+  diffusemap    		textures/d3refrag/chick1_d.tga		
+}
+
+	
+textures/d3refrag/chick2
+{
+  qer_editorimage		textures/d3refrag/chick2_ed.tga
+  diffusemap    		textures/d3refrag/chick2_d.tga		
+}
+
+textures/d3refrag/chick3
+{
+  qer_editorimage		textures/d3refrag/chick3_ed.tga
+  diffusemap    		textures/d3refrag/chick3_d.tga		
+}
+
+textures/d3refrag/chick4
+{
+  qer_editorimage		textures/d3refrag/chick4_ed.tga
+  diffusemap    		textures/d3refrag/chick4_d.tga		
+}
+
+textures/d3refrag/killzone
+{
+  qer_editorimage		textures/d3refrag/killzone_ed.tga
+  diffusemap    		textures/d3refrag/killzone_d.tga		
+}								

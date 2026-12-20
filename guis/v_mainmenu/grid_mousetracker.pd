@@ -1,0 +1,2110 @@
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+//    Grid AutoScroll
+//
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	windowDef LinesPulseH1 {
+		rect 		0, 0, 640, 480
+		onTime 50 {
+			transition "LineH1::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 100 {
+			transition "LineH2::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 150 {
+			transition "LineH3::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 200 {
+			transition "LineH4::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 250 {
+			transition "LineH5::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 300 {
+			transition "LineH6::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 350 {
+			transition "LineH7::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 400 {
+			transition "LineH8::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 450 {
+			transition "LineH9::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 500 {
+			transition "LineH10::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 550 {
+			transition "LineH11::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 600 {
+			transition "LineH12::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 650 {
+			transition "LineH13::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 700 {
+			transition "LineH14::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 750 {
+			transition "LineH15::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 800 {
+			transition "LineH16::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 850 {
+			transition "LineH17::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 900 {
+			transition "LineH18::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 950 {
+			transition "LineH19::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+
+/////
+
+		onTime 1000 {
+			transition "LineH20::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1050 {
+			transition "LineH21::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 1100 {
+			transition "LineH22::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1150 {
+			transition "LineH23::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1200 {
+			transition "LineH24::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1250 {
+			transition "LineH25::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1300 {
+			transition "LineH26::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 1350 {
+			transition "LineH27::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1400 {
+			transition "LineH28::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1450 {
+			transition "LineH29::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1500 {
+			transition "LineH30::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1550 {
+			transition "LineH31::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 1600 {
+			transition "LineH32::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1650 {
+			transition "LineH33::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1700 {
+			transition "LineH34::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1750 {
+			transition "LineH35::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1800 {
+			transition "LineH36::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 1850 {
+			transition "LineH37::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1900 {
+			transition "LineH38::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 1950 {
+			transition "LineH39::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+
+/////
+
+		onTime 2000 {
+			transition "LineH40::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2050 {
+			transition "LineH41::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 2100 {
+			transition "LineH42::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2150 {
+			transition "LineH43::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2200 {
+			transition "LineH44::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2250 {
+			transition "LineH45::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2300 {
+			transition "LineH46::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 2350 {
+			transition "LineH47::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2400 {
+			transition "LineH48::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2450 {
+			transition "LineH49::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2500 {
+			transition "LineH50::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2550 {
+			transition "LineH51::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 2600 {
+			transition "LineH52::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2650 {
+			transition "LineH53::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2700 {
+			transition "LineH54::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2750 {
+			transition "LineH55::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2800 {
+			transition "LineH56::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 2850 {
+			transition "LineH57::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2900 {
+			transition "LineH58::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 2950 {
+			transition "LineH59::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+
+/////
+
+		onTime 3000 {
+			transition "LineH60::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3050 {
+			transition "LineH61::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 3100 {
+			transition "LineH62::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3150 {
+			transition "LineH63::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3200 {
+			transition "LineH64::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3250 {
+			transition "LineH65::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3300 {
+			transition "LineH66::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 3350 {
+			transition "LineH67::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3400 {
+			transition "LineH68::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3450 {
+			transition "LineH69::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3500 {
+			transition "LineH70::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3550 {
+			transition "LineH71::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 3600 {
+			transition "LineH72::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3650 {
+			transition "LineH73::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3700 {
+			transition "LineH74::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3750 {
+			transition "LineH75::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3800 {
+			transition "LineH76::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 3850 {
+			transition "LineH77::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3900 {
+			transition "LineH78::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 3950 {
+			transition "LineH79::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+
+/////
+
+		onTime 4000 {
+			transition "LineH80::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4050 {
+			transition "LineH81::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 4100 {
+			transition "LineH82::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4150 {
+			transition "LineH83::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4200 {
+			transition "LineH84::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4250 {
+			transition "LineH85::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4300 {
+			transition "LineH86::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 4350 {
+			transition "LineH87::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4400 {
+			transition "LineH88::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4450 {
+			transition "LineH89::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4500 {
+			transition "LineH90::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4550 {
+			transition "LineH91::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 4600 {
+			transition "LineH92::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4650 {
+			transition "LineH93::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4700 {
+			transition "LineH94::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4750 {
+			transition "LineH95::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4800 {
+			transition "LineH96::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 4850 {
+			transition "LineH97::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4900 {
+			transition "LineH98::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 4950 {
+			transition "LineH99::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+
+/////
+
+		onTime 5000 {
+			transition "LineHA0::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5050 {
+			transition "LineHA1::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 5100 {
+			transition "LineHA2::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5150 {
+			transition "LineHA3::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5200 {
+			transition "LineHA4::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5250 {
+			transition "LineHA5::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5300 {
+			transition "LineHA6::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 5350 {
+			transition "LineHA7::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5400 {
+			transition "LineHA8::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5450 {
+			transition "LineHA9::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5500 {
+			transition "LineHB0::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5550 {
+			transition "LineHB1::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 5600 {
+			transition "LineHB2::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5650 {
+			transition "LineHB3::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5700 {
+			transition "LineHB4::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5750 {
+			transition "LineHB5::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5800 {
+			transition "LineHB6::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 5850 {
+			transition "LineHB7::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5900 {
+			transition "LineHB8::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 5950 {
+			transition "LineHB9::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+
+/////
+
+		onTime 6000 {
+			transition "LineHC0::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 6050 {
+			transition "LineHC1::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 6100 {
+			transition "LineHC2::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 6150 {
+			transition "LineHC3::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 6200 {
+			transition "LineHC4::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 6250 {
+			transition "LineHC5::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+		onTime 6300 {
+			transition "LineHC6::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "499" ;
+		}
+		onTime 6350 {
+			transition "LineHC7::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "499" ;
+		}
+
+/////
+
+		onTime 6400 {
+			resetTime "LinesPulseH1" "0" ;
+		}
+	}
+
+///////////////////////////////////////////////////////////////////////////////////////////////
+
+
+	windowDef LinesPulseV1 {
+		rect 		0, 0, 640, 480
+		onTime 0 {
+			transition "LineV1::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 100 {
+			transition "LineV2::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 200 {
+			transition "LineV3::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 300 {
+			transition "LineV4::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 400 {
+			transition "LineV5::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 500 {
+			transition "LineV6::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 600 {
+			transition "LineV7::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 700 {
+			transition "LineV8::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 800 {
+			transition "LineV9::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 900 {
+			transition "LineV10::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 1000 {
+			transition "LineV11::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 1100 {
+			transition "LineV12::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 1200 {
+			transition "LineV13::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 1300 {
+			transition "LineV14::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 1400 {
+			transition "LineV15::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 1500 {
+			transition "LineV16::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 1600 {
+			transition "LineV17::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 1700 {
+			transition "LineV18::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 1800 {
+			transition "LineV19::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+
+/////
+
+		onTime 1900 {
+			transition "LineV20::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 2000 {
+			transition "LineV21::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 2100 {
+			transition "LineV22::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 2200 {
+			transition "LineV23::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 2300 {
+			transition "LineV24::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 2400 {
+			transition "LineV25::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 2500 {
+			transition "LineV26::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 2600 {
+			transition "LineV27::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 2700 {
+			transition "LineV28::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 2800 {
+			transition "LineV29::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 2900 {
+			transition "LineV30::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 3000 {
+			transition "LineV31::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 3100 {
+			transition "LineV32::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 3200 {
+			transition "LineV33::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 3300 {
+			transition "LineV34::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 3400 {
+			transition "LineV35::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 3500 {
+			transition "LineV36::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 3600 {
+			transition "LineV37::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 3700 {
+			transition "LineV38::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 3800 {
+			transition "LineV39::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+
+/////
+
+		onTime 3900 {
+			transition "LineV40::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 4000 {
+			transition "LineV41::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 4100 {
+			transition "LineV42::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 4200 {
+			transition "LineV43::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 4300 {
+			transition "LineV44::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 4400 {
+			transition "LineV45::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 4500 {
+			transition "LineV46::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 4600 {
+			transition "LineV47::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 4700 {
+			transition "LineV48::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 4800 {
+			transition "LineV49::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 4900 {
+			transition "LineV50::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 5000 {
+			transition "LineV51::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 5100 {
+			transition "LineV52::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 5200 {
+			transition "LineV53::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 5300 {
+			transition "LineV54::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 5400 {
+			transition "LineV55::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 5500 {
+			transition "LineV56::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 5600 {
+			transition "LineV57::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 5700 {
+			transition "LineV58::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 5800 {
+			transition "LineV59::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+
+/////
+
+		onTime 5900 {
+			transition "LineV60::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 6000 {
+			transition "LineV61::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 6100 {
+			transition "LineV62::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 6200 {
+			transition "LineV63::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 6300 {
+			transition "LineV64::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 6400 {
+			transition "LineV65::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 6500 {
+			transition "LineV66::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 6600 {
+			transition "LineV67::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 6700 {
+			transition "LineV68::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 6800 {
+			transition "LineV69::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 6900 {
+			transition "LineV70::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 7000 {
+			transition "LineV71::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 7100 {
+			transition "LineV72::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 7200 {
+			transition "LineV73::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 7300 {
+			transition "LineV74::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 7400 {
+			transition "LineV75::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 7500 {
+			transition "LineV76::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 7600 {
+			transition "LineV77::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 7700 {
+			transition "LineV78::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 7800 {
+			transition "LineV79::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+
+/////
+
+		onTime 7900 {
+			transition "LineV80::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 8000 {
+			transition "LineV81::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 8100 {
+			transition "LineV82::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 8200 {
+			transition "LineV83::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 8300 {
+			transition "LineV84::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 8400 {
+			transition "LineV85::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 8500 {
+			transition "LineV86::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 8600 {
+			transition "LineV87::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 8700 {
+			transition "LineV88::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 8800 {
+			transition "LineV89::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 8900 {
+			transition "LineV90::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 9000 {
+			transition "LineV91::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.035" "500" ;
+		}
+		onTime 9100 {
+			transition "LineV92::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 9200 {
+			transition "LineV93::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 9300 {
+			transition "LineV94::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+		onTime 9400 {
+			transition "LineV95::backcolor" "0.6 1 1 0.05" "0.6 1 1 0.015" "500" ;
+		}
+
+/////
+
+		onTime 9500 {
+			resetTime "LinesPulseV1" "0" ;
+		}
+	}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+//    MouseTracker V2
+//
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	windowDef LineH01o {
+		rect 		3, 0, 5, 480
+		onMouseEnter {
+			transition "LineH1::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH02o {
+		rect 		8, 0, 5, 480
+		onMouseEnter {
+			transition "LineH2::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH03o {
+		rect 		13, 0, 5, 480
+		onMouseEnter {
+			transition "LineH3::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH04o {
+		rect 		18, 0, 5, 480
+		onMouseEnter {
+			transition "LineH4::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH05o {
+		rect 		23, 0, 5, 480
+		onMouseEnter {
+			transition "LineH5::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH06o {
+		rect 		28, 0, 5, 480
+		onMouseEnter {
+			transition "LineH6::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH07o {
+		rect 		33, 0, 5, 480
+		onMouseEnter {
+			transition "LineH7::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH08o {
+		rect 		38, 0, 5, 480
+		onMouseEnter {
+			transition "LineH8::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH09o {
+		rect 		43, 0, 5, 480
+		onMouseEnter {
+			transition "LineH9::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH10o {
+		rect 		48, 0, 5, 480
+		onMouseEnter {
+			transition "LineH10::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+	windowDef LineH11o {
+		rect 		53, 0, 5, 480
+		onMouseEnter {
+			transition "LineH11::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH12o {
+		rect 		58, 0, 5, 480
+		onMouseEnter {
+			transition "LineH12::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH13o {
+		rect 		63, 0, 5, 480
+		onMouseEnter {
+			transition "LineH13::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH14o {
+		rect 		68, 0, 5, 480
+		onMouseEnter {
+			transition "LineH14::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH15o {
+		rect 		73, 0, 5, 480
+		onMouseEnter {
+			transition "LineH15::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH16o {
+		rect 		78, 0, 5, 480
+		onMouseEnter {
+			transition "LineH16::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH17o {
+		rect 		83, 0, 5, 480
+		onMouseEnter {
+			transition "LineH17::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH18o {
+		rect 		88, 0, 5, 480
+		onMouseEnter {
+			transition "LineH18::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH19o {
+		rect 		93, 0, 5, 480
+		onMouseEnter {
+			transition "LineH19::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineH20o {
+		rect 		98, 0, 5, 480
+		onMouseEnter {
+			transition "LineH20::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH21o {
+		rect 		103, 0, 5, 480
+		onMouseEnter {
+			transition "LineH21::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH22o {
+		rect 		108, 0, 5, 480
+		onMouseEnter {
+			transition "LineH22::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH23o {
+		rect 		113, 0, 5, 480
+		onMouseEnter {
+			transition "LineH23::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH24o {
+		rect 		118, 0, 5, 480
+		onMouseEnter {
+			transition "LineH24::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH25o {
+		rect 		123, 0, 5, 480
+		onMouseEnter {
+			transition "LineH25::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH26o {
+		rect 		128, 0, 5, 480
+		onMouseEnter {
+			transition "LineH26::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH27o {
+		rect 		133, 0, 5, 480
+		onMouseEnter {
+			transition "LineH27::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH28o {
+		rect 		138, 0, 5, 480
+		onMouseEnter {
+			transition "LineH28::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH29o {
+		rect 		143, 0, 5, 480
+		onMouseEnter {
+			transition "LineH29::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH30o {
+		rect 		148, 0, 5, 480
+		onMouseEnter {
+			transition "LineH30::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+	windowDef LineH31o {
+		rect 		153, 0, 5, 480
+		onMouseEnter {
+			transition "LineH31::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH32o {
+		rect 		158, 0, 5, 480
+		onMouseEnter {
+			transition "LineH32::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH33o {
+		rect 		163, 0, 5, 480
+		onMouseEnter {
+			transition "LineH33::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH34o {
+		rect 		168, 0, 5, 480
+		onMouseEnter {
+			transition "LineH34::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH35o {
+		rect 		173, 0, 5, 480
+		onMouseEnter {
+			transition "LineH35::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH36o {
+		rect 		178, 0, 5, 480
+		onMouseEnter {
+			transition "LineH36::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH37o {
+		rect 		183, 0, 5, 480
+		onMouseEnter {
+			transition "LineH37::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH38o {
+		rect 		188, 0, 5, 480
+		onMouseEnter {
+			transition "LineH38::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH39o {
+		rect 		193, 0, 5, 480
+		onMouseEnter {
+			transition "LineH39::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineH40o {
+		rect 		198, 0, 5, 480
+		onMouseEnter {
+			transition "LineH40::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH41o {
+		rect 		203, 0, 5, 480
+		onMouseEnter {
+			transition "LineH41::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH42o {
+		rect 		208, 0, 5, 480
+		onMouseEnter {
+			transition "LineH42::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH43o {
+		rect 		213, 0, 5, 480
+		onMouseEnter {
+			transition "LineH43::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH44o {
+		rect 		218, 0, 5, 480
+		onMouseEnter {
+			transition "LineH44::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH45o {
+		rect 		223, 0, 5, 480
+		onMouseEnter {
+			transition "LineH45::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH46o {
+		rect 		228, 0, 5, 480
+		onMouseEnter {
+			transition "LineH46::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH47o {
+		rect 		233, 0, 5, 480
+		onMouseEnter {
+			transition "LineH47::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH48o {
+		rect 		238, 0, 5, 480
+		onMouseEnter {
+			transition "LineH48::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH49o {
+		rect 		243, 0, 5, 480
+		onMouseEnter {
+			transition "LineH49::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH50o {
+		rect 		248, 0, 5, 480
+		onMouseEnter {
+			transition "LineH50::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+	windowDef LineH51o {
+		rect 		253, 0, 5, 480
+		onMouseEnter {
+			transition "LineH51::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH52o {
+		rect 		258, 0, 5, 480
+		onMouseEnter {
+			transition "LineH52::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH53o {
+		rect 		263, 0, 5, 480
+		onMouseEnter {
+			transition "LineH53::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH54o {
+		rect 		268, 0, 5, 480
+		onMouseEnter {
+			transition "LineH54::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH55o {
+		rect 		273, 0, 5, 480
+		onMouseEnter {
+			transition "LineH55::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH56o {
+		rect 		278, 0, 5, 480
+		onMouseEnter {
+			transition "LineH56::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH57o {
+		rect 		283, 0, 5, 480
+		onMouseEnter {
+			transition "LineH57::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH58o {
+		rect 		288, 0, 5, 480
+		onMouseEnter {
+			transition "LineH58::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH59o {
+		rect 		293, 0, 5, 480
+		onMouseEnter {
+			transition "LineH59::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineH60o {
+		rect 		298, 0, 5, 480
+		onMouseEnter {
+			transition "LineH60::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH61o {
+		rect 		303, 0, 5, 480
+		onMouseEnter {
+			transition "LineH61::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH62o {
+		rect 		308, 0, 5, 480
+		onMouseEnter {
+			transition "LineH62::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH63o {
+		rect 		313, 0, 5, 480
+		onMouseEnter {
+			transition "LineH63::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH64o {
+		rect 		318, 0, 5, 480
+		onMouseEnter {
+			transition "LineH64::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH65o {
+		rect 		323, 0, 5, 480
+		onMouseEnter {
+			transition "LineH65::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH66o {
+		rect 		328, 0, 5, 480
+		onMouseEnter {
+			transition "LineH66::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH67o {
+		rect 		333, 0, 5, 480
+		onMouseEnter {
+			transition "LineH67::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH68o {
+		rect 		338, 0, 5, 480
+		onMouseEnter {
+			transition "LineH68::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH69o {
+		rect 		343, 0, 5, 480
+		onMouseEnter {
+			transition "LineH69::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH70o {
+		rect 		348, 0, 5, 480
+		onMouseEnter {
+			transition "LineH70::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+	windowDef LineH71o {
+		rect 		353, 0, 5, 480
+		onMouseEnter {
+			transition "LineH71::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH72o {
+		rect 		358, 0, 5, 480
+		onMouseEnter {
+			transition "LineH72::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH73o {
+		rect 		363, 0, 5, 480
+		onMouseEnter {
+			transition "LineH73::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH74o {
+		rect 		368, 0, 5, 480
+		onMouseEnter {
+			transition "LineH74::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH75o {
+		rect 		373, 0, 5, 480
+		onMouseEnter {
+			transition "LineH75::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH76o {
+		rect 		378, 0, 5, 480
+		onMouseEnter {
+			transition "LineH76::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH77o {
+		rect 		383, 0, 5, 480
+		onMouseEnter {
+			transition "LineH77::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH78o {
+		rect 		388, 0, 5, 480
+		onMouseEnter {
+			transition "LineH78::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH79o {
+		rect 		393, 0, 5, 480
+		onMouseEnter {
+			transition "LineH79::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineH80o {
+		rect 		398, 0, 5, 480
+		onMouseEnter {
+			transition "LineH80::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH81o {
+		rect 		403, 0, 5, 480
+		onMouseEnter {
+			transition "LineH81::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH82o {
+		rect 		408, 0, 5, 480
+		onMouseEnter {
+			transition "LineH82::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH83o {
+		rect 		413, 0, 5, 480
+		onMouseEnter {
+			transition "LineH83::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH84o {
+		rect 		418, 0, 5, 480
+		onMouseEnter {
+			transition "LineH84::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH85o {
+		rect 		423, 0, 5, 480
+		onMouseEnter {
+			transition "LineH85::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH86o {
+		rect 		428, 0, 5, 480
+		onMouseEnter {
+			transition "LineH86::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH87o {
+		rect 		433, 0, 5, 480
+		onMouseEnter {
+			transition "LineH87::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH88o {
+		rect 		438, 0, 5, 480
+		onMouseEnter {
+			transition "LineH88::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH89o {
+		rect 		443, 0, 5, 480
+		onMouseEnter {
+			transition "LineH89::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH90o {
+		rect 		448, 0, 5, 480
+		onMouseEnter {
+			transition "LineH90::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+	windowDef LineH91o {
+		rect 		453, 0, 5, 480
+		onMouseEnter {
+			transition "LineH91::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH92o {
+		rect 		458, 0, 5, 480
+		onMouseEnter {
+			transition "LineH92::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH93o {
+		rect 		463, 0, 5, 480
+		onMouseEnter {
+			transition "LineH93::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH94o {
+		rect 		468, 0, 5, 480
+		onMouseEnter {
+			transition "LineH94::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH95o {
+		rect 		473, 0, 5, 480
+		onMouseEnter {
+			transition "LineH95::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH96o {
+		rect 		478, 0, 5, 480
+		onMouseEnter {
+			transition "LineH96::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineH97o {
+		rect 		483, 0, 5, 480
+		onMouseEnter {
+			transition "LineH97::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH98o {
+		rect 		488, 0, 5, 480
+		onMouseEnter {
+			transition "LineH98::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineH99o {
+		rect 		493, 0, 5, 480
+		onMouseEnter {
+			transition "LineH99::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineHA0o {
+		rect 		498, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA0::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHA1o {
+		rect 		503, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA1::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineHA2o {
+		rect 		508, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA2::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHA3o {
+		rect 		513, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA3::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHA4o {
+		rect 		518, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA4::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHA5o {
+		rect 		523, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA5::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHA6o {
+		rect 		528, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA6::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineHA7o {
+		rect 		533, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA7::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHA8o {
+		rect 		538, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA8::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHA9o {
+		rect 		543, 0, 5, 480
+		onMouseEnter {
+			transition "LineHA9::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHB0o {
+		rect 		548, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB0::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+	windowDef LineHB1o {
+		rect 		553, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB1::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineHB2o {
+		rect 		558, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB2::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHB3o {
+		rect 		563, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB3::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHB4o {
+		rect 		568, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB4::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHB5o {
+		rect 		573, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB5::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHB6o {
+		rect 		578, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB6::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineHB7o {
+		rect 		583, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB7::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHB8o {
+		rect 		588, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB8::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHB9o {
+		rect 		593, 0, 5, 480
+		onMouseEnter {
+			transition "LineHB9::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineHC0o {
+		rect 		598, 0, 5, 480
+		onMouseEnter {
+			transition "LineHC0::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHC1o {
+		rect 		603, 0, 5, 480
+		onMouseEnter {
+			transition "LineHC1::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineHC2o {
+		rect 		608, 0, 5, 480
+		onMouseEnter {
+			transition "LineHC2::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHC3o {
+		rect 		613, 0, 5, 480
+		onMouseEnter {
+			transition "LineHC3::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHC4o {
+		rect 		618, 0, 5, 480
+		onMouseEnter {
+			transition "LineHC4::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHC5o {
+		rect 		623, 0, 5, 480
+		onMouseEnter {
+			transition "LineHC5::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineHC6o {
+		rect 		628, 0, 5, 480
+		onMouseEnter {
+			transition "LineHC6::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineHC7o {
+		rect 		633, 0, 5, 480
+		onMouseEnter {
+			transition "LineHC7::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+
+
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+
+	windowDef LineV1o {
+		rect 		0, 3, 640,3
+		onMouseEnter {
+			transition "LineV1::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV2o {
+		rect 		0, 8, 640,3
+		onMouseEnter {
+			transition "LineV2::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV3o {
+		rect 		0, 13, 640,3
+		onMouseEnter {
+			transition "LineV3::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV4o {
+		rect 		0, 18, 640,3
+		onMouseEnter {
+			transition "LineV4::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV5o {
+		rect 		0, 23, 640,3
+		onMouseEnter {
+			transition "LineV5::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV6o {
+		rect 		0, 28, 640,3
+		onMouseEnter {
+			transition "LineV6::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV7o {
+		rect 		0, 33, 640,3
+		onMouseEnter {
+			transition "LineV7::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV8o {
+		rect 		0, 38, 640,3
+		onMouseEnter {
+			transition "LineV8::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV9o {
+		rect 		0, 43, 640,3
+		onMouseEnter {
+			transition "LineV9::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV10o {
+		rect 		0, 48, 640,3
+		onMouseEnter {
+			transition "LineV10::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV11o {
+		rect 		0, 53, 640,3
+		onMouseEnter {
+			transition "LineV11::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV12o {
+		rect 		0, 58, 640,3
+		onMouseEnter {
+			transition "LineV12::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV13o {
+		rect 		0, 63, 640,3
+		onMouseEnter {
+			transition "LineV13::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV14o {
+		rect 		0, 68, 640,3
+		onMouseEnter {
+			transition "LineV14::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV15o {
+		rect 		0, 73, 640,3
+		onMouseEnter {
+			transition "LineV15::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV16o {
+		rect 		0, 78, 640,3
+		onMouseEnter {
+			transition "LineV16::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV17o {
+		rect 		0, 83, 640,3
+		onMouseEnter {
+			transition "LineV17::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV18o {
+		rect 		0, 88, 640,3
+		onMouseEnter {
+			transition "LineV18::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV19o {
+		rect 		0, 93, 640,3
+		onMouseEnter {
+			transition "LineV19::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV20o {
+		rect 		0, 98, 640,3
+		onMouseEnter {
+			transition "LineV20::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineV21o {
+		rect 		0, 103, 640,3
+		onMouseEnter {
+			transition "LineV21::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV22o {
+		rect 		0, 108, 640,3
+		onMouseEnter {
+			transition "LineV22::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV23o {
+		rect 		0, 113, 640,3
+		onMouseEnter {
+			transition "LineV23::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV24o {
+		rect 		0, 118, 640,3
+		onMouseEnter {
+			transition "LineV24::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV25o {
+		rect 		0, 123, 640,3
+		onMouseEnter {
+			transition "LineV25::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV26o {
+		rect 		0, 128, 640,3
+		onMouseEnter {
+			transition "LineV26::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV27o {
+		rect 		0, 133, 640,3
+		onMouseEnter {
+			transition "LineV27::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV28o {
+		rect 		0, 138, 640,3
+		onMouseEnter {
+			transition "LineV28::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV29o {
+		rect 		0, 143, 640,3
+		onMouseEnter {
+			transition "LineV29::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV30o {
+		rect 		0, 148, 640,3
+		onMouseEnter {
+			transition "LineV30::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV31o {
+		rect 		0, 153, 640,3
+		onMouseEnter {
+			transition "LineV31::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV32o {
+		rect 		0, 158, 640,3
+		onMouseEnter {
+			transition "LineV32::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV33o {
+		rect 		0, 163, 640,3
+		onMouseEnter {
+			transition "LineV33::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV34o {
+		rect 		0, 168, 640,3
+		onMouseEnter {
+			transition "LineV34::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV35o {
+		rect 		0, 173, 640,3
+		onMouseEnter {
+			transition "LineV35::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV36o {
+		rect 		0, 178, 640,3
+		onMouseEnter {
+			transition "LineV36::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV37o {
+		rect 		0, 183, 640,3
+		onMouseEnter {
+			transition "LineV37::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV38o {
+		rect 		0, 188, 640,3
+		onMouseEnter {
+			transition "LineV38::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV39o {
+		rect 		0, 193, 640,3
+		onMouseEnter {
+			transition "LineV39::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV40o {
+		rect 		0, 198, 640,3
+		onMouseEnter {
+			transition "LineV40::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineV41o {
+		rect 		0, 203, 640,3
+		onMouseEnter {
+			transition "LineV41::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV42o {
+		rect 		0, 208, 640,3
+		onMouseEnter {
+			transition "LineV42::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV43o {
+		rect 		0, 213, 640,3
+		onMouseEnter {
+			transition "LineV43::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV44o {
+		rect 		0, 218, 640,3
+		onMouseEnter {
+			transition "LineV44::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV45o {
+		rect 		0, 223, 640,3
+		onMouseEnter {
+			transition "LineV45::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV46o {
+		rect 		0, 228, 640,3
+		onMouseEnter {
+			transition "LineV46::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV47o {
+		rect 		0, 233, 640,3
+		onMouseEnter {
+			transition "LineV47::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV48o {
+		rect 		0, 238, 640,3
+		onMouseEnter {
+			transition "LineV48::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV49o {
+		rect 		0, 243, 640,3
+		onMouseEnter {
+			transition "LineV49::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV50o {
+		rect 		0, 248, 640,3
+		onMouseEnter {
+			transition "LineV50::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV51o {
+		rect 		0, 253, 640,3
+		onMouseEnter {
+			transition "LineV51::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV52o {
+		rect 		0, 258, 640,3
+		onMouseEnter {
+			transition "LineV52::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV53o {
+		rect 		0, 263, 640,3
+		onMouseEnter {
+			transition "LineV53::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV54o {
+		rect 		0, 268, 640,3
+		onMouseEnter {
+			transition "LineV54::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV55o {
+		rect 		0, 273, 640,3
+		onMouseEnter {
+			transition "LineV55::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV56o {
+		rect 		0, 278, 640,3
+		onMouseEnter {
+			transition "LineV56::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV57o {
+		rect 		0, 283, 640,3
+		onMouseEnter {
+			transition "LineV57::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV58o {
+		rect 		0, 288, 640,3
+		onMouseEnter {
+			transition "LineV58::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV59o {
+		rect 		0, 293, 640,3
+		onMouseEnter {
+			transition "LineV59::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV60o {
+		rect 		0, 298, 640,3
+		onMouseEnter {
+			transition "LineV60::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineV61o {
+		rect 		0, 303, 640,3
+		onMouseEnter {
+			transition "LineV61::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV62o {
+		rect 		0, 308, 640,3
+		onMouseEnter {
+			transition "LineV62::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV63o {
+		rect 		0, 313, 640,3
+		onMouseEnter {
+			transition "LineV63::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV64o {
+		rect 		0, 318, 640,3
+		onMouseEnter {
+			transition "LineV64::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV65o {
+		rect 		0, 323, 640,3
+		onMouseEnter {
+			transition "LineV65::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV66o {
+		rect 		0, 328, 640,3
+		onMouseEnter {
+			transition "LineV66::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV67o {
+		rect 		0, 333, 640,3
+		onMouseEnter {
+			transition "LineV67::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV68o {
+		rect 		0, 338, 640,3
+		onMouseEnter {
+			transition "LineV68::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV69o {
+		rect 		0, 343, 640,3
+		onMouseEnter {
+			transition "LineV69::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV70o {
+		rect 		0, 348, 640,3
+		onMouseEnter {
+			transition "LineV70::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV71o {
+		rect 		0, 353, 640,3
+		onMouseEnter {
+			transition "LineV71::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV72o {
+		rect 		0, 358, 640,3
+		onMouseEnter {
+			transition "LineV72::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV73o {
+		rect 		0, 363, 640,3
+		onMouseEnter {
+			transition "LineV73::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV74o {
+		rect 		0, 368, 640,3
+		onMouseEnter {
+			transition "LineV74::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV75o {
+		rect 		0, 373, 640,3
+		onMouseEnter {
+			transition "LineV75::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV76o {
+		rect 		0, 378, 640,3
+		onMouseEnter {
+			transition "LineV76::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV77o {
+		rect 		0, 383, 640,3
+		onMouseEnter {
+			transition "LineV77::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV78o {
+		rect 		0, 388, 640,3
+		onMouseEnter {
+			transition "LineV78::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV79o {
+		rect 		0, 393, 640,3
+		onMouseEnter {
+			transition "LineV79::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV80o {
+		rect 		0, 398, 640,3
+		onMouseEnter {
+			transition "LineV80::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+
+/////
+
+	windowDef LineV81o {
+		rect 		0, 403, 640,3
+		onMouseEnter {
+			transition "LineV81::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV82o {
+		rect 		0, 408, 640,3
+		onMouseEnter {
+			transition "LineV82::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV83o {
+		rect 		0, 413, 640,3
+		onMouseEnter {
+			transition "LineV83::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV84o {
+		rect 		0, 418, 640,3
+		onMouseEnter {
+			transition "LineV84::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV85o {
+		rect 		0, 423, 640,3
+		onMouseEnter {
+			transition "LineV85::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV86o {
+		rect 		0, 428, 640,3
+		onMouseEnter {
+			transition "LineV86::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV87o {
+		rect 		0, 433, 640,3
+		onMouseEnter {
+			transition "LineV87::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV88o {
+		rect 		0, 438, 640,3
+		onMouseEnter {
+			transition "LineV88::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV89o {
+		rect 		0, 443, 640,3
+		onMouseEnter {
+			transition "LineV89::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV90o {
+		rect 		0, 448, 640,3
+		onMouseEnter {
+			transition "LineV90::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV91o {
+		rect 		0, 453, 640,3
+		onMouseEnter {
+			transition "LineV91::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV92o {
+		rect 		0, 458, 640,3
+		onMouseEnter {
+			transition "LineV92::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.035" "150" ;
+		}
+	}
+	windowDef LineV93o {
+		rect 		0, 463, 640,3
+		onMouseEnter {
+			transition "LineV93::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV94o {
+		rect 		0, 468, 640,3
+		onMouseEnter {
+			transition "LineV94::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}
+	windowDef LineV95o {
+		rect 		0, 473, 640,3
+		onMouseEnter {
+			transition "LineV95::backcolor" "0.6 1 1 0.1" "0.6 1 1 0.015" "150" ;
+		}
+	}

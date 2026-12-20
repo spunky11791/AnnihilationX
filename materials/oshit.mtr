@@ -1,0 +1,4 @@
+oshit_tex //name of texture in editor
+{
+		diffusemap        textures/custom/oshit.tga //accual texture
+}

@@ -1,0 +1,4 @@
+kendra_tex //name of texture in editor
+{
+		diffusemap        textures/custom/kendra.tga //accual texture
+}

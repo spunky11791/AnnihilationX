@@ -1,0 +1,29 @@
+textures/shamino5/janine01
+{ 
+    qer_editorimage  textures/shamino5/janine01.tga       // custom DOOMEdit material preview image 
+
+    diffusemap       textures/shamino5/janine01.tga        // color and value information for the material 
+   
+}
+
+
+textures/shamino5/janine02
+
+{ 
+    qer_editorimage  textures/shamino5/janine02.tga       // custom DOOMEdit material preview image 
+
+    diffusemap       textures/shamino5/janine02.tga        // color and value information for the material 
+    
+}
+
+textures/shamino5/janine03
+
+{ 
+    qer_editorimage  textures/shamino5/janine03.tga       // custom DOOMEdit material preview image 
+
+    diffusemap       textures/shamino5/janine03.tga        // color and value information for the material 
+    
+}
+
+
+

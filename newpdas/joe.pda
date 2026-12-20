@@ -1,0 +1,43 @@
+// NO audio files in the personal pda and subsequently no video files in other pdas
+// all vidoes are downloaded to your personal pda and individual pdas can contain
+// audio logs
+
+pda joe {
+	name		"^9Joe"
+	fullname	"^9Joe R. Hernandez"
+	icon		"guis/generic/meterdirty.gui"
+	id		"x666-69"
+	post		"Friend of ^5Spunky"				// for the personal pda this is ignored and current location is used instead
+	title		"White person"					// this is used for title or rank ( for the player )
+	security	""			// only set this if it contains a new security clearance.. as far as the pda and hud goes this is informational only
+	pda_email	"joe1"
+	pda_email	"joe1"
+}
+
+
+email joe1
+{
+	date		"11-9-06"
+	to			"Player"
+	from		"^9Joe"
+	subject		"Douchebags"
+	text 
+	{
+	"Hey douchebags\n\n"
+	"I Hate humanity and you, suck on meh cock.\n"
+	"HAHAHAH"
+	}
+}
+
+email joe2
+{
+	date		"11-9-06"
+	to		"^5Spunky"
+	from		"^9Joe"
+	subject		"WEEEEEEEEEEEEEEEEEEEEEEEE!"	
+	text
+	{
+	"SUCK MEH COCK BEESHES!!!!\n\n"
+	"YOU FAIL HORRABELY"
+	}
+}

@@ -1,0 +1,274 @@
+
+/***********************************************************************
+
+ moveable items
+
+***********************************************************************/
+
+entityDef moveable_item_default {
+	"inherit"				"item_default"
+	"spawnclass"				"idMoveableItem"
+
+	"density"				"0.05"			// DFM
+	"friction"				"0.2"
+	"bouncyness"				"0.3"
+	"gib"					"0"
+	"snd_bounce"				"smallbox"		// dfm
+
+	"explode"				"0"
+	"unbindondeath"				"0"
+	"health"				"0"
+	"nodrop"				"1"	// 0
+	"noimpact"				"0"
+	"notpushable"				"0"
+	"clipshrink"				"1"	// 0
+	"allowstep"				"1"
+	"nonsolid"				"0"			// dfm
+
+	"fx_collide"				"fx/spark.fx"
+}
+
+entityDef moveable_item_shield {
+	"inherit"				"item_shield"	// "moveable_item_armor_shard"	// "moveable_item_default"
+	"spawnclass"				"idMoveable"	// "idMoveableItem"
+	"model"					"models/monsters/zsecurity/zsheild.lwo"
+	"density"				"0.05"
+	"friction"				"0.2"
+	"bouncyness"				"0.1"
+	"nopulse"				"1"
+	"gib"					"0"			// was 1
+	"model_gib"				""
+	"snd_bounce"				"smallpanel_impact"
+}
+
+entityDef moveable_item_lantern {
+	"inherit"					"moveable_base"	// "moveable_item_default"
+	"spawnclass"				"idMoveable"	// "idMoveableItem"
+	"model"						"models/items/lantern/lantern_world.lwo"
+	//"broken"					"models/items/lantern/lantern_world_broken.lwo"	// dfm added
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.2"		// was 0.1
+	//"skin"						"skins/models/mapobjects/lanternoff.skin"	// was uncomm.
+	"nopulse"					"1"
+	"snd_bounce"				"tray_impact"
+}
+
+entityDef moveable_item_lantern_off {
+	"inherit"					"moveable_base"	// "moveable_item_lantern"
+	"spawnclass"				"idMoveable"	// "idMoveableItem"
+	"model"						"models/items/lantern/lantern_world.lwo"
+	//"broken"					"models/items/lantern/lantern_world_broken.lwo"	// dfm added
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.2"		// was 0.1
+	"skin"						"skins/models/mapobjects/lanternoff.skin"	// was uncomm.
+	"nopulse"					"1"
+	"snd_bounce"				"tray_impact"
+}
+
+entityDef moveable_item_tabletpc {
+	"inherit"					"moveable_base"	// "moveable_item_default"
+	"model"						"models/mapobjects/mcity/deskcomp/deskcomp.lwo"	// was "models/items/tablet/tablet_world.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"nopulse"					"1"
+
+	"fx_collide"				"fx/sparks.fx"		// dfm
+}
+
+entityDef moveable_item_helmet {
+	"inherit"					"moveable_base"	// "moveable_item_default"
+	"model"						"models/characters/sarge2/w_helmet.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"nopulse"					"1"
+	"snd_bounce"				"smallbox"		// dfm
+}
+
+entityDef moveable_item_skull_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/skull_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+
+	"snd_footstep"				"monster_demon_revenant_footstep"	// dfm
+	"snd_thud"					"monster_demon_revenant_thud"	// dfm
+	"snd_bounce"				"monster_demon_revenant_thud"	// dfm
+	//"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_head_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/head_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+	"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_torso_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/torso_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+	"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_rup_arm_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/rup_arm_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+	"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_left_waist_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/left_waist_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+	"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_lup_leg_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/lup_leg_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+	"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_rup_leg_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/rup_leg_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+	"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_rup2_leg_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/rup2_leg_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+	"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_pelvis_pork {
+	"inherit"				"moveable_base"		//"moveable_item_default"
+	"model"						"models/gibs/pelvis_pork.lwo"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0.1"
+	"smoke_trail"				"gibwound.prt"
+	"nopulse"					"1"
+	"snd_bounce"				"bodyparts"
+
+	"fx_collide"				"fx/blood.fx"
+}
+
+entityDef moveable_item_armor_security {
+	"inherit"				"item_armor_security"
+	"spawnclass"				"idMoveableItem"
+	"density"				"0.05"
+	"friction"				"0.4"
+	"bouncyness"				"0.1"
+	"nopulse"				"1"
+
+	"snd_bounce"				"metal_barrel_impact"
+}
+
+entityDef moveable_item_armor_shard {
+	"inherit"				"item_armor_shard"
+	"editor_mins"				"-8 -8 0"
+	"editor_maxs"				"8 8 16"
+	"inherit"				"item_armor_shard"
+	"spawnclass"				"idMoveableItem"
+	"model"					"models/items/armor/d3xp_armor_shard_lo.lwo"
+	"density"				"0.05"
+	"friction"				"0.4"
+	"bouncyness"				"0.1"
+	"nopulse"				"1"
+
+	"snd_bounce"				"metal_barrel_impact"
+}
+
+entityDef moveable_item_medkit {
+	"inherit"				"item_medkit"
+	"spawnclass"				"idMoveableItem"
+	"density"				"0.05"
+	"friction"				"0.3"
+	"bouncyness"				"0.1"
+	"nopulse"				"1"
+	"snd_bounce"				"hollow_plastic"
+}
+
+entityDef moveable_item_medkit_small {
+	"inherit"				"item_medkit_small"
+	"editor_mins"				"-8 -8 0"
+	"editor_maxs"				"8 8 16"
+	"inherit"				"item_medkit_small"
+	"spawnclass"				"idMoveableItem"
+	"model"					"models/items/medkit/d3xp_medkit_small.lwo"
+	"density"				"0.05"
+	"friction"				"0.4"
+	"bouncyness"				"0.1"
+	"nopulse"				"1"
+
+	"snd_bounce"				"smallbox"
+}
+
+entityDef moveable_item_backpack {
+	"inherit"					"item_backpack"
+	"spawnclass"				"idMoveableItem"
+	"model" 					"models/items/powerups/d3xp_backpack.lwo"
+	"inv_name"					"#str_03084"
+	"density"					"0.05"
+	"friction"					"0.2"
+	"bouncyness"				"0"
+	"nopulse"					"1"
+
+	"snd_bounce"				"smallbox"
+}

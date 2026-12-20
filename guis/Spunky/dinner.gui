@@ -1,0 +1,32 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	windowDef unnamed
+	{
+		rect	238,34,86,36
+		visible	1
+		forecolor	0,1,0,1
+		text	"I wonder"
+		textscale	0.31999999
+	}
+	windowDef unnamed1
+	{
+		rect	169,70,206,29
+		visible	1
+		forecolor	0,1,0,1
+		text	"what i am having"
+		textscale	0.31999999
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed2
+	{
+		rect	114,103,330,32
+		visible	1
+		forecolor	0,1,0,1
+		text	"for dinner??? do you know??"
+		textscale	0.31999999
+		textalign	1
+		font	"fonts/english"
+	}
+}

@@ -1,0 +1,519 @@
+// MP D3 PINK1
+
+skin skins/characters/player/marine_mp_purple {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_pink1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_pink1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_purple_death {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_pink1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_pink1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_purple_invuln {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_pink1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom models/items/powerups/atom_green
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_pink1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_purple_death_invuln {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_pink1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom models/items/powerups/atom_green
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_pink1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_purple_berserk {
+	//HEADS
+	models/characters/sarge2/helmet textures/common/nodraw
+	//models/items/powerups/blite1 textures/common/nodraw
+	//models/items/powerups/blite2 textures/common/nodraw
+	//models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker models/items/powerups/berserker_collide
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	//models/items/powerups/berserkerfx textures/common/nodraw
+	//models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_pink1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_purple_death_berserk {
+	//HEADS
+	models/characters/sarge2/helmet textures/common/nodraw
+	//models/items/powerups/blite1 textures/common/nodraw
+	//models/items/powerups/blite2 textures/common/nodraw
+	//models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker models/items/powerups/berserker_collide
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	//models/items/powerups/berserkerfx textures/common/nodraw
+	//models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_pink1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_purple_death_stump {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_pink1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	//models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_pink1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_purple_withskel {
+	//HEADS
+
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_pink1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_pink1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+
+// MP D3 GREY1
+
+skin skins/characters/player/marine_mp_grey {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_grey1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_grey1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_grey_death {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_grey1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_grey1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_grey_invuln {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_grey1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom models/items/powerups/atom_green
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_grey1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_grey_death_invuln {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_grey1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom models/items/powerups/atom_green
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_grey1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_grey_berserk {
+	//HEADS
+	models/characters/sarge2/helmet textures/common/nodraw
+	//models/items/powerups/blite1 textures/common/nodraw
+	//models/items/powerups/blite2 textures/common/nodraw
+	//models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker models/items/powerups/berserker_collide
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	//models/items/powerups/berserkerfx textures/common/nodraw
+	//models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_grey1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_grey_death_berserk {
+	//HEADS
+	models/characters/sarge2/helmet textures/common/nodraw
+	//models/items/powerups/blite1 textures/common/nodraw
+	//models/items/powerups/blite2 textures/common/nodraw
+	//models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker models/items/powerups/berserker_collide
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	//models/items/powerups/berserkerfx textures/common/nodraw
+	//models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_grey1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_grey_death_stump {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_grey1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	//models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_grey1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_grey_withskel {
+	//HEADS
+
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_grey1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_grey1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+
+// MP D3 ORANGE1
+
+skin skins/characters/player/marine_mp_orange {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_orange1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_orange1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_orange_death {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_orange1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_orange1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_orange_invuln {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_orange1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom models/items/powerups/atom_green
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_orange1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_orange_death_invuln {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_orange1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom models/items/powerups/atom_green
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_orange1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_orange_berserk {
+	//HEADS
+	models/characters/sarge2/helmet textures/common/nodraw
+	//models/items/powerups/blite1 textures/common/nodraw
+	//models/items/powerups/blite2 textures/common/nodraw
+	//models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker models/items/powerups/berserker_collide
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	//models/items/powerups/berserkerfx textures/common/nodraw
+	//models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_orange1
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_orange_death_berserk {
+	//HEADS
+	models/characters/sarge2/helmet textures/common/nodraw
+	//models/items/powerups/blite1 textures/common/nodraw
+	//models/items/powerups/blite2 textures/common/nodraw
+	//models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker models/items/powerups/berserker_collide
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	//models/items/powerups/berserkerfx textures/common/nodraw
+	//models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_orange1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_orange_death_stump {
+	//HEADS
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_orange1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	//models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_orange1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/marine_mp_orange_withskel {
+	//HEADS
+
+	models/characters/sarge2/helmet models/characters/marine/vhelmet_d3_orange1
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine models/characters/marine/vmarine_orange1
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+

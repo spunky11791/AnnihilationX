@@ -1,0 +1,47 @@
+// NO audio files in the personal pda and subsequently no video files in other pdas
+// all vidoes are downloaded to your personal pda and individual pdas can contain
+// audio logs
+
+pda Shadow {
+	name		"Carson"
+	fullname	"Carson T. Baugh"
+	icon		"guis/generic/spheredirty.gui"
+	id		"x286-67"
+	post		"Delta 3"				// for the personal pda this is ignored and current location is used instead
+	title		"Tester"					// this is used for title or rank ( for the player )
+	security	""			// only set this if it contains a new security clearance.. as far as the pda and hud goes this is informational only
+	pda_email	"shadow1"
+	pda_email	"shadow2"
+}
+
+
+email shadow1
+{
+	date		"10-22-06"
+	to			"Players"
+	from		"^4ShaDoW"
+	subject		"PDA"
+	text 
+	{
+	"Wow, I bet you spent all that time looking around here for my PDA and now, you finally found it. I must say congratulations to you. So now that you have found MY PDA you have to find the others. If you already found them then you are a better and more dedicated ^1A^9n^1n^9i^1h^9i^1l^9a^1t^9i^1o^9n ^1X ^0fan than I am.\n\n"
+	"Congrats\n"
+	"-^4ShaDoW"
+
+	}
+}
+
+email shadow2
+{
+	date		"10-22-06"
+	to			"^5Spunky"
+	from		"^4ShaDoW"
+	subject		"AX"
+	text 
+	{
+	"I heard you were making another mod for the Anni series and I must hand it to you ^5Spunky^0, you have outdone yourself on this one. Congrats to you for making another great mod. I also enjoy the PDA playlist you have implemented, gives me something to listen to while I just obliterate Demons and stuff.\n\n"
+	"-^4ShaDoW"
+
+	}
+}
+
+

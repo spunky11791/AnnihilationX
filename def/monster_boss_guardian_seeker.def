@@ -1,0 +1,99 @@
+/***********************************************************************
+
+	monster_boss_guardian_seeker.def
+
+***********************************************************************/
+
+export James {
+ 	options -prefix GSE_ -sourcedir models/monsters/gseeker/cycles -destdir models/md5/monsters/gseeker
+
+	mesh	gseeker_mesh.mb -rotate 90 -dest gseeker
+	anim	af_pose.mb -rotate 90
+	anim	idle3.mb -rotate 90
+	anim	travel3.mb -rotate 90
+	anim	sight3.mb -rotate 90
+	anim	teleport3.mb -rotate 90
+	anim	pain3.mb -rotate 90
+}
+
+model monster_boss_guardian_seeker {
+	mesh						    models/md5/monsters/gseeker/gseeker.md5mesh
+	channel torso					( *origin )
+	offset							( 0 0 -48 )
+
+	anim idle				     	models/md5/monsters/gseeker/idle3.md5anim
+	anim fly			            models/md5/monsters/gseeker/travel3.md5anim
+	anim charge						models/md5/monsters/gseeker/travel3.md5anim
+	anim sight						models/md5/monsters/gseeker/sight3.md5anim
+	anim teleport			     	models/md5/monsters/gseeker/teleport3.md5anim
+	anim pain 						models/md5/monsters/gseeker/pain3.md5anim
+	anim initial					models/md5/monsters/gseeker/af_pose.md5anim
+}
+
+entityDef monster_boss_guardian_seeker {
+	"inherit"						"monster_default"
+	"scriptobject"					"monster_boss_guardian_seeker"
+	"model"							"monster_boss_guardian_seeker"
+	"model_lightbeam"				"models/monsters/gseeker/gseeker_flare_on_orig.lwo"
+	"size"							"48 48 82"
+	"on_activate"					"sight"		// was ""
+	"use_aas"						"aas48"
+	"team"							"14"			// was 1
+	"rank"							"1"			// was 0
+	"health"						"90"		// was 70
+	"turn_rate"						"360"
+	//"offsetModel"					"0 0 16"	// dfm
+
+	"fly_offset"					"130"		// was 160
+	"fly_speed"						"600"		// was 500
+	"fly_seek_scale"				"4"			// dfm
+	"fly_roll_max"					"45"		// dfm
+	"fly_roll_scale"				"90"		// dfm
+	"fly_pitch_scale"				"45"		// dfm
+	"fly_pitch_max"					"30"		// dfm
+
+	//Light that spawns in front of the Seeker (normally used in monster_flying_forgotten and now, in LostSoul !)
+	"mtr_seeker_light1"				"lights/lanternglow"	// "lights/square"
+	"seeker_light1_color"				"1.8 .6 .15"	// ".8 .6 .15"
+	"mtr_seeker_light2"				"lights/lanternglow"	// "lights/square"
+	"seeker_light2_color"				"1.8 .6 .15"	// ".8 .6 .15"
+
+	"forgotten_light"				"1"
+	"mtr_forgotten_light"				"lights/lanternglow"	// "lights/square"
+	"forgotten_light_radius"			"96"
+	"forgotten_light_offset"			"30 0 -15"		// "30 0 -15"
+	"forgotten_light_color"				"1.8 .6 .15"	// ".8 .6 .15"
+
+	"mass"   						"250"		// was 200
+	"burnaway"						"2.50"		// was 0.25
+	"smoke_burnParticleSystem"	    "burn_imp.prt-chest"	// dfm
+
+	"fov"							"300"		// added by DFM
+	"attack_cone"					"70"		// added by DFM
+	"gib"							"1"			// added by DFM
+
+	"bone_flytilt"					"body"
+
+	//"smokeParticleSystem"			"brain_1"	// was commented out !
+
+	"def_light1"					"seeker_light1"
+	"def_light2"					"seeker_light2"
+
+	"snd_sight"   					"monster_boss_guardian_seeker_sight"
+	"snd_death"					"monster_boss_guardian_seeker_die"
+	"snd_burn"					"monster_demon_tick_burn"		// dfm added
+}
+
+entityDef seeker_light1 {
+	"inherit"					"light"
+	"model"						""
+	"radius"					"128"		// was 64
+	"texture"					"lights/lanternglow"
+}
+
+entityDef seeker_light2 {
+	"inherit"					"light"
+	"model"						""
+	"radius"					"256"		// was 128
+	"texture"					"lights/spot01"
+}

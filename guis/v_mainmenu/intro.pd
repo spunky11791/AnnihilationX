@@ -1,0 +1,172 @@
+// Intro Sequence
+
+	windowDef VSquishy {
+		rect		0,0,0,0
+		visible		0
+		notime		1
+
+		onTime 0 {
+                        set        "VidMask::rect" "0 0 640 480" ;
+			set        "StartBlackFade::rect" "0 0 640 480" ;
+			set        "VLoadingMars::rect" "0 0 640 480" ;
+			set        "VidLogo::rect" "102 75 436 328" ;
+			set        "VBlackFade::rect" "0 0 640 480" ;
+
+			set	   "cmd"          "play guisounds_idlogo" ;
+			resetCinematics ;
+                        set        "desktop::doomme" "0" ;
+		}
+		onTime 100 {
+                        if ("desktop::doomme" == 0) {
+			transition "VLoadingMars::matcolor" "1 1 1 1" "1 1 1 0" "400" ;
+                       }
+		}
+		onTime 12300 {
+                        if ("desktop::doomme" == 0) {
+			transition "VBlackFade::backcolor" "0 0 0 0" "0 0 0 1" "200" ;
+			transition "VScanlines::matcolor" ".25 .25 .25 .5" "0 0 0 0" "200" ;
+                       }
+		}
+		onTime 12500 {
+                        if ("desktop::doomme" == 0) {
+			set        "VidLogo::rect" "0 0 0 0" ;
+                       }
+		}
+		onTime 13000 {
+                        if ("desktop::doomme" == 0) {
+			set "VidMask::rect" "0 0 0 0" ;
+			set "vidtech4::matcolor" "1 1 1 1" ;
+			transition "VBlackFade::backcolor" "0 0 0 1" "0 0 0 0" "600" ;
+			transition "vidtech4::rect" "270 140 100 200" "265 130 110 220" "3200" ;
+                       }
+		}
+		onTime 15000 {
+                        if ("desktop::doomme" == 0) {
+			transition "VBlackFade::backcolor" "0 0 0 0" "0 0 0 1" "600" ;
+                       }
+		}
+		onTime 16201 {
+			if ("desktop::doomme" == 0) {
+			        set "vidtech4::rect" "0 0 0 0" ;
+			        set "VLoadingMars::rect" "0 0 0 0" ;
+			        set "VBlackFade::rect" "0 0 0 0" ;
+				showcursor "1" ;
+				resetTime "SoundrunMenu" "0" ;
+				set "desktop::doomme" "1" ;
+		       }
+		}
+        }
+
+// Intro Materials
+
+        // Intro Video Material
+        windowDef VidLogo {
+		rect        0,0,0,0
+		visible	1
+                background  "video/idlogo"
+		matcolor	1,1,1,1
+	}
+
+        // Intro Video Masks
+        windowDef VidMask {
+		rect	        0, 0, 640, 0
+		visible	        1
+
+	        windowDef VStatic1
+	        {
+	        	rect	        102, 75, 436, 328
+	         	visible	        1
+	          	background	"gui/v_mainmenu/vstatic1"
+	           	matcolor	.5, .5, .55, .1
+	            	matscaley	2
+	             	matscalex	4
+	        }
+
+	        windowDef VScanlines {
+	        	rect	        102, 75, 436, 328
+	         	background	"gui/v_mainmenu/vscanlines1"
+	          	matcolor	0, 0, 0, .35
+	           	matscaley	6
+	            	matscalex	20
+	              	visible	1
+	        }
+
+	        windowDef VFadeLeft2
+	        {
+	        	rect	        102, 57, 62, 366
+	         	background	"gui/v_mainmenu/vfade_left"
+	          	visible	1
+	        }
+
+		windowDef VFadeRight2
+		{
+			rect	        476, 57, 62, 366
+			background	"gui/v_mainmenu/vfade_right"
+			visible	1
+		}
+
+		windowDef VTopLine1
+		{
+			rect	        0, 74, 640, 2
+			backcolor	0.45 ,0.6 ,0.7 ,.35
+			visible	1
+		}
+
+		windowDef VTopLine2
+		{
+			rect	        0, 74, 640, 1
+			backcolor	0.45 ,0.6 ,0.7 ,1
+			visible	1
+		}
+
+		windowDef VBotLine1
+		{
+			rect	        0, 402, 6402, 2
+			backcolor	0.45 ,0.6 ,0.7 ,.35
+			visible	1
+		}
+
+		windowDef VBotLine2
+		{
+			rect	        0, 403, 640, 1
+			backcolor	0.45 ,0.6 ,0.7 ,1
+			visible	1
+		}
+
+		windowDef VFadeLeft1
+		{
+			rect	        0, 57, 160, 366
+			background	"gui/v_mainmenu/vfade_left"
+			visible	1
+		}
+
+		windowDef VFadeRight2
+		{
+			rect	        480, 57, 160, 366
+			background	"gui/v_mainmenu/vfade_right"
+			visible	1
+		}
+        }
+
+        // Intro idtech4 Material
+        windowDef vidtech4 {
+	        rect		260, 120, 120, 240
+	        background	"gui/v_mainmenu/vidtech4"
+	        matcolor	        1 ,1 ,1 ,0
+		visible	1
+        }
+
+        // Loading Screen Material
+        windowDef VLoadingMars {
+	        rect		0, 0, 0, 0
+	        background        "gui/loading/launch"
+	        matcolor	        1 ,1 ,1 ,1
+	        visible	1
+        }
+
+        // Intro Fade Material
+        windowDef VBlackFade {
+		rect 0,0,640,0
+		backcolor 0,0,0,0
+		visible	1
+        }

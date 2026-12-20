@@ -1,0 +1,28 @@
+MD5Version 10
+commandline "anim models/characters/player_character/cycles/grabber_w_idle.mb -dest models/md5/weapons/grabber_world/grabber_idle.md5anim -game d3xp -prefix PLAYER_GRABBER_ -keep ATTACHER particle_upper -parent particle_upper body -rename ATTACHER origin -clearorigin -range 0 0"
+
+numFrames 1
+numJoints 4
+frameRate 24
+numAnimatedComponents 0
+
+hierarchy {
+	"origin"	-1 0 0	//
+	"body"	0 0 0	// origin
+	"body2"	1 0 0	// body
+	"particle_upper"	1 0 0	// body
+}
+
+bounds {
+	( -6.7014303207 -5.8549928665 -25.0188503265 ) ( 1.4857267141 8.8241052628 9.8054113388 )
+}
+
+baseframe {
+	( 0 0 0 ) ( 0 0 0 )
+	( -1.9830511808 0.5365852118 -2.6155245304 ) ( -0.6741406918 -0.176032111 0.7173126936 )
+	( 11.3184957504 -0.0000010815 0.0000003087 ) ( 0 0 1 )
+	( 22.7588253021 0.4918571711 -0.0000005037 ) ( 0 0 1 )
+}
+
+frame 0 {
+}

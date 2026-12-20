@@ -1,0 +1,256 @@
+models/ruinertex/monsters/rhorn
+{
+        noSelfShadow
+		clamp
+       	diffusemap	models/ruinertex/monsters/rhorn_d.tga
+		bumpmap		addnormals( models/ruinertex/monsters/rhorn_local.tga, heightmap( models/ruinertex/monsters/rhorn_h.tga, 7 ) )
+        specularmap	models/ruinertex/monsters/rhorn_s.tga
+}
+
+models/ruinertex/monsters/darkhorn
+{
+        noSelfShadow
+		clamp
+       	diffusemap	models/ruinertex/monsters/darkhorn_d.tga
+		bumpmap		addnormals( models/ruinertex/monsters/rhorn_local.tga, heightmap( models/ruinertex/monsters/rhorn_h.tga, 7 ) )
+        specularmap	models/ruinertex/monsters/rhorn_s.tga
+}
+
+models/ruinertex/monsters/bhorn
+{
+        noSelfShadow
+		clamp
+       	diffusemap	models/ruinertex/monsters/bhorn_d.tga
+		bumpmap		addnormals( models/ruinertex/monsters/rhorn_local.tga, heightmap( models/ruinertex/monsters/rhorn_h.tga, 7 ) )
+        specularmap	models/ruinertex/monsters/rhorn_s.tga
+}
+
+models/ruinertex/monsters/lostsoul2
+{
+        noSelfShadow
+		clamp
+	    diffusemap	models/ruinertex/monsters/lostsoul2_d.tga
+		bumpmap		addnormals(models/monsters/revenant/revenant_local.tga, heightmap(models/monsters/revenant/revenant_h.tga, 2 ) )
+		specularmap		models/monsters/revenant/revenant_s.tga
+}
+
+models/ruinertex/monsters/spiritskull
+{
+        noSelfShadow
+	    translucent
+		clamp
+	    diffusemap	models/ruinertex/monsters/spiritskull_d.tga
+		bumpmap		addnormals(models/monsters/revenant/revenant_local.tga, heightmap(models/monsters/revenant/revenant_h.tga, 2 ) )
+		specularmap		models/monsters/revenant/revenant_s.tga
+}
+
+models/ruinertex/monsters/painelemnt
+// EXPLANATION: cacodemon_mouth shader is so there's no smoothing inbetween the mouth and the rest of the model. 
+// EXPLANATION: cacodemon_hp_foot exists only to render him out and not have the renderbump be covered by the mouth. 
+// EXPLANATION: cacodemon_hp_jaw exists only to render him out and not have the under area of his jaw covered by the belly.
+// EXPLANATION: This means there will be three locals maps that need to be combined when it's all thru rendering. 
+// EXPLANATION: You have to comment out each of the renderbumps on cacodemon, because you can't run them both at once.
+{
+	unsmoothedTangents
+	//renderbump  -size 512 512 -aa 2 -colormap models/monsters/cacodemon/cacodemon_foot_local.tga models/monsters/cacodemon/work/cacodemon_hp_foot.lwo
+	renderbump  -size 512 512 -aa 2 -colormap models/monsters/cacodemon/cacodemon_jaw_local.tga models/monsters/cacodemon/work/cacodemon_hp_jaw.lwo
+	noselfshadow
+	flesh
+	clamp
+	collision
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/cacodemon/cacodemon_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 0.3 * (time - parm7)
+	}
+	{	// burning corpse effect
+		if parm7			// only when dead
+
+		// draw the fire burn at a negative polygonOffset, so it is behind the other stages
+		privatePolygonOffset	-1		// stage-only polygon offset
+   		blend add
+		blend gl_one, gl_zero
+		
+		map models/monsters/cacodemon/cacodemon_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.3 * (time - parm7)
+	}	
+	forceoverlays
+
+	{
+		blend	bumpmap
+		map	addnormals(models/ruinertex/monsters/painelemnt_local.tga, heightmap(models/ruinertex/monsters/painelemnt_h.tga, 6) )
+	}
+	{
+		if ( parm7 == 0 )
+		blend	diffusemap
+		map		models/ruinertex/monsters/painelemnt_d
+		alphatest .75
+	}
+	{
+		if ( parm7 == 0 )
+		blend	add
+		map		models/ruinertex/monsters/painelemnt_g
+	}
+	{
+		if ( parm7 )
+		blend	diffusemap
+		map		models/ruinertex/monsters/painelemnt_d
+	}
+	
+	specularmap	models/ruinertex/monsters/painelemnt_s
+}
+
+ruinerbaronoh
+{
+    flesh
+	unsmoothedTangents
+	noSelfShadow
+	clamp
+	renderbump  -size 1024 1024 -trace 0.02 -colorMap -aa 1  models/monsters/hellknight/hellknight_local.tga models/monsters/hellknight/zhellknight_hi.lwo
+ 	
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/hellknight/hellknight_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 0.3 * (time - parm7)
+	}
+	{
+		if ( parm7 == 0 )
+		blend	add
+		map		models/ruinertex/monsters/baronoh_g
+	}
+	{	// burning corpse effect
+		if parm7			// only when dead
+
+		// draw the fire burn at a negative polygonOffset, so it is behind the other stages
+		privatePolygonOffset	-1		// stage-only polygon offset
+        blend add	
+        blend gl_one, gl_zero
+		
+		map models/monsters/hellknight/hellknight_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.3 * (time - parm7)
+	}
+	forceOverlays
+	    diffusemap	    models/ruinertex/monsters/baronoh_d.tga
+		bumpmap		addnormals(models/ruinertex/monsters/baronoh_local.tga, heightmap(models/ruinertex/monsters/baronoh_h.tga, 10 ) )
+		specularmap		models/ruinertex/monsters/baronoh_s.tga
+
+}
+
+models/monsters/imp/impo
+{
+	unsmoothedTangents
+	noselfshadow
+	flesh
+	renderbump  -size 512 512 -aa 3 models/monsters/imp/impo2_local.tga models/md5/monsters/imp/impohigh.ASE
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/imp/imp_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 0.3 * (time - parm7)
+	}
+	{
+		if ( parm7 == 0 )
+		blend	add
+		map		models/ruinertex/monsters/impo_g
+	}
+	{	// burning corpse effect
+		if parm7			// only when dead
+
+		// draw the fire burn at a negative polygonOffset, so it is behind the other stages
+		privatePolygonOffset	-1		// stage-only polygon offset
+        blend add	
+        blend gl_one, gl_zero
+		
+		map models/monsters/imp/imp_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.3 * (time - parm7)
+	}
+	forceOverlays	
+	bumpmap	addnormals (models/ruinertex/monsters/impo_local, heightmap (models/ruinertex/monsters/impo_bmp.tga, 6) )
+	diffusemap models/ruinertex/monsters/impo_d
+	specularmap	models/ruinertex/monsters/impo_s
+}
+
+models/monsters/imp/impog
+{
+	unsmoothedTangents
+	noselfshadow
+	flesh
+	renderbump  -size 512 512 -aa 3 models/monsters/imp/impo2_local.tga models/md5/monsters/imp/impohigh.ASE
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/imp/imp_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 0.3 * (time - parm7)
+	}
+	{	// burning corpse effect
+		if parm7			// only when dead
+
+		// draw the fire burn at a negative polygonOffset, so it is behind the other stages
+		privatePolygonOffset	-1		// stage-only polygon offset
+        blend add	
+        blend gl_one, gl_zero
+		
+		map models/monsters/imp/imp_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.3 * (time - parm7)
+	}
+		{
+		if ( parm7 == 0 )
+		blend	add
+		map		models/ruinertex/monsters/impo_g
+	}
+	forceOverlays
+	diffusemap models/ruinertex/monsters/impog_d
+	bumpmap	addnormals (models/ruinertex/monsters/impo_local, heightmap (models/ruinertex/monsters/impo_bmp.tga, 6) )	
+	specularmap	models/ruinertex/monsters/impo_s
+}
+
+models/monsters/imp/impon
+{
+	unsmoothedTangents
+	noselfshadow
+	flesh
+	renderbump  -size 512 512 -aa 3 models/monsters/imp/impo2_local.tga models/md5/monsters/imp/impohigh.ASE
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/imp/imp_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 0.3 * (time - parm7)
+	}
+	{	// burning corpse effect
+		if parm7			// only when dead
+
+		// draw the fire burn at a negative polygonOffset, so it is behind the other stages
+		privatePolygonOffset	-1		// stage-only polygon offset
+        blend add	
+        blend gl_one, gl_zero
+		
+		map models/monsters/imp/imp_dis.tga	// replace this with a monster-specific texture
+		alphaTest 0.3 * (time - parm7)
+	}
+	translucent
+	collision
+	forceOverlays	
+	bumpmap	addnormals (models/monsters/imp/imp_local, heightmap (models/monsters/imp/imp_bmp.tga, 6) )
+	diffusemap models/ruinertex/monsters/impon_d
+	specularmap	models/monsters/imp/imp_s
+}

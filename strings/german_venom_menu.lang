@@ -1,0 +1,117 @@
+// string table #1: MENU
+// English Venom Edit
+//
+// For customs languages respect comments as rules:
+// Please, Do respect the Min/Maj (case sensitive) and the average length even when not precised. thanks.
+
+{
+	"#str_3666000"	"SPIELOPT. 1    "  // Respect length (keep ending spaces to 2 minimum)
+	"#str_3666001"	"SPIELOPT. 2    "  // same as above.
+	"#str_3666002"	"Feststelltaste Laufen"
+	"#str_3666003"	"Feststelltaste Kriechen"
+	"#str_3666004"	"Feststelltaste Zoom"
+	"#str_3666005"	"FPS anzeigen"
+	"#str_3666006"	"Blut anzeigen"
+	"#str_3666007"	"Text-Sprachversion"
+	"#str_3666008"	"Englisch;Deutsch;Franzoesisch;Spanisch;Italienisch;Russisch;Polnisch;Koreanisch;Japanisch;Chinesisch"
+	"#str_3666009"	"Doom 3 muss neustarten, um die Einstellungen anzunehmen. Fortfahren? /n(Mit ESCAPE zurueck zum Menue)"
+	"#str_3666010"	"Einsteigen (Fahrzeuge)"
+	"#str_3666011"	"Maus X-Achse"
+	"#str_3666012"	"Maus Y-Achse"
+	"#str_3666013"	"Spiel-Version"
+	"#str_3666014"	"Anzeige Hit %"
+	"#str_3666015"	"Hochqualitative FX"
+	"#str_3666016"	"Optimale Qualit‰t automatisch"
+	"#str_3666017"	"Niedrig;Mittel;Hoch;Ultra"
+	"#str_3666018"	"ADVANCED   "   // Respect length (keep ending spaces to 2 minimum)
+	"#str_3666019"	"GRAPHICS   "   // same as above.
+
+	"#str_3666020"	"AUDIO   "   // same as above.
+	"#str_3666021"	"Bildschirmformat"
+	"#str_3666022"	"4:3;16:9;16:10"
+	"#str_3666023"	"Bildschirmaufloesung"
+	"#str_3666024"	"800*600[4:3];960*600[16:10];1024*768[4:3];1152*864[4:3];1280*720[16:9];1280*768[16:10];1280*960[4:3];1440*900[16:10];1600*1200[4:3];1680*1050[16:10];1920*1080[16:9];1920*1200[16:10];1920*1440[4:3]" //no traduction needed. :p
+	"#str_3666025"	"Anisotropie"
+	"#str_3666026"	"Off;1x;2x;4x;8x"
+	"#str_3666027"	"Bloom-Effekte" // Only translate the "Effect" word.
+	"#str_3666028"	"Vertex-/Fragment-Effekte"   // same as above.
+	"#str_3666029"	"Sicht-/Kamera-Effekte"
+	"#str_3666030"	"Post-Process-Effekte"   // same as above.
+	"#str_3666031"	"Leuchtende Projektile"
+	"#str_3666032"	"Partikel anzeigen"
+	"#str_3666033"	"Texturqualitaet"
+	"#str_3666034"	"Sehr hoch;Hoch;Mittel;Niedrig;Sehr niedrig"
+	"#str_3666035"	"Aus;Schnell;Normal;Fortgeschritten"
+	"#str_3666036"	"Sound aktivieren"
+	"#str_3666037"	"Spiel beenden und Engine neustarten"
+	"#str_3666038"	"Box schlieﬂen und bei D3-Neustart anwenden."
+	"#str_3666039"	"Angst vor Tod und Teufel?" // Light Doom 1 Humor...
+
+	"#str_3666040"	"Doom 3 muss nun den Renderer neustarten. Fortfahren?"
+	"#str_3666041"	"REKRUT;SOLDAT;VETERAN;NACHTMAHR"
+	"#str_3666042"	"SPIELSTART"
+	"#str_3666043"	"SZENE:"
+/**/	"#str_3666044"	"SCHWIERIGKEIT:"
+	"#str_3666045"	"EREBUS - LEVEL 1;EREBUS - LEVEL 2;EREBUS - LEVEL 3;EREBUS - LEVEL 4;EREBUS - LEVEL 5;EREBUS STATION;PHOBOS LABS - SECTOR 1;PHOBOS LABS - SECTOR 2;PHOBOS LABS - SECTOR 3;PROCESSING COMMAND;DELTA LABS - UNKNOWN;HELL" // Do not translate
+	"#str_3666046"	"erebus1;erebus2;erebus3;erebus4;erebus5;erebus6;phobos1;phobos2;phobos3;phobos4;deltax;hell"  // Do not translate
+	"#str_3666047"	"CUSTOM MAP:"
+	"#str_3666048"	"Diese Custom Map spielen?"
+	"#str_3666049"	"© Copyright 2004 Id Software, Inc. All rights reserved.\nDOOM, ID and Id Tech 4 are registered trademarks of Id Software, Inc.\nThis Mainmenu was made by Gregory ''6th Venom'' Lepers.\nFor suggestions or comments: the36venom@hotmail.com or on Doom3World.org" // Do not translate
+	"#str_3666050"	"Benchmark Demo" // Do not translate
+	"#str_3666051"	"Benchmark-Demo mit neuen Einstellungen."
+	"#str_3666052"	"TRANSMISSION"
+	"#str_3666053"	"SUCHE..."
+	"#str_3666054"	"MANNSCHAFT:"
+	"#str_3666055"	"SKIN-TYP:" //Keep it as short as possible
+	"#str_3666056"	"SKIN-FARBE:" //Keep it as short as possible
+	"#str_3666057"	"SPIELERNAME:" //Keep it as short as possible
+	"#str_3666058"	"ROT;BLAU"
+	"#str_3666059"	"DOOM;ROE;HELL" // Do not translate
+
+	"#str_3666060"	"STANDARD;ROT;BLAU;GRUEN;GELB;LILA;GRAU;ORANGE"
+	"#str_3666061"	"skins/characters/player/marine_mp;skins/characters/player/marine_mp_red;skins/characters/player/marine_mp_red2;skins/characters/player/marine_mp_red3;skins/characters/player/marine_mp_red4;skins/characters/player/marine_mp_blue;skins/characters/player/marine_mp_blue2;skins/characters/player/marine_mp_blue3;skins/characters/player/marine_mp_blue4;skins/characters/player/marine_mp_yellow;skins/characters/player/marine_mp_yellow2;skins/characters/player/marine_mp_yellow3;skins/characters/player/marine_mp_yellow4;skins/characters/player/marine_mp_green;skins/characters/player/marine_mp_green2;skins/characters/player/marine_mp_green3;skins/characters/player/marine_mp_green4;skins/characters/player/marine_mp_purple;skins/characters/player/marine_mp_purple2;skins/characters/player/marine_mp_purple3;skins/characters/player/marine_mp_purple4;skins/characters/player/marine_mp_grey;skins/characters/player/marine_mp_grey2;skins/characters/player/marine_mp_grey3;skins/characters/player/marine_mp_grey4;skins/characters/player/marine_mp_orange;skins/characters/player/marine_mp_orange2;skins/characters/player/marine_mp_orange3;skins/characters/player/marine_mp_orange4;skins/characters/player/marine_mp_turquoise;skins/characters/player/marine_mp_turquoise2;skins/characters/player/marine_mp_turquoise3;skins/characters/player/marine_mp_turquoise4;skins/characters/player/marine_mp_violet;skins/characters/player/marine_mp_violet2;skins/characters/player/marine_mp_violet3;skins/characters/player/marine_mp_violet4;skins/characters/player/marine_mp_white;skins/characters/player/marine_mp_white2;skins/characters/player/marine_mp_white3;skins/characters/player/marine_mp_white4;skins/characters/player/marine_mp_black;skins/characters/player/marine_mp_black2;skins/characters/player/marine_mp_black3;skins/characters/player/marine_mp_black4" //DO NOT TRANSLATE/TOUCH...
+	"#str_3666062"	"Nur beim Dentonmod erhaeltlich."
+	"#str_3666063"	"Bevorzugtes Team bei DM oder CTF."
+	"#str_3666064"	"D3 KEY"
+	"#str_3666065"	"ROE KEY"
+	"#str_3666066"	"VERBINDUNG"
+	"#str_3666067"	"Verbindungstyp / Data rate"
+	"#str_3666068"	"IMMER LAUFEN"
+	"#str_3666069"	"MEHRSPIELER - Einstellungen"
+	"#str_3666070"	"MEHRSPIELER - Spiel-Browser"
+	"#str_3666071"	"MEHRSPIELER - eigenes Spiel starten"
+	"#str_3666072"	"CREATE"
+	"#str_3666073"	"BROWSER"
+	"#str_3666074"	"Filter anwenden"
+	"#str_3666075"	"Liste aktualisieren"
+	"#str_3666076"	"Neue Liste"
+	"#str_3666077"	"Net" // Do not translate
+	"#str_3666078"	"Lan" // Do not translate
+	"#str_3666079"	"PB On;PB Off" // Do not translate
+
+	"#str_3666080"	"ZURUECK"
+	"#str_3666081"	"CREATE"
+	"#str_3666082"	"Servertypus"
+	"#str_3666083"	"Spieltypus"
+	"#str_3666084"	"Team-Schaden"
+	"#str_3666085"	"Abschusslimit"
+	"#str_3666086"	"Punktelimit"
+	"#str_3666087"	"Zeitlimit"
+	"#str_3666088"	"Spieler max."
+	"#str_3666089"	"Warmup"
+	"#str_3666090"	"Zuschauer"
+	"#str_3666091"	"Dedicated"
+	"#str_3666092"	"PunkBuster"
+	"#str_3666093"	"Password"
+	"#str_3666094"	"Remote Password"
+	"#str_3666095"	"Reload Engine"
+	"#str_3666096"	"Server Mods"
+	"#str_3666097"	"Cycle File"
+	"#str_3666098"	"Pure Server"
+	"#str_3666099"	"Server Rate"
+
+	"#str_3666100"	"Define"
+	"#str_3666101"	"ANWENDEN"
+}
+
+// It's recommended to test and retouch/adapt too long sentences, cause sometimes, the space allowed is very "just". thanks

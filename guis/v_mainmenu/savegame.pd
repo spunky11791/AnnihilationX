@@ -1,0 +1,547 @@
+//********************************************************************************************************************************//
+
+//--SAVE GAME SCREEN--//
+
+//********************************************************************************************************************************//
+
+//SaveGame BACKGROUND
+
+	windowDef SaveGameBackground {
+		rect		0, 0, 640, 480
+		visible 0
+
+//CONTENT AREA
+
+		//background part 1
+		windowDef SaveGameBgMain1 {
+			rect		64, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 2
+		windowDef SaveGameBgMain2a {
+			rect		96, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2b {
+			rect		128, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2c {
+			rect		160, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2d {
+			rect		192, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2e {
+			rect		224, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2f {
+			rect		256, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2g {
+			rect		288, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2h {
+			rect		320, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2i {
+			rect		352, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2j {
+			rect		384, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2k {
+			rect		416, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef SaveGameBgMain2l {
+			rect		448, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2m {
+			rect		480, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain2n {
+			rect		512, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 3
+		windowDef SaveGameBgMain3 {
+			rect		544, 32, -32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef SaveGameBgMain4 {
+			rect		64, 64, -32, 160
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       5
+			noevents	1
+		}
+/*		windowDef SaveGameBgMain4b {
+			rect		0, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain4c {
+			rect		32, 32, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain4e {
+			rect		-32, 64, 128, 64
+			backcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain4f {
+			rect		-32, 128, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain4g {
+			rect		0, 128, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain4h {
+			rect		32, 128, -32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain4i {
+			rect		64, 128, 32, -32
+			background	"gui/v_mainmenu/vcontent_angle"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+*/
+		//background part 5
+		windowDef SaveGameBgMain5 {
+			rect		96, 64, 448, 192
+			backcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 6
+		windowDef SaveGameBgMain6 {
+			rect		544, 64, 32, 160
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       5
+			noevents	1
+		}
+		//background part 7
+		windowDef SaveGameBgMain7 {
+			rect		64, 224, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		//background part 8
+		windowDef SaveGameBgMain8 {
+			rect		544, 224, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 9
+		windowDef SaveGameBgMain9 {
+			rect		64, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 10
+		windowDef SaveGameBgMain10a {
+			rect		96, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10b {
+			rect		128, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10c {
+			rect		160, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10d {
+			rect		192, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10e {
+			rect		224, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10f {
+			rect		256, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10g {
+			rect		288, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10h {
+			rect		320, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10i {
+			rect		352, 256, -32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10j {
+			rect		384, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10k {
+			rect		416, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef SaveGameBgMain10l {
+			rect		448, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10m {
+			rect		480, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef SaveGameBgMain10n {
+			rect		512, 256, -32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 11
+		windowDef SaveGameBgMain11 {
+			rect		544, 256, -32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 12
+		windowDef SaveGameBgMain12 {
+			rect		64, 32, 512, 256
+			background	"gui/v_mainmenu/vswarm"
+			matcolor	1, 1, 1, 0
+			noevents	1
+		}
+
+
+//Save button
+		//SaveGame Save button left edge
+		windowDef SaveGameSaveCorner {
+			rect		416, 272, 32, 32
+			noevents	1
+	
+			//SaveGame Save button left edge
+			windowDef SaveGameSaveCornerBG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//SaveGame Save button left edge Glow
+			windowDef SaveGameSaveCornerG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//SaveGame Save button middle
+		windowDef SaveGameSaveMiddle {
+			rect		448, 272, 64, 32
+			noevents	1
+	
+			//SaveGame Save button middle
+			windowDef SaveGameSaveMiddleBG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//SaveGame Save button middle Glow
+			windowDef SaveGameSaveMiddleG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+	
+		//SaveGame Save button right edge
+		windowDef SaveGameSaveRCorner {
+			rect		512, 272, 32, 32
+			noevents	1
+	
+			//SaveGame Save button right edge
+			windowDef SaveGameSaveRCornerBG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//SaveGame Save button right edge Glow
+			windowDef SaveGameSaveRCornerG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//Title bar
+		windowDef SGTitleBar {
+			rect		89, 72, 460, 1
+			backcolor	0.55, 0.65, 0.75, 0.35
+			noevents	1
+		}
+
+	}
+
+	//section Save Game content
+	windowDef SaveGameContent {
+		rect		90, 48, 458, 336
+		visible 0
+
+		//Title
+		windowDef SGTitleText {
+		        rect		0, 0, 240, 16
+			text		"#str_02179"
+		        textscale	0.35
+		        font "fonts/micro" //"fonts/bank"
+		        forecolor	1, 1, 1, .9 //.25
+		}
+		//black background
+		windowDef SGCBG1 {
+			rect		0, 46, 458, 136
+			backcolor	0, 0, 0, 0.5
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+
+		        windowDef SGCLevelshot1 {
+		        	rect		1, -104, 455, 368
+		         	background	"gui/v_mainmenu/vbeam"
+		          	matcolor 	1, 1, 1, .75
+		             	noevents	1
+		        }
+		}
+
+		//Save GAME CONTENT
+		windowDef SGCSaveGames {
+			rect		4, 47, 452, 133
+
+			listDef SGCLoadList {
+				rect	0, 0, 452, 133
+				foreColor	1, 1, 1, 1
+				bordercolor	0.3 ,0.52 ,0.5 ,0.5
+				textscale	0.25
+				listName	"loadGame"
+				tabstops	"2, 308, 380"
+				font	"fonts/an"
+
+				onAction {
+					set "cmd" "play guisounds_click3" ;
+					set "cmd" "updateSaveGameInfo" ;
+					resetTime "SGCBtn1" "0" ;
+					resetTime "SGCBtn2" "0" ;
+				}
+
+				onEnter {
+					set "cmd" "play guisounds_menuclickup" ; 
+					set "cmd" "SaveGame" ;
+				}
+			}
+		}
+
+		//Title Text
+			windowDef SGCText1 {
+			rect		10, 38, 195, 10
+			text		"#str_02181"
+			font		"fonts/bank"
+			textscale	0.25
+			textaligny	-9
+			forecolor	0.6, 0.8, 0.8, 1
+		}
+
+		//Title Text
+		windowDef SGCText2 {
+			rect		312, 38, 195, 10
+			text		"#str_02182"
+			font		"fonts/bank"
+			textscale	0.25
+			textaligny	-9
+			forecolor	0.6, 0.8, 0.8, 1
+		}
+
+		//Title Text
+		windowDef SGCText3 {
+			rect		384, 38, 195, 10
+			text		"#str_02183"
+			font		"fonts/bank"
+			textscale	0.25
+			textaligny	-9
+			forecolor	0.6, 0.8, 0.8, 1
+		}
+
+		windowDef SGC1 {
+			rect		16, 196, 426, 16
+			backcolor	0, 0, 0, 0.6
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+
+			editDef SGC1Title {
+				rect		4, 0, 418, 14
+				text		"gui::saveGameName"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-4
+				forecolor	1, 1, 1, 1
+				maxchars 	32
+
+				onEnter {
+					set "cmd" "play guisounds_menuclickup; saveGame" ; 
+				}
+
+				onAction {
+					resetTime "SGCBtn1" "0" ;
+				}
+			}
+		}
+
+		//button 1
+		windowDef SGCBtn1 {
+			rect		328, 230, 120, 24
+			text		"#str_02185" // Save
+			textscale	0.25
+		        textalign	1
+			textaligny	4
+			forecolor	0.6, 1, 1, 1
+
+			onTime 0 {
+				if ( "SGC1Title::text" "!=" "" ) {
+					set "forecolor" "0.6 1 1 1" ;
+					set "SaveGameSaveCornerG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "SaveGameSaveMiddleG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "SaveGameSaveRCornerG::matcolor" "0.5 0.7 0.8 0.5" ;
+					set "noevents" "0"
+				} else {
+					set "forecolor" "1 1 1 0.5" ;
+					set "SaveGameSaveCornerG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "SaveGameSaveMiddleG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "SaveGameSaveRCornerG::matcolor" "0.4 0.45 0.6 0.5" ;
+					set "noevents" "1"
+				}
+			}
+	
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "SaveGameSaveCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "SaveGameSaveMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "SaveGameSaveRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "SaveGameSaveCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "SaveGameSaveMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "SaveGameSaveRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02191" ;
+				set "ToolTip2::text" "#str_02191" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "SaveGameSaveCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "SaveGameSaveMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "SaveGameSaveRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "SaveGameSaveCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "SaveGameSaveMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "SaveGameSaveRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup; saveGame" ;
+			}
+		}
+	}
+

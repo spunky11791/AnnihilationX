@@ -1,0 +1,80 @@
+windowDef Desktop
+{
+	rect	0 ,0 ,640 ,480
+	backcolor	0, 0, 0, 0
+
+	onDeactivate {
+		set "Button1::forecolor" "0.7 0.58 0.4 0.6" ;
+		set "Button2::forecolor" "0.7 0.58 0.4 0.6" ; 
+		set "Button3::forecolor" "0.7 0.58 0.4 0.6" ; 
+		set "Button4::forecolor" "0.7 0.58 0.4 0.6" ; 
+		set "Button5::forecolor" "0.7 0.58 0.4 0.6" ; 
+		set "Button6::forecolor" "0.7 0.58 0.4 0.6" ; 
+	}
+
+	windowDef Text2
+	{
+		rect	80,80,480,330
+		text	"Chrissi\nI\nlove\nyou"
+		textalign	1
+		textscale	1.5
+		forecolor	1,0.50196081,0.25098041,0.49803925
+		visible	1
+	}
+	windowDef CamIcon1
+	{
+		rect	33, 152, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon2
+	{
+		rect	33, 207, 48, 21
+		background	"guis/assets/camera/camcon2"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon3
+	{
+		rect	33, 257, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon4
+	{
+		rect	33, 309, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon5
+	{
+		rect	33, 362, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon6
+	{
+		rect	33, 415, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef Reflect
+	{
+		rect	0,0,-640,470
+		matcolor	1 ,1 ,1 ,0.2
+		visible	1
+		background	"gui/reflect1"
+	}
+	windowDef OuterGlowBar
+	{
+		rect	0,0,-640,480
+		background	"gui/outerglowbar"
+		matcolor	1 ,0.7 , 0.5 ,1
+		visible	1
+	}
+}

@@ -1,0 +1,23 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	windowDef Neurological
+	{
+		rect	16,0,491,68
+		visible	1
+		forecolor	1,0,0,1
+		text	"I would like to give BIG thanks to the man who made the theme song to this mod, Neurological. He is one of the best music artists i have ever heard. LONG LIVE YOUR MUSIC!!!!!!"
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed
+	{
+		rect	22,72,383,51
+		visible	1
+		forecolor	0,1,1,1
+		text	"-Spunky"
+		textscale	0.5
+		font	"fonts/english"
+	}
+}

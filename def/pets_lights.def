@@ -1,0 +1,68 @@
+/**************************************************
+	PET LIGHT BASICS
+**************************************************/
+
+// Spotlights
+entityDef petlight_base {
+	"inherit"					"light"
+	"light_target"				"0 0 1.5"	// Width, narrowness
+	"light_end"					"0 0 1024"	// Length or Distance//Equation light_end / light_target = width of beam
+	"light_right"				"0 1 0"
+	"light_up"					"1 0 0"
+	"noshadows" 				"0"			// "1"
+	"_color"					"1 1 1"
+}
+entityDef petlight_beam {
+	"inherit"					"petlight_base"
+	"model"						"zflare_wbeam_bright.prt"
+}
+entityDef petlight_thinbeam {
+	"inherit"					"petlight_base"
+	"model"						"zflare_wbeamThin.prt"
+}
+entityDef petlight_strongbeam {
+	"inherit"					"petlight_base"
+	"model"						"zflare_wstrongbeam.prt"
+}
+// Flashlights
+entityDef petlight_flashlight {
+	"inherit"					"petlight_base"
+	"texture"					"lights/flashlight5"
+}
+entityDef petlight_flashlightwbeam {
+	"inherit"					"petlight_thinbeam"
+	"texture"					"lights/flashlight5"
+}
+
+// Point Lights
+entityDef petlight_point_base {
+	"inherit"					"light"
+	"light_radius"				"20 20 20"
+	"noshadows" 				"0"			// "1"
+	"_color"					"1 1 1"
+}
+
+entityDef petlight_point {
+	"inherit"					"petlight_point_base"
+}
+entityDef petlight_point_amb {
+	"inherit"					"petlight_point_base"
+	"light_radius"				"200 200 200"
+	"texture"					"lights/ambientlight"
+}
+
+entityDef pet_point_evil {
+	"inherit"					"petlight_point_base"
+	"light_radius"				"200 200 200"
+	"_color"					"1 0.5 0"
+	"texture"					"lights/roundfire"
+}
+
+/***		FLARE		***
+zflare_wbeamthin.prt
+zflare_wbeam_bright.prt
+zflare_wstrongbeam.prt
+zflare_wbeam.prt
+zbeamX.prt (X 1 - 4 )
+*/
+

@@ -1,0 +1,20 @@
+textures/cole/mancer01/zerlogo_overlay.tga
+{
+	qer_editorimage textures/cole/mancer01/zerlogo_overlay.tga
+	DECAL_MACRO
+	noShadows
+	nonsolid
+	noimpact
+	twoSided
+	translucent
+
+
+	{       
+      	blend	add
+		map		textures/cole/mancer01/zerlogo_overlay.tga
+		red		(fireballtable[ time * .2]) * parm0
+		green	(fireballtable[ time * .2]) * parm1
+		blue	(fireballtable[ time * .2]) * parm2
+		colored
+	}
+}

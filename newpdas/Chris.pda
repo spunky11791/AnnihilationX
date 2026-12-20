@@ -1,0 +1,70 @@
+// NO audio files in the personal pda and subsequently no video files in other pdas
+// all vidoes are downloaded to your personal pda and individual pdas can contain
+// audio logs
+
+pda chris {
+	name		"Chris"
+	fullname	"Chris A. Daniels"
+	icon		"guis/screens/cracked4blood.gui"
+	id		"x666-69"
+	post		"Hell"				// for the personal pda this is ignored and current location is used instead
+	title		"Belial"					// this is used for title or rank ( for the player )
+	security	""			// only set this if it contains a new security clearance.. as far as the pda and hud goes this is informational only
+	pda_email	"chris1"
+	pda_email	"chris2"
+	pda_email	"chris3"
+	pda_email	"chris4"
+}
+
+
+email chris1
+{
+	date		"6-6-06"
+	to			"^5Spunky"
+	from		"^1Lord Belial"
+	subject		"I will fucking kill you!"
+	text 
+	{
+	"^1Hey man I need you to come to hell for like 3 weeks so we can have this totally kick ass Emo Slaughter orgy.\n"
+	"^1We shall eat there flesh so that we may live FOREVER!!!!"
+	}
+}
+
+email chris2
+{
+	date		"6-6-06"
+	to		"^1Lord Belial"
+	from		"^5Spunky"
+	subject		"Re: I will fucking kill you!"	
+	text
+	{
+	"^5Hey ^1Belial^5, sounds awsome. Hey, could I bring a couple friends along for the pleasure as well? and who knows, maybe we will get some emo chicks to screw us before we slaughter them like lambs.\n\n"
+	"-^5Spunky
+	}
+}
+
+email chris3
+{
+	date		"6-6-06"
+	to		"^5Spunky"
+	from		"^1Lord Belial"
+	subject		"Re: Re: I will fucking kill you!"	
+	text
+	{
+	"^1mmmm lambs...BUT YES! none the less, we shall have them screw us for we are LORD DROPS THE SOAP AND LORD ANAL ELECTROCUTION!!!"
+	
+	}
+}
+
+email chris4
+{
+	date		"6-6-06"
+	to		"^1Lord Belial"
+	from		"^5Spunky"
+	subject		"Re: Re: Re: I will fucking kill you!"	
+	text
+	{
+	"^5Oh yeah, we rule. See ya at the Slaughter buddy ;)"
+	
+	}
+}

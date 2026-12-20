@@ -1,0 +1,31 @@
+textures/d3ru/rocnos
+{
+	qer_editorimage 	textures/d3ru/rocnos.tga
+	diffusemap		textures/d3ru/rocnos.tga
+	specularmap		textures/d3ru/rocnos_s.tga
+	bumpmap		textures/d3ru/rocnos_local.tga
+}
+
+textures/d3ru/rocobod
+{
+	qer_editorimage 	textures/d3ru/rocobod.tga
+	diffusemap		textures/d3ru/rocobod.tga
+	specularmap		textures/d3ru/rocobod_s.tga
+	bumpmap		textures/d3ru/rocobod_local.tga
+}
+
+textures/d3ru/rocbody
+{
+	qer_editorimage 	textures/d3ru/rocbody.tga
+	diffusemap		textures/d3ru/rocbody.tga
+	specularmap		textures/d3ru/rocbody_s.tga
+	bumpmap		textures/d3ru/rocbody_local.tga
+}
+
+textures/d3ru/rocbodyG
+{
+	qer_editorimage 	textures/d3ru/rocbodyG.tga
+	diffusemap		textures/d3ru/rocbodyG.tga
+	specularmap		textures/d3ru/rocbodyG_s.tga
+	bumpmap		textures/d3ru/rocbodyG_local.tga
+}

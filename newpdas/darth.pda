@@ -1,0 +1,43 @@
+// NO audio files in the personal pda and subsequently no video files in other pdas
+// all vidoes are downloaded to your personal pda and individual pdas can contain
+// audio logs
+
+pda darth {
+	name		"^4King Booker"
+	fullname	"^4King Booker"
+	icon		"guis/generic/meterdirty.gui"
+	id		"x286-67"
+	post		"^1A^9n^1n^9i^1h^9i^1l^9a^1t^9i^1o^9n ^1X ^0tester"				// for the personal pda this is ignored and current location is used instead
+	title		"Tester"					// this is used for title or rank ( for the player )
+	security	""			// only set this if it contains a new security clearance.. as far as the pda and hud goes this is informational only
+	pda_email	"darth1"
+	pda_email	"darth2"
+}
+
+
+email darth1
+{
+	date		"10-22-06"
+	to			"King Booker"
+	from		"^5Spunky"
+	subject		" Series 3 Plasmagun"
+	text 
+	{
+	"Hey King,\n\n"
+	"I need you to pick up the new series 3 Plasmagun that I designed specially\n"
+	"for you. If you could pick it up ASAP that would be great."
+	}
+}
+
+email darth2
+{
+	date		"10-22-06"
+	to		"^1A^9n^1n^9i^1h^9i^1l^9a^1t^9i^1o^9n ^1X ^0Fans"
+	from		"^4King Booker"
+	subject		"Peasants"	
+	text
+	{
+	"Umm yeah you peasants\n\n"
+	"ALL HAIL KING BOOKER!"
+	}
+}

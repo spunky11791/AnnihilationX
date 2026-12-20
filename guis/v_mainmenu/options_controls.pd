@@ -1,0 +1,2167 @@
+//section Options Controls
+windowDef OptionsControls {
+		rect		90, 96, 554, 320
+		visible		0
+
+		//APPLY CHANGES text+
+		windowDef ResetControlsBtnText {
+			rect		328, 278, 118, 24
+			text		"#str_3666101"
+			textscale	0.25
+			textalign	1
+			textaligny	3
+			forecolor	0.6, 1, 1, 1
+			float "exitanim" 0
+	
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+				transition "OptionsResetCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+				transition "OptionsResetMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+				transition "OptionsResetRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+				transition "OptionsResetCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+				transition "OptionsResetMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+				transition "OptionsResetRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_04063" ;
+				set "ToolTip2::text" "#str_04063" ;
+				set "exitanim" "1" ;
+			}
+	
+			onMouseExit {
+				if ("exitanim" == 1) { 
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "OptionsResetCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+					transition "OptionsResetMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+					transition "OptionsResetRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+					transition "OptionsResetCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+					transition "OptionsResetMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+					transition "OptionsResetRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+					resetTime "ToolTip2" "0" ;
+					set "exitanim" "0" ;					
+				}
+			}
+	
+			onAction {
+				resetTime "ToolTip2" "0" ;
+				resetTime "LogoUp" "0" ;
+				set	"cmd"	"play guisounds_chirpconnect" ;
+	
+        			resetTime "AnimOptionsToMain" "0" ;
+	
+        			set "OptionsMenuParent::optionsSelected" "0" ;
+
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+				transition "OptionsResetCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "OptionsResetMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "OptionsResetRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				set "exitanim" "0" ;
+				set "desktop::selected" "0" ;
+				transition "OptionsBtnText::forecolor" "1 1 1 0.1" "1 1 1 0.4" "200" ;
+
+			        if ("ResetGameBtnText::needlang" == 1) {
+			        	resetTime "AnimReloadEngineUp" "0" ;
+			         	set     "ResetGameBtnText::needlang" "0" ;
+ 			        } else {
+		                	if ("ResetSystemBtnText::needvid" == 1) {
+			           	resetTime "AnimVideoRestartUp" "0" ;
+			            	set     "ResetSystemBtnText::needvid" "0" ;
+ 			                }
+                                }
+			}
+		}
+
+		//Movement button Text
+
+		windowDef OCMovementBtnBack {
+			rect		55, 10, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_off"
+		        matcolor	0.45, 0.55, 0.7, 0
+                        }
+
+		windowDef OCMovementBtnBackon {
+			rect		55, 10, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_on"
+		        matcolor	0.45, 0.55, 0.7, 0.75
+                        }
+
+		windowDef OCMovementBtnText {
+			rect		0, 10, 90, 10
+			text		"#str_02091"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	1, 1, 1, 1
+			noevents	1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCMovementBtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}	
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCMovementBtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				resetTime "ControlMovementFlash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;	
+				set "OCMovementBtnText::noevents" "1" ;
+				set "OCWeaponsBtnText::noevents" "0" ;
+				set "OCAttackBtnText::noevents" "0" ;
+				set "OCOtherBtnText::noevents" "0" ;
+				transition "OCMovementBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+				transition "OCWeaponsBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCAttackBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCOtherBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+
+				transition "OCMovementBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+				transition "OCWeaponsBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCAttackBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCOtherBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+
+				transition "OCMovementBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0" "200" ;
+				transition "OCWeaponsBtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCAttackBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCOtherBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+			}
+		}
+
+		//Weapons button Text
+
+		windowDef OCWeaponsBtnBack {
+			rect		55, 25, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_off"
+		        matcolor	0.45, 0.55, 0.7, 0.35
+                        }
+
+		windowDef OCWeaponsBtnBackon {
+			rect		55, 25, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_on"
+		        matcolor	0.45, 0.55, 0.7, 0
+                        }
+
+		windowDef OCWeaponsBtnText {
+			rect		0, 25, 90, 10
+			text		"#str_02092"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCWeaponsBtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}	
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCWeaponsBtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				resetTime "ControlWeaponsFlash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;	
+				set "OCMovementBtnText::noevents" "0" ;
+				set "OCWeaponsBtnText::noevents" "1" ;
+				set "OCAttackBtnText::noevents" "0" ;
+				set "OCOtherBtnText::noevents" "0" ;
+				transition "OCMovementBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCWeaponsBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+				transition "OCAttackBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCOtherBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+
+				transition "OCMovementBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCWeaponsBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+				transition "OCAttackBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCOtherBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+
+				transition "OCMovementBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCWeaponsBtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0" "200" ;
+				transition "OCAttackBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCOtherBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+			}
+		}
+
+		//Attack/look button Text
+
+		windowDef OCAttackBtnBack {
+			rect		55, 40, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_off"
+		        matcolor	0.45, 0.55, 0.7, 0.35
+                        }
+
+		windowDef OCAttackBtnBackon {
+			rect		55, 40, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_on"
+		        matcolor	0.45, 0.55, 0.7, 0
+                        }
+
+		windowDef OCAttackBtnText {
+			rect		0, 40, 90, 10
+			text		"#str_02094"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCAttackBtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}	
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCAttackBtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				resetTime "ControlAttackFlash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;
+				set "OCMovementBtnText::noevents" "0" ;
+				set "OCWeaponsBtnText::noevents" "0" ;
+				set "OCAttackBtnText::noevents" "1" ;
+				set "OCOtherBtnText::noevents" "0" ;
+				transition "OCMovementBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCWeaponsBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCAttackBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+				transition "OCOtherBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+
+				transition "OCMovementBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCWeaponsBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCAttackBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+				transition "OCOtherBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+
+				transition "OCMovementBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCWeaponsBtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCAttackBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0" "200" ;
+				transition "OCOtherBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+			}
+		}
+
+		//OTHER button Text
+
+		windowDef OCOtherBtnBack {
+			rect		55, 55, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_off"
+		        matcolor	0.45, 0.55, 0.7, 0.35
+                        }
+
+		windowDef OCOtherBtnBackon {
+			rect		55, 55, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_on"
+		        matcolor	0.45, 0.55, 0.7, 0
+                        }
+
+		windowDef OCOtherBtnText {
+			rect		0, 55, 90, 10
+			text		"#str_04064"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCOtherBtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}	
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCOtherBtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				resetTime "ControlOtherFlash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;	
+				set "OCMovementBtnText::noevents" "0" ;
+				set "OCWeaponsBtnText::noevents" "0" ;
+				set "OCAttackBtnText::noevents" "0" ;
+				set "OCOtherBtnText::noevents" "1" ;
+				transition "OCMovementBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCWeaponsBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCAttackBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCOtherBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+
+				transition "OCMovementBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCWeaponsBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCAttackBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCOtherBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+
+				transition "OCMovementBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCWeaponsBtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCAttackBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCOtherBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0" "200" ;
+			}
+		}
+
+		//Action Title Text
+		windowDef OCActionText {
+			rect		130, 10, 110, 10
+			text		"#str_02098"
+			font		"fonts/bank"
+			textscale	0.20
+			textaligny	-3
+			forecolor	0.8, 1, 1, 1
+		}
+		//Key Assignment Title Text
+		windowDef OCPrimaryText {
+			rect		251, 10, 195, 10
+			text		"#str_02099"
+			font		"fonts/bank"
+			textscale	0.20
+			textaligny	-3
+			forecolor	0.6, 0.8, 0.8, 1
+		}
+
+		windowDef ControlsBackground {
+			rect		130, 25, 320, 235
+	//CBacK1
+			windowDef CBacK1 {
+				rect		0, 0, 320, 14
+				windowDef CBacK1L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK1M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK1R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK1L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK1M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK1R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK2
+			windowDef CBacK2 {
+				rect		0, 20, 320, 14
+				windowDef CBacK2L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK2M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK2R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK2L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK2M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK2R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK3
+			windowDef CBacK3 {
+				rect		0, 40, 320, 14
+				windowDef CBacK3L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK3M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK3R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK3L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK3M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK3R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK4
+			windowDef CBacK4 {
+				rect		0, 60, 320, 14
+				windowDef CBacK4L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK4M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK4R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK4L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK4M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK4R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK5
+			windowDef CBacK5 {
+				rect		0, 80, 320, 14
+				windowDef CBacK5L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK5M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK5R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK5L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK5M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK5R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK6
+			windowDef CBacK6 {
+				rect		0, 100, 320, 14
+				windowDef CBacK6L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK6M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK6R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK6L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK6M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK6R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK7
+			windowDef CBacK7 {
+				rect		0, 120, 320, 14
+				windowDef CBacK7L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK7M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK7R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK7L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK7M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK7R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK8
+			windowDef CBacK8 {
+				rect		0, 140, 320, 14
+				windowDef CBacK8L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK8M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK8R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK8L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK8M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK8R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK9
+			windowDef CBacK9 {
+				rect		0, 160, 320, 14
+				windowDef CBacK9L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK9M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK9R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK9L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK9M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK9R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK10
+			windowDef CBacK10 {
+				rect		0, 180, 320, 14
+				windowDef CBacK10L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK10M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK10R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK10L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK10M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK10R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK11
+			windowDef CBacK11 {
+				rect		0, 200, 320, 14
+				windowDef CBacK11L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK11M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK11R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK11L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK11M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK11R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//CBacK12
+			windowDef CBacK12 {
+				rect		0, 220, 320, 14
+				windowDef CBacK12L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK12M1 {
+					rect		8, 0, 96, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK12R1 {
+					rect		104, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK12L2 {
+					rect		114, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK12M2 {
+					rect		122, 0, 190, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef CBacK12R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+		}
+
+		//Movement Settings
+		windowDef ControlsMovement {
+			rect		130, 25, 236, 235
+	//FORWARD
+			windowDef CM1 {
+				rect		0, 0, 320, 14
+				windowDef CM1Title {
+					rect		1, 1, 110, 12
+					text		"#str_02100"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM1Primary {
+					rect		121, 1, 195, 12
+					bind		"_forward"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//BACKPEDAL
+			windowDef CM2 {
+				rect		0, 20, 320, 14
+				windowDef CM2Title {
+					rect		1, 1, 110, 12
+					text		"#str_02101"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM2Primary {
+					rect		121, 1, 195, 12
+					bind		"_back"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//MOVE LEFT
+			windowDef CM3 {
+				rect		0, 40, 320, 14
+				windowDef CM3Title {
+					rect		1, 1, 110, 12
+					text		"#str_02102"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM3Primary {
+					rect		121, 1, 195, 12
+					bind		"_moveLeft"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//MOVE RIGHT
+			windowDef CM4 {
+				rect		0, 60, 320, 14
+				windowDef CM4Title {
+					rect		1, 1, 110, 12
+					text		"#str_02103"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM4Primary {
+					rect		121, 1, 195, 12
+					bind		"_moveRight"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//JUMP
+			windowDef CM5 {
+				rect		0, 80, 320, 14
+				windowDef CM5Title {
+					rect		1, 1, 110, 12
+					text		"#str_02104"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM5Primary {
+					rect		121, 1, 195, 12
+					bind		"_moveUp"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//CROUCH
+			windowDef CM6 {
+				rect		0, 100, 320, 14
+				windowDef CM6Title {
+					rect		1, 1, 110, 12
+					text		"#str_02105"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM6Primary {
+					rect		121, 1, 195, 12
+					bind		"_moveDown"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//TURN LEFT
+			windowDef CM7 {
+				rect		0, 120, 320, 14
+				windowDef CM7Title {
+					rect		1, 1, 110, 12
+					text		"#str_02106"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM7Primary {
+					rect		121, 1, 195, 12
+					bind		"_left"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//TURN RIGHT
+			windowDef CM8 {
+				rect		0, 140, 320, 14
+				windowDef CM8Title {
+					rect		1, 1, 110, 12
+					text		"#str_02107"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM8Primary {
+					rect		121, 1, 195, 12
+					bind		"_right"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//STRAFE
+			windowDef CM9 {
+				rect		0, 160, 320, 14
+				windowDef CM9Title {
+					rect		1, 1, 110, 12
+					text		"#str_02108"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM9Primary {
+					rect		121, 1, 195, 12
+					bind		"_strafe"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//SPRINT
+			windowDef CM10 {
+				rect		0, 180, 320, 14
+				windowDef CM10Title {
+					rect		1, 1, 110, 12
+					text		"#str_02109"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CM10Primary {
+					rect		121, 1, 195, 12
+					bind		"_speed"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+
+	//FILLER
+			windowDef CM11 {
+				rect		0, 200, 320, 14
+			}
+	//FILLER
+			windowDef CM12 {
+				rect		0, 220, 320, 14
+			}
+		}
+
+
+		//Weapon / Item Settings
+		windowDef ControlsWeapons {
+			rect		130, 25, 236, 235
+			visible		0
+	//PISTOL
+			windowDef CW1 {
+				rect		0, 0, 320, 14
+				windowDef CW1Title {
+					rect		1, 1, 110, 12
+					text		"#str_00242"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW1Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse1"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//SHOTGUN
+			windowDef CW2 {
+				rect		0, 20, 320, 14
+				windowDef CW2Title {
+					rect		1, 1, 110, 12
+					text		"#str_00243"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW2Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse2"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//MACHINEGUN
+			windowDef CW3 {
+				rect		0, 40, 320, 14
+				windowDef CW3Title {
+					rect		1, 1, 110, 12
+					text		"#str_01378"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW3Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse3"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//CHAINGUN
+			windowDef CW4 {
+				rect		0, 60, 320, 14
+				windowDef CW4Title {
+					rect		1, 1, 110, 12
+					text		"#str_01421"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW4Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse4"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//GRENADES
+			windowDef CW5 {
+				rect		0, 80, 320, 14
+				windowDef CW5Title {
+					rect		1, 1, 110, 12
+					text		"#str_01422"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW5Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse5"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//PLASMAGUN
+			windowDef CW6 {
+				rect		0, 100, 320, 14
+				windowDef CW6Title {
+					rect		1, 1, 110, 12
+					text		"#str_01423"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW6Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse6"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//ROCKETS
+			windowDef CW7 {
+				rect		0, 120, 320, 14
+				windowDef CW7Title {
+					rect		1, 1, 110, 12
+					text		"#str_02110"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW7Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse7"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//BFG
+			windowDef CW8 {
+				rect		0, 140, 320, 14
+				windowDef CW8Title {
+					rect		1, 1, 110, 12
+					text		"#str_00249"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW8Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse8"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//SOULCUBE
+			windowDef CW9 {
+				rect		0, 160, 320, 14
+				windowDef CW9Title {
+					rect		1, 1, 110, 12
+					text		"#str_02111"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW9Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse9"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//CHAINSAW
+			windowDef CW10 {
+				rect		0, 180, 320, 14
+				windowDef CW10Title {
+					rect		1, 1, 110, 12
+					text		"#str_01425"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW10Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse10"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//FISTS
+			windowDef CW11 {
+				rect		0, 200, 320, 14
+				windowDef CW11Title {
+					rect		1, 1, 110, 12
+					text		"#str_02021"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW11Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse0"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//FLASHLIGHT
+			windowDef CW12 {
+				rect		0, 220, 320, 14
+				windowDef CW12Title {
+					rect		1, 1, 110, 12
+					text		"#str_02024"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CW12Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse11"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+		}
+		//Attack / Look Settings
+		windowDef ControlsAttack {
+			rect		130, 25, 236, 235
+			visible		0
+	//ATTACK
+			windowDef CA1 {
+				rect		0, 0, 320, 14
+				windowDef CA1Title {
+					rect		1, 1, 110, 12
+					text		"#str_02112"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA1Primary {
+					rect		121, 1, 195, 12
+					bind		"_attack"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//PREVIOUS WEAPON
+			windowDef CA2 {
+				rect		0, 20, 320, 14
+				windowDef CA2Title {
+					rect		1, 1, 110, 12
+					text		"#str_02113"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA2Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse15"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//NEXT WEAPON
+			windowDef CA3 {
+				rect		0, 40, 320, 14
+				windowDef CA3Title {
+					rect		1, 1, 110, 12
+					text		"#str_02114"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA3Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse14"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//RELOAD
+			windowDef CA4 {
+				rect		0, 60, 320, 14
+				windowDef CA4Title {
+					rect		1, 1, 110, 12
+					text		"#str_02115"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA4Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse13"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//LOOK UP
+			windowDef CA5 {
+				rect		0, 80, 320, 14
+				windowDef CA5Title {
+					rect		1, 1, 110, 12
+					text		"#str_02116"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA5Primary {
+					rect		121, 1, 195, 12
+					bind		"_lookUp"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//LOOK DOWN
+			windowDef CA6 {
+				rect		0, 100, 320, 14
+				windowDef CA6Title {
+					rect		1, 1, 110, 12
+					text		"#str_02117"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA6Primary {
+					rect		121, 1, 195, 12
+					bind		"_lookDown"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//MOUSE LOOK
+			windowDef CA7 {
+				rect		0, 120, 320, 14
+				windowDef CA7Title {
+					rect		1, 1, 110, 12
+					text		"#str_02118"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA7Primary {
+					rect		121, 1, 195, 12
+					bind		"_mlook"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//CENTER VIEW
+			windowDef CA8 {
+				rect		0, 140, 320, 14
+				windowDef CA8Title {
+					rect		1, 1, 110, 12
+					text		"#str_02119"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA8Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse18"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//ZOOM VIEW
+			windowDef CA9 {
+				rect		0, 160, 320, 14
+				windowDef CA9Title {
+					rect		1, 1, 110, 12
+					text		"#str_02120"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA9Primary {
+					rect		121, 1, 195, 12
+					bind		"_zoom"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//PDA / SCOREBOARD
+			windowDef CA10 {
+				rect		0, 180, 320, 14
+				windowDef CA10Title {
+					rect		1, 1, 180, 12
+					text		"#str_04066"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CA10Primary {
+					rect		121, 1, 195, 12 //200
+					bind		"_impulse19"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+
+	//FILLER
+			windowDef CA11 {
+				rect		0, 200, 320, 14
+			}
+
+	//FILLER
+			windowDef CA12 {
+				rect		0, 220, 320, 14
+			}
+
+		}
+		//Multiplayer Settings
+		windowDef ControlsOther {
+			rect		130, 25, 236, 235
+			visible		0
+			
+	//QUICK SAVE 
+			windowDef CO1 {
+				rect		0, 0, 320, 14
+				windowDef CO1Title {
+					rect		1, 1, 110, 12
+					text		"#str_04067"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO1Primary {
+					rect		121, 1, 195, 12
+					bind		"savegame quick"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//QUICK LOAD 
+			windowDef CO2 {
+				rect		0, 20, 320, 14
+				windowDef CO2Title {
+					rect		1, 1, 110, 12
+					text		"#str_04068"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO2Primary {
+					rect		121, 1, 195, 12
+					bind		"loadgame quick"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//SCOREBOARD 
+			windowDef CO3 {
+				rect		0, 40, 320, 14
+				windowDef CO3Title {
+					rect		1, 1, 110, 12
+					text		"#str_04069"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO3Primary {
+					rect		121, 1, 195, 12
+					bind		"screenshot"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}			
+	//CHAT
+			windowDef CO4 {
+				rect		0, 60, 320, 14 //0
+				windowDef CO4Title {
+					rect		1, 1, 110, 12
+					text		"#str_02068"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO4Primary {
+					rect		121, 1, 195, 12
+					bind		"clientMessageMode"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//TEAM CHAT
+			windowDef CO5 {
+				rect		0, 80, 320, 14 //23
+				windowDef CO5Title {
+					rect		1, 1, 110, 12
+					text		"#str_02122"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO5Primary {
+					rect		121, 1, 195, 12
+					bind		"clientMessageMode 1"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//JOIN RED
+			windowDef CO6 {
+				rect		0, 100, 320, 14 //46
+				windowDef CO6Title {
+					rect		1, 1, 110, 12
+					text		"#str_04070"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO6Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse20"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//SPECTATE
+			windowDef CO7 {
+				rect		0, 120, 320, 14 //92
+				windowDef CO7Title {
+					rect		1, 1, 110, 12
+					text		"#str_02125"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO7Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse22"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//READY
+			windowDef CO8 {
+				rect		0, 140, 320, 14 //115
+				windowDef CO8Title {
+					rect		1, 1, 110, 12
+					text		"#str_02126"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO8Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse17"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//VOTE YES
+			windowDef CO9 {
+				rect		0, 160, 320, 14 //138
+				windowDef CO9Title {
+					rect		1, 1, 110, 12
+					text		"#str_02127"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO9Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse28"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	//VOTE NO
+			windowDef CO10 {
+				rect		0, 180, 320, 14 //161
+				windowDef CO10Title {
+					rect		1, 1, 110, 12
+					text		"#str_02128"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO10Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse29"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+
+	//DROP WEAPON
+			windowDef CO11 {
+				rect		0, 200, 320, 14
+				windowDef CO11Title {
+					rect		1, 1, 110, 12
+					text		"#str_04071"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO11Primary {
+					rect		121, 1, 195, 12
+					bind		"clientDropWeapon"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+
+	//ENTER VEHICLE
+			windowDef CO12 {
+				rect		0, 220, 320, 14
+				windowDef CO12Title {
+					rect		1, 1, 110, 12
+					text		"#str_3666010"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	1, 1, 1, 1
+				}
+				bindDef CO12Primary {
+					rect		121, 1, 195, 12
+					bind		"_impulse40"
+					font		"fonts/bank"
+					textscale	0.23
+					textaligny	-6
+					forecolor	0.6, 0.8, 0.8, 1
+				}
+			}
+	        }
+
+
+		//OVERLAY FLASH
+		windowDef ControlMovementFlash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				transition "CFP1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK1::visible" "1" ;
+			}
+			onTime 20 {
+				transition "CFP2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK2::visible" "1" ;
+			}
+			onTime 40 {
+				transition "CFP3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "CFP4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "CFP5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "CFP6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "CFP7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "CFP8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK8::visible" "1" ;
+			}
+			onTime 160 {
+				transition "CFP9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK9::visible" "1" ;
+			}
+			onTime 180 {
+				transition "CFP10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK10::visible" "1" ;
+			}
+			onTime 200 {
+				transition "CFP11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK11::visible" "0" ;
+			}
+			onTime 220 {
+				transition "CFP12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK12::visible" "0" ;
+
+				set "ControlsMovement::visible" "1" ;
+				set "ControlsWeapons::visible" "0" ;
+				set "ControlsAttack::visible" "0" ;
+				set "ControlsOther::visible" "0" ;
+			}
+			windowDef CFP1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+
+	windowDef ControlWeaponsFlash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				transition "CFP1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK1::visible" "1" ;
+			}
+			onTime 20 {
+				transition "CFP2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK2::visible" "1" ;
+			}
+			onTime 40 {
+				transition "CFP3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "CFP4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "CFP5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "CFP6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "CFP7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "CFP8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK8::visible" "1" ;
+			}
+			onTime 160 {
+				transition "CFP9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK9::visible" "1" ;
+			}
+			onTime 180 {
+				transition "CFP10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK10::visible" "1" ;
+			}
+			onTime 200 {
+				transition "CFP11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK11::visible" "1" ;
+			}
+			onTime 220 {
+				transition "CFP12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK12::visible" "1" ;
+
+				set "ControlsMovement::visible" "0" ;
+				set "ControlsWeapons::visible" "1" ;
+				set "ControlsAttack::visible" "0" ;
+				set "ControlsOther::visible" "0" ;
+			}
+
+			windowDef CFP1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+
+	windowDef ControlAttackFlash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				transition "CFP1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK1::visible" "1" ;
+			}
+			onTime 20 {
+				transition "CFP2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK2::visible" "1" ;
+			}
+			onTime 40 {
+				transition "CFP3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "CFP4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "CFP5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "CFP6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "CFP7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "CFP8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK8::visible" "1" ;
+			}
+			onTime 160 {
+				transition "CFP9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK9::visible" "1" ;
+			}
+			onTime 180 {
+				transition "CFP10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK10::visible" "1" ;
+			}
+			onTime 200 {
+				transition "CFP11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK11::visible" "0" ;
+			}
+			onTime 220 {
+				transition "CFP12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK12::visible" "0" ;
+
+				set "ControlsMovement::visible" "0" ;
+				set "ControlsWeapons::visible" "0" ;
+				set "ControlsAttack::visible" "1" ;
+				set "ControlsOther::visible" "0" ;
+			}
+
+			windowDef CFP1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+
+	windowDef ControlOtherFlash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				transition "CFP1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK1::visible" "1" ;
+			}
+			onTime 20 {
+				transition "CFP2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK2::visible" "1" ;
+			}
+			onTime 40 {
+				transition "CFP3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "CFP4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "CFP5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "CFP6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "CFP7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "CFP8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK8::visible" "1" ;
+			}
+			onTime 160 {
+				transition "CFP9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK9::visible" "1" ;
+			}
+			onTime 180 {
+				transition "CFP10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK10::visible" "1" ;
+			}
+			onTime 200 {
+				transition "CFP11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK11::visible" "1" ;
+			}
+			onTime 220 {
+				transition "CFP12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "CBacK12::visible" "1" ;
+
+				set "ControlsMovement::visible" "0" ;
+				set "ControlsWeapons::visible" "0" ;
+				set "ControlsAttack::visible" "0" ;
+				set "ControlsOther::visible" "1" ;
+			}
+
+			windowDef CFP1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef CFP12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+	}
+

@@ -1,0 +1,113 @@
+windowDef Desktop
+{
+	rect	0 ,0 ,640 ,480
+	backcolor	0 ,0 ,0 ,1
+	visible	1
+	windowDef Text3
+	{
+		rect	70,49,500,52
+		text	"Black Armadillo info page"
+		textscale	0.75
+		forecolor	1,1,0,0.80000007
+		visible	1
+	}
+	windowDef unnamed1
+	{
+		rect	40,110,390,350
+		visible	1
+		forecolor	1,1,1,1
+		text	"The Black Armadillo`s propulsion system consisted of four pressure-fed, hydrogen peroxide, monopropellant system rocket engines fed from a single tank with a capacity of 6,055 litres.                                                                     Mass: 8,000 kg. "
+		textscale	0.50000012
+	}
+	windowDef BG2
+	{
+		rect	5 ,5 ,630 ,470
+		background	"guis/assets/common/grid128"
+		matcolor	1, 1, 1, 0.07
+		visible	1
+	}
+	windowDef unnamed2
+	{
+		rect	460,100,120,330
+		visible	1
+		background	"guis/assets/d3ru/BAinfo"
+		matcolor	1,1,1,1
+	}
+	windowDef Bglow
+	{
+		rect	0, 0, 640, 480
+		background	"guis/assets/cpuserver/bglow.tga"
+		matcolor	0.6, 0.8, 0.8, 0.2
+		visible	1
+	}
+	windowDef CornerTL
+	{
+		rect	10 ,5 ,120 ,-100
+		visible	1
+		background	"guis/assets/lightswitch/corner"
+		matcolor	0.4, 0.95, 1, 0.3
+	}
+	windowDef CornerTR
+	{
+		rect	510 ,5 ,-120 ,-100
+		visible	1
+		background	"guis/assets/lightswitch/corner"
+		matcolor	0.4, 0.95, 1, 0.3
+	}
+	windowDef CornerBL
+	{
+		rect	10 ,375 ,120 ,100
+		visible	1
+		background	"guis/assets/lightswitch/corner"
+		matcolor	0.4, 0.95, 1, 0.3
+	}
+	windowDef CornerBR
+	{
+		rect	510 ,375 ,-120 ,100
+		visible	1
+		background	"guis/assets/lightswitch/corner"
+		matcolor	0.4, 0.95, 1, 0.3
+	}
+	windowDef BGOverlay
+	{
+		rect	0 ,0 ,640 ,480
+		background	"guis/assets/crane/small2"
+		matcolor	1, 1, 1, 0.5
+	}
+	windowDef Outerglow
+	{
+		rect	0 ,0 ,640 ,480
+		background	"guis/assets/common/outerglow"
+		matcolor	1 ,1 ,1 , pdscaleTable4 [ time * .0015 ] / 3
+		visible	1
+	}
+	windowDef Outershadow
+	{
+		rect	0 ,0 ,640 ,480
+		background	"guis/assets/common/outershadow"
+		matcolor	1 ,1 ,1 ,1
+		visible	1
+	}
+	windowDef Addhighlight
+	{
+		rect	0 ,0 ,640 ,480
+		background	"gui/addhighlight"
+		matcolor	0.3 ,0.8 ,0.8 ,1
+		visible	1
+	}
+	windowDef Scanlines
+	{
+		rect	0,0,640,480
+		matcolor	1,1,1,1
+		background	"gui/test/gui_scanlines2"
+		visible	1
+	}
+	windowDef Dirt
+	{
+		rect	0,0,640,480
+		matcolor	1, 1, 1 ,1
+		visible	1
+		background	"guis/assets/common/dirt1"
+		noevents	1
+	}
+}

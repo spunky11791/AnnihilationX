@@ -1,0 +1,211 @@
+audiolog_stig {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/stig.ogg
+}
+
+audiolog_king {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/king.ogg
+}
+
+audiolog_ae {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/ae.ogg
+}
+
+audiolog_stricken {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/stricken.ogg
+}
+
+audiolog_btrih {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/btrih.ogg
+}
+
+audiolog_darth {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/darth.ogg
+}
+
+audiolog_TFB {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/TFB.ogg
+}
+
+audiolog_dk {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/dk.ogg
+}
+
+audiolog_fafm {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/fafm.ogg
+}
+
+audiolog_blood {
+	volume 7
+	onDemand
+	unclamped
+	sound/mp3/blood.ogg
+}
+
+audiolog_leet {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/leet.ogg
+}
+
+audiolog_tattoos {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/tattoos.ogg
+}
+
+audiolog_redneck {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/redneck.ogg
+}
+
+audiolog_sts {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/sts.ogg
+}
+
+audiolog_myway {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/myway.ogg
+}
+
+audiolog_sc {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/sc.ogg
+}
+
+audiolog_pts {
+	volume 4
+	onDemand	
+	unclamped
+	sound/mp3/pts.ogg
+}
+
+audiolog_dum {
+	volume 4
+	onDemand	
+	unclamped
+	sound/mp3/dum.ogg
+}
+
+audiolog_xfactor {
+	volume 5
+	onDemand
+	unclamped
+	sound/mp3/xfactor.ogg
+}
+
+audiolog_sandstorm {
+	volume 4
+	onDemand
+	unclamped
+	sound/mp3/sandstorm.ogg
+}
+
+audiolog_fa {
+	volume 5
+	onDemand
+	unclamped
+	sound/mp3/fa.ogg
+}
+
+audiolog_bloodline {
+	volume 5
+	onDemand
+	unclamped
+	sound/mp3/bloodline.ogg
+}
+
+audiolog_KYI {
+	volume 5
+	onDemand
+	unclamped
+	sound/mp3/KYI.ogg
+}
+
+audiolog_werecow {
+	volume 7
+	onDemand
+	unclamped
+	sound/mp3/werecow.ogg
+}
+
+audiolog_illusionist {
+	volume 5
+	onDemand
+	unclamped
+	sound/mp3/illusionist.ogg
+}
+
+audiolog_end {
+	volume 5
+	onDemand
+	unclamped
+	sound/mp3/end.ogg
+}
+
+audiolog_swinging {
+	volume 5
+	onDemand
+	unclamped
+	sound/mp3/swinging.ogg
+}
+
+audiolog_trigger {
+	volume 5
+	onDemand	
+	unclamped
+	sound/mp3/trigger.ogg
+}
+
+audiolog_meet {
+	volume 5
+	onDemand
+	unclamped
+	sound/mp3/meet.ogg
+}
+
+
+
+
+
+
+
+
+

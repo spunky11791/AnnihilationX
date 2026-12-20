@@ -1,0 +1,19 @@
+textures/vb_skies/vbevening_back
+{
+		qer_editorimage	textures/vb_skies/vbevening_back.tga
+	noFragment
+	noshadows
+	nooverlays
+	noimpact
+	forceOpaque
+	{
+		forceHighQuality
+		nopicmip
+		blend		add
+		cameraCubeMap	env/vb_skies/vbevening
+		texgen		skybox
+		
+	}
+}
+
+

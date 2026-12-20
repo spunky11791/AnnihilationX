@@ -1,0 +1,325 @@
+windowDef Desktop
+{
+	rect	0 ,0 ,640 ,480
+	backcolor	0, 0, 0, 0
+
+	onDeactivate {
+		set "Button1::forecolor" "0.7 0.58 0.4 0.6" ;
+		set "Button2::forecolor" "0.7 0.58 0.4 0.6" ; 
+		set "Button3::forecolor" "0.7 0.58 0.4 0.6" ; 
+		set "Button4::forecolor" "0.7 0.58 0.4 0.6" ; 
+		set "Button5::forecolor" "0.7 0.58 0.4 0.6" ; 
+		set "Button6::forecolor" "0.7 0.58 0.4 0.6" ; 
+	}
+
+	windowDef Background
+	{
+		rect	0, 0, 640, 480
+		background	"guis/assets/camera/bga"
+		matcolor	1 ,0.8, 0.7, 0.7
+		visible	1
+	}
+	windowDef Background2
+	{
+		rect	0, 0, 640, 480
+		background	"guis/assets/camera/bgc"
+		matcolor	1, 1, 1, 0.7
+		visible	0
+	}
+	windowDef TriFlash
+	{
+		rect	10,10,92,70
+		background	"guis/assets/camera/triflash"
+		matcolor	1, 1, 1, 0.5
+		visible	1
+
+		onTime 0 {
+			transition "matcolor" "1 1 1 0.5" "1 1 1 0.1" "1000" ;
+		}
+
+		onTime 2000 {
+			resetTime "0" ;
+		}
+
+	}
+	windowDef Text1
+	{
+		rect	150,20,470,70
+		text	"www.onlineathleten.de"
+		textscale	0.77999997
+		forecolor	0.69803923,0.57647061,0.40000004,1
+		visible	1
+	}
+	windowDef Text2
+	{
+		rect	190,80,330,70
+		text	"join #onlineathleten"
+		textalign	2
+		textscale	0.60000002
+		forecolor	0,0,0,0.49803925
+		visible	1
+	}
+	windowDef BackgroundGlow
+	{
+		rect	0,0,640,480
+		background	"gui/camera/bgglow"
+		matcolor	1 ,1, 0, 1
+		visible	1
+	}
+	windowDef CamIcon1
+	{
+		rect	33, 152, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon2
+	{
+		rect	33, 207, 48, 21
+		background	"guis/assets/camera/camcon2"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon3
+	{
+		rect	33, 257, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon4
+	{
+		rect	33, 309, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon5
+	{
+		rect	33, 362, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef CamIcon6
+	{
+		rect	33, 415, 48, 21
+		background	"guis/assets/camera/camcon1"
+		matcolor	0.7, 1, 0.8, 0
+		visible	1
+	}
+	windowDef Reflect
+	{
+		rect	0,0,-640,470
+		matcolor	1 ,1 ,1 ,0.2
+		visible	1
+		background	"gui/reflect1"
+	}
+	windowDef OuterGlowBar
+	{
+		rect	0,0,-640,480
+		background	"gui/outerglowbar"
+		matcolor	1 ,0.7 , 0.5 ,1
+		visible	1
+	}
+	windowDef Knallo
+	{
+		rect	120,140,200,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"Knallinger"
+		textscale	0.69999999
+	}
+	windowDef Knallo1
+	{
+		rect	320,140,70,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"fsb"
+		textscale	0.69999999
+	}
+	windowDef Knallo11
+	{
+		rect	400,140,210,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"beerham"
+		textscale	0.69999999
+	}
+	windowDef Knallo12
+	{
+		rect	120,190,240,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"SpassHAHA"
+		textscale	0.70000001
+	}
+	windowDef Knallo121
+	{
+		rect	350,190,80,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"digi"
+		textscale	0.69999999
+	}
+	windowDef Knallo122
+	{
+		rect	120,350,150,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"ZidaneX"
+		textscale	0.69999999
+	}
+	windowDef Knallo123
+	{
+		rect	440,190,90,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"seth"
+		textscale	0.69999999
+	}
+	windowDef Knallo124
+	{
+		rect	340,250,210,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"corinthian"
+		textscale	0.69999999
+	}
+	windowDef Knallo125
+	{
+		rect	120,300,110,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"Ripper"
+		textscale	0.69999999
+	}
+	windowDef Knallo126
+	{
+		rect	260,300,140,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"Kan0ne"
+		textscale	0.69999999
+	}
+	windowDef Knallo127
+	{
+		rect	290,350,80,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"irrA"
+		textscale	0.69999999
+	}
+	windowDef Knallo128
+	{
+		rect	120,250,190,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"soulreaver"
+		textscale	0.69999999
+	}
+	windowDef Knallo1271
+	{
+		rect	300,140,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo12711
+	{
+		rect	380,140,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo12712
+	{
+		rect	330,190,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo12713
+	{
+		rect	320,250,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo12714
+	{
+		rect	240,300,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo12715
+	{
+		rect	270,350,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo127141
+	{
+		rect	420,190,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo1261
+	{
+		rect	420,300,140,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"twain"
+		textscale	0.69999999
+	}
+	windowDef Knallo127142
+	{
+		rect	400,300,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo2
+	{
+		rect	40,140,40,300
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"R\nE\nG\nA\nR\nD\nS"
+		textscale	0.80000001
+	}
+	windowDef Knallo127151
+	{
+		rect	140,400,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+	windowDef Knallo12731
+	{
+		rect	160,400,370,50
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"www.doom3maps.de"
+		textscale	0.69999999
+	}
+	windowDef Knallo1271511
+	{
+		rect	530,400,10,40
+		visible	1
+		forecolor	1,0.50196081,0.25098041,1
+		text	"-"
+		textscale	0.69999999
+	}
+}

@@ -1,0 +1,233 @@
+/**************************************************
+	PETS: DEMONS
+**************************************************/
+
+entityDef pet_charsentry {
+	"inherit"					"char_sentry_flashlight"
+	"team"						"0"
+	"npc_name"					"char_Sentry_Plasma"
+	// RPG
+	"rank" 						"0"
+	"def_projectile"			"projectile_plasmablast"
+}
+
+entityDef pet_charsentry_mgun {
+	"inherit"					"char_sentry_mgun_flashlight"
+	"team"						"0"
+	"npc_name"					"char_Sentry_MGun"
+	// RPG
+	"rank" 						"0"
+}
+
+entityDef pet_sentry {
+	"inherit"					"monster_demon_sentry"
+	"team"						"0"
+	"npc_name"					"Sentry_Plasma"
+	"lamp"						"petlight_flashlight"
+	"lamp_bone"					"Head1"
+	"lamp_offset"				"0 120 0"
+	"lamp_color"				".9 .9 1.1"		// dfm
+	"lamp_angle"				"60 60 0"
+	// RPG
+	"rank" 						"0"
+	"def_projectile"			"projectile_plasmablast"
+}
+
+entityDef pet_sentry_mgun {
+	"inherit"					"monster_demon_sentry_mgun"
+	"team"						"0"
+	"npc_name"					"Sentry_MGun"
+	"lamp"						"petlight_flashlight"
+	"lamp_bone"					"Head1"
+	"lamp_offset"				"0 120 0"
+	"lamp_color"				".9 1.1 .9"		// dfm
+	"lamp_angle"				"60 60 0"
+	// RPG
+	"rank" 						"0"
+}
+
+entityDef pet_imp {
+	"inherit"					"monster_demon_imp"
+	"team"						"0"
+	"npc_name"					"Imp"
+	// RPG
+	"level2_skin"				"skins/models/monsters/a_hellimp"
+	"rank" 						"0"
+}
+entityDef pet_imp_crawler {
+	"inherit"					"monster_demon_imp_crawler"
+	"team"						"0"
+	"npc_name"					"Imp_crawler"
+	// RPG
+	"level2_skin"				"skins/models/monsters/a_hellimp"
+	"rank" 						"0"
+}
+entityDef pet_hellimp {
+	"inherit"					"pet_imp"
+	"npc_name"					"Hell Imp"
+	"health"					"195"
+	"skin" 						"skins/models/monsters/a_hellimp"
+	"rank" 						"0"
+}
+entityDef pet_hellimp_crawler {
+	"inherit"					"pet_imp_crawler"
+	"npc_name"					"Hell Imp_crawler"
+	"health"					"195"
+	"skin" 						"skins/models/monsters/a_hellimp"
+	"rank" 						"0"
+}
+
+entityDef pet_hellknight {
+	"inherit"					"monster_demon_hellknight"
+	"team"						"0"
+	"npc_name"					"Hellknight"
+	"rank"						"0"
+}
+entityDef pet_hellknightbranded {
+	"inherit"					"pet_hellknight"
+	//"npc_name"				"Hellknight"
+	"health"					"1400"
+	"skin"						"skins/models/monsters/a_hk_branded"
+	"rank" 						"0"
+}
+entityDef pet_archvile {
+	"inherit"					"monster_demon_archvile"
+	"npc_name"					"Archvile"
+	"team"						"0"
+	"rank"						"0"
+	//"scriptObject"				"pet_archvile"
+}
+
+entityDef pet_revenant {
+	"inherit"					"monster_demon_revenant"
+	"team"						"0"
+	"npc_name"					"Revenant"
+	"rank" 						"0"
+}
+entityDef pet_revenant_3light {
+	"inherit"					"pet_revenant"
+	// LAMP
+	"lamp"						"petlight_rev"
+	"lamp_bone"					"Lmissile"
+	"lamp_offset"				"0 5 6.5"
+	"lamp_angle"				"0 0 -10"
+	"lamp2"						"petlight_rev"
+	"lamp2_bone"				"Rmissile"
+	"lamp2_offset"				"0 5 6.5"
+	"lamp2_angle"				"0 0 -10"
+	"lamp3"						"petlight_revpoint"
+	"lamp3_bone"				"neck"
+	"lamp3_offset"				"0 12 -15"
+	"lamp3_angle"				"0 45 0"
+	"rank" 						"0"
+}
+entityDef pet_revenant_2light {
+	"inherit"					"pet_revenant"
+	// LAMP
+	"lamp"						"petlight_rev"
+	"lamp_bone"					"Lmissile"
+	"lamp_offset"				"0 5 6.5"
+	"lamp_angle"				"0 0 -10"
+	"lamp2"						"petlight_rev"
+	"lamp2_bone"				"Rmissile"
+	"lamp2_offset"				"0 5 6.5"
+	"lamp2_angle"				"0 0 -10"
+	"rank" 						"0"
+}
+entityDef pet_revenant_oneLight {
+	"inherit"					"pet_revenant"
+	// LAMP
+	"lamp"						"petlight_rev"
+	"lamp_bone"					"Lmissile"
+	"lamp_offset"				"0 5 6.5"
+	"lamp_angle"				"0 0 -10"
+	"rank" 						"0"
+}
+entityDef pet_revenant_oneLight2 {
+	"inherit"					"pet_revenant_oneLight"
+	"lamp_bone"					"Rmissile"
+	"rank" 						"0"
+}
+
+entityDef pet_mancubus {
+	"inherit"					"monster_demon_mancubus"
+	"team"						"0"
+	"npc_name"					"Mancubus"
+	"rank" 						"0"
+}
+entityDef pet_mancubus_2light {
+	"inherit"					"pet_mancubus"
+	// LAMP
+	"lamp"						"petlight_manc"
+	"lamp_bone"					"Lmissile"
+	"lamp_color"				"0 1 0"
+	//"lamp_offset"				"0 5 6.5"
+	//"lamp_angle"				"0 0 -10"
+	"lamp2"						"petlight_manc"
+	"lamp2_bone"				"Rmissile"
+	"lamp2_color"				"0 1 0"
+	//"lamp2_offset"				"0 5 6.5"
+	//"lamp2_angle"				"0 0 -10"
+	"rank" 						"0"
+}
+entityDef pet_pinky {
+	"inherit"					"monster_demon_pinky"
+	"team"						"0"
+	"npc_name"					"Pinky"
+	"follow_dist"				"50"
+	"rank" 						"0"
+}
+entityDef pet_maggot {
+	"inherit"					"monster_demon_maggot"
+	"team"						"0"
+	"npc_name"					"Maggot"
+	"rank" 						"0"
+}
+entityDef pet_wraith {
+	"inherit"					"monster_demon_wraith"
+	"team"						"0"
+	"npc_name"					"Wraith"
+	"rank" 						"0"
+}
+
+// MINI'Z
+entityDef pet_trite {
+	"inherit"					"monster_demon_trite"
+	"team"						"0"
+	"npc_name"					"Trite"
+	"rank" 						"0"
+}
+entityDef pet_tick {
+	"inherit"					"monster_demon_tick"
+	"team"						"0"
+	"npc_name"					"Tick"
+	"rank" 						"0"
+}
+entityDef pet_cherub {
+	"inherit"					"monster_demon_cherub"
+	"team"						"0"
+	"npc_name"					"Cherub"
+	"rank" 						"0"
+}
+
+// Custom Lights
+entityDef petlight_rev {
+	"inherit"					"petlight_beam"
+	"texture"					"lights/flashlight5"
+}
+entityDef petlight_revpoint {
+	"inherit"					"petlight_point_base"
+	"light_radius"				"10 10 10"
+}
+entityDef petlight_manc {
+	"inherit"					"petlight_base"
+	//"texture"					"lights/flashlight5"	// was comm
+	//"model"						"zlight_fb_color.prt"
+	"_color"					"0 1 0"
+	"noshadows"					"0"		// "1"
+}
+
+
+
+
+

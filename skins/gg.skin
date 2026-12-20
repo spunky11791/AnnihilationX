@@ -1,0 +1,25 @@
+skin skins/gg_active {
+	world/gg_cronos_bar  world/gg_cronos_bar1
+	world/gg_inner world/gg_inner1
+}
+
+skin skins/gg_activeb {
+	models/characters/player/arm2  models/characters/player/arm2
+	world/gg_cronos  world/gg_cronos
+	world/gg_cronos  world/gg_cronos
+	world/gg_cronos  world/gg_cronos
+	world/gg_cronos  world/gg_cronos
+	world/gg_cronos  world/gg_cronos_bar 
+	world/gg_cronos  world/gg_cronos
+	world/gg_cronos  world/gg_cronos
+	world/gg_clock  world/gg_clock
+	world/gg_clock  world/gg_clock
+	world/gg_cronos  world/gg_cronos
+	world/gg_view  world/gg_view
+	world/gg_wood  world/gg_wood
+	world/gg_wood_world world/gg_wood_world
+	world/gg_cronos  world/gg_cronos
+	world/gg_inner  world/gg_inner
+	world/gg_cronos  world/gg_cronos
+	world/gg_cronos_cylinder  world/gg_cronos_cylinder
+}

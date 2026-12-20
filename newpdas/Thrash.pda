@@ -1,0 +1,47 @@
+// NO audio files in the personal pda and subsequently no video files in other pdas
+// all vidoes are downloaded to your personal pda and individual pdas can contain
+// audio logs
+
+pda thrash {
+	name		"^9Thr^1A^9sh"
+	fullname	"^9Thr^1A^9sh"
+	icon		"guis/generic/spheredirty.gui"
+	id		"x286-67"
+	post		"Unknown"				// for the personal pda this is ignored and current location is used instead
+	title		"HRP DJ"					// this is used for title or rank ( for the player )
+	security	""			// only set this if it contains a new security clearance.. as far as the pda and hud goes this is informational only
+	pda_email	"thrash1"
+	pda_email	"thrash2"
+}
+
+
+email thrash1
+{
+	date		"10-22-06"
+	to			"Players"
+	from		"^9Thr^1A^9sh"
+	subject		"PDA"
+	text 
+	{
+	"This is the PDA of the ^1Hot Rock Planet ^0DJ ^9Thr^1A^9sh^0.He has his show on www.hotrockplanet.com and you can tune in and make requests for the songs you want to hear also. His show is called Mosh Your Cat. Tune in and forever listen to the everlasting sounds of METAL!!!!\n\n"
+	"-^5Spunky^0/Thr^1A^0sh"
+
+	}
+}
+
+email thrash2
+{
+	date		"10-22-06"
+	to			"Players"
+	from		"^9Thr^1A^9sh"
+	subject		"HRP"
+	text 
+	{
+	"I'm glad you found my PDA because it is the most kick ass PDA of all time. I am DJ ^9Thr^1A^9sh ^0and I tell you to MOSH YOUR CAAAAAT!\n\n"
+	"-^9Thr^1A^9sh"
+
+	}
+}
+
+
+

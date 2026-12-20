@@ -1,0 +1,615 @@
+//********************************************************************************************************************************//
+
+//--OPTIONS SCREEN--//
+
+//********************************************************************************************************************************//
+
+//OPTIONS BACKGROUND
+
+	windowDef OptionsBackground {
+		rect		0, 0, 640, 480
+		visible 0
+
+//CONTENT AREA
+
+		//background part 1
+		windowDef OptionsBgMain1 {
+			rect		64, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 2
+		windowDef OptionsBgMain2a {
+			rect		96, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2b {
+			rect		128, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2c {
+			rect		160, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2d {
+			rect		192, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2e {
+			rect		224, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2f {
+			rect		256, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2g {
+			rect		288, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2h {
+			rect		320, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2i {
+			rect		352, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2j {
+			rect		384, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2k {
+			rect		416, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef OptionsBgMain2l {
+			rect		448, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2m {
+			rect		480, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain2n {
+			rect		512, 64, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 3
+		windowDef OptionsBgMain3 {
+			rect		544, 64, -32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 4
+		windowDef OptionsBgMain4 {
+			rect		64, 96, -32, 224
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       8
+			noevents	1
+		}
+		//background part 5
+		windowDef OptionsBgMain5 {
+			rect		96, 96, 448, 256
+			backcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 6
+		windowDef OptionsBgMain6 {
+			rect		544, 96, 32, 224
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       8
+			noevents	1
+		}
+		//background part 7
+		windowDef OptionsBgMain7 {
+			rect		64, 320, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		//background part 8
+		windowDef OptionsBgMain8 {
+			rect		544, 320, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		//background part 9
+		windowDef OptionsBgMain9 {
+			rect		64, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 10
+		windowDef OptionsBgMain10a {
+			rect		96, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10b {
+			rect		128, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10c {
+			rect		160, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10d {
+			rect		192, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10e {
+			rect		224, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10f {
+			rect		256, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10g {
+			rect		288, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10h {
+			rect		320, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10i {
+			rect		352, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10j {
+			rect		384, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10k {
+			rect		416, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef OptionsBgMain10l {
+			rect		448, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10m {
+			rect		480, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain10n {
+			rect		512, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 11
+		windowDef OptionsBgMain11 {
+			rect		544, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef OptionsBgMain12 {
+			rect		64, 64, 512, 320
+			background	"gui/v_mainmenu/vswarm"
+			matcolor	1, 1, 1, 0
+			noevents	1
+		}
+
+		windowDef OptionsBgMain13container {
+			rect		-6, -12, 640, 480
+
+      		        //background part 13 UAC
+		        windowDef OptionsBgMain13a {
+		        	rect		108, 264, 96, 96
+		         	background	"gui/v_mainmenu/vuac1_shadow"
+		          	matcolor	1 ,1 ,1 ,0
+		           	noevents	1
+		                onTime 0 {
+		                            transition "rect" "108, 264, 96, 96" "155, 264, 4, 96" "1500" "1" "0" ;
+		                }
+		                onTime 1500 {
+		        	            transition "rect" "155, 264, -4, 96" "108, 264, -96, 96" "1500" "0" "1" ;
+		                }
+		                onTime 3000 {
+		        	            transition "rect" "108, 264, -96, 96" "155, 264, -4, 96" "1500" "1" "0" ;
+		                }
+		                onTime 4500 {
+		        	            transition "rect" "155, 264, 4, 96" "108, 264, 96, 96" "1500" "0" "1" ;
+		                }
+		                onTime 6000 {
+		        	            resettime "0" ;
+		                }
+		        }
+		        windowDef OptionsBgMain13b {
+		        	rect		108, 264, 96, 96
+		         	background	"gui/v_mainmenu/vuac1"
+		          	matcolor	1 ,1 ,1 ,0
+		           	noevents	1
+		                onTime 0 {
+		        	            transition "rect" "108, 264, 96, 96" "157, 264, 4, 96" "1500" "1" "0" ;
+		                }
+		                onTime 1500 {
+		        	            transition "rect" "157, 264, -4, 96" "108, 264, -96, 96" "1500" "0" "1" ;
+		                }
+		                onTime 3000 {
+		        	            transition "rect" "108, 264, -96, 96" "157, 264, -4, 96" "1500" "1" "0" ;
+		                }
+		                onTime 4500 {
+		        	            transition "rect" "157, 264, 4, 96" "108, 264, 96, 96" "1500" "0" "1" ;
+		                }
+		                onTime 6000 {
+		        	            resettime "0" ;
+		                }
+                        }
+		}
+
+//APPLY CHANGES button
+		//Options Reset button left edge
+		windowDef OptionsResetCorner {
+			rect		416, 368, 32, 32
+			noevents	1
+	
+			//Options Reset button left edge
+			windowDef OptionsResetCornerBG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//Options Reset button left edge Glow
+			windowDef OptionsResetCornerG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//Options Reset button middle
+		windowDef OptionsResetMiddle {
+			rect		448, 368, 64, 32
+			noevents	1
+	
+			//Options Reset button middle
+			windowDef OptionsResetMiddleBG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//Options Reset button middle Glow
+			windowDef OptionsResetMiddleG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+	
+		//Options Reset button right edge
+		windowDef OptionsResetRCorner {
+			rect		512, 368, 32, 32
+			noevents	1
+	
+			//Options Reset button right edge
+			windowDef OptionsResetRCornerBG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//Options Reset button right edge Glow
+			windowDef OptionsResetRCornerG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//Title bar
+		windowDef OCTitleBar {
+			rect		90, 96, 460, 1
+			backcolor	0.55, 0.65, 0.75, 0.35
+			noevents	1
+		}
+
+	}
+
+//CONTROLS OPTIONS
+	#include "guis/v_mainmenu/options_controls.pd"
+
+//GAME OPTIONS
+	#include "guis/v_mainmenu/options_game.pd"
+
+//SYSTEM OPTIONS
+	#include "guis/v_mainmenu/options_system.pd"
+
+//OPTIONS NAVIGATION
+
+	//options/controls button Text
+	windowDef ControlsBtnText { 
+		rect		90, 84, 80, 12
+		text		"#str_02164"
+		textscale	0.22
+		textalign	1
+		textaligny	-3
+		forecolor	0.6, 1, 1, 1
+                visible 	0
+
+		onMouseEnter {
+			if ("OptionsMenuParent::optionsSelected" == 1) {
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02165" ;
+				set "ToolTip2::text" "#str_02165" ;
+			} else {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02166" ;
+				set "ToolTip2::text" "#str_02166" ;
+			}
+		}
+		onMouseExit {
+			if ("OptionsMenuParent::optionsSelected" == 1) {
+				resetTime "ToolTip2" "0" ;
+			} else {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+				resetTime "ToolTip2" "0" ;
+			}
+		}
+		onAction {
+			if ("OptionsMenuParent::optionsSelected" == 1) {
+				set	"cmd"	"play guisounds_menuclickdown" ; 
+			} else {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+
+				if ("OptionsMenuParent::optionsSelected" == 0) {
+					resetTime "AnimControlsUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "1" ;
+				}
+				if ("OptionsMenuParent::optionsSelected" == 2) {
+					transition "GameOptionsBtnText::forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+
+					resetTime "AnimGameDown" "0" ;
+					resetTime "AnimControlsUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "1" ;
+				}
+				if ("OptionsMenuParent::optionsSelected" == 3) {
+					transition "SystemOptionsBtnText::forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+
+					resetTime "AnimSystemDown" "0" ;
+					resetTime "AnimControlsUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "1" ;
+				}
+			}
+		}
+	}
+
+	//options/game button Text
+	windowDef GameOptionsBtnText {
+		rect		250, 84, 95, 12
+		text		"#str_02129"
+		textscale	0.22
+		textalign	1
+		textaligny	-3
+		forecolor	0.6, 1, 1, 1
+		visible 	0
+
+		onMouseEnter {
+			if ("OptionsMenuParent::optionsSelected" == 2) {
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02167" ;
+				set "ToolTip2::text" "#str_02167" ;
+			} else {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02168" ;
+				set "ToolTip2::text" "#str_02168" ;
+			}
+		}
+		onMouseExit {
+			if ("OptionsMenuParent::optionsSelected" == 2) {
+				resetTime "ToolTip2" "0" ;
+			} else {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+		}
+
+		onAction {
+			if ("OptionsMenuParent::optionsSelected" == 2) {
+				set	"cmd"	"play guisounds_menuclickdown" ; 
+			} else {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+
+				if ("OptionsMenuParent::optionsSelected" == 0) {
+					resetTime "AnimGameUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "2" ;
+				}
+				if ("OptionsMenuParent::optionsSelected" == 1) {
+					transition "ControlsBtnText::forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+
+					resetTime "AnimControlsDown" "0" ;
+					resetTime "AnimGameUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "2" ;
+				}
+				if ("OptionsMenuParent::optionsSelected" == 3) {
+					transition "SystemOptionsBtnText::forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+
+					resetTime "AnimSystemDown" "0" ;
+					resetTime "AnimGameUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "2" ;
+				}
+			}
+		}
+	}
+
+	//options/game button Text
+	windowDef SystemOptionsBtnText {
+		rect		170, 84, 80, 12
+		text		"#str_00167"
+		textscale	0.22
+		textalign	1
+		textaligny	-3
+		forecolor	0.6, 1, 1, 1
+		visible 	0
+
+		onMouseEnter {
+			if ("OptionsMenuParent::optionsSelected" == 3) {
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02169" ;
+				set "ToolTip2::text" "#str_02169" ;
+			} else {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+	
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02170" ;
+				set "ToolTip2::text" "#str_02170" ;
+			}
+		}
+		onMouseExit {
+			if ("OptionsMenuParent::optionsSelected" == 3) {
+				resetTime "ToolTip2" "0" ;
+			} else {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+		}
+
+		onAction {
+			if ("OptionsMenuParent::optionsSelected" == 3) {
+				set	"cmd"	"play guisounds_menuclickdown" ; 
+			} else {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				set "cmd"   "resetCvars" ;
+
+				if ("OptionsMenuParent::optionsSelected" == 0) {
+					resetTime "AnimSystemUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "3" ;
+				}
+				if ("OptionsMenuParent::optionsSelected" == 1) {
+					transition "ControlsBtnText::forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+
+					resetTime "AnimControlsDown" "0" ;
+					resetTime "AnimSystemUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "3" ;
+				}
+				if ("OptionsMenuParent::optionsSelected" == 2) {
+					transition "GameOptionsBtnText::forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+
+					resetTime "AnimGameDown" "0" ;
+					resetTime "AnimSystemUp" "0" ;
+					set "OptionsMenuParent::optionsSelected" "3" ;
+				}
+			}
+		}
+	}
+	//resetDefaults button Text
+	windowDef ResetDefaultsBtnText {
+		rect		470, 84, 80, 12
+		text		"#str_04086"
+		textscale	0.22
+		textalign	1
+		textaligny	-3
+		forecolor	0.6, 1, 1, 1
+		visible 	0
+		float "exitanim" 0
+
+		onMouseEnter {
+			transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+			set "exitanim" "1" ;
+		
+			resetTime "ToolTip1" "0" ;
+			set "ToolTip1::text" "#str_04087" ;
+			set "ToolTip2::text" "#str_04087" ;
+		}
+		onMouseExit {
+			if ("exitanim" == 1) { 
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				resetTime "ToolTip2" "0" ;
+				set "exitanim" "0" ;
+			}
+		}
+
+		onAction {
+			resetTime "AnimResetDefaultGameUp" "0" ;
+			
+			set	"cmd"	"play guisounds_menuclickup" ;
+			
+			transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+			resetTime "ToolTip2" "0" ;
+			set "exitanim" "0" ;	
+		}
+	}
+
+

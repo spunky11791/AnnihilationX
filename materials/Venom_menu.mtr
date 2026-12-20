@@ -1,0 +1,1386 @@
+//Tables
+table vpulse1	{ { .8, .81, .82, .83, .84, .85, .86, .87, .88, .89, .90, .91, .92, .93, .94, .95, .96, .97, .98, .99, 1 } }
+table vlogotable1 { { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5 } }  // *** Venom Edit ***
+
+//
+//Background Images
+//
+
+models/wipes/marsHD
+{
+        noselfShadow
+	noshadows
+
+        diffusemap	     models/wipes/marsHD_d.tga
+	bumpmap 	     models/wipes/marsHD_local.tga
+
+ 	{
+	    blend            filter
+	    map 	     models/wipes/cloudsHD.tga
+	    translate        time * 0.002 , time * 0
+	}
+
+}
+
+gui/v_mainmenu/vstarsHD
+{
+	{
+	    blend            blend
+	    map              models/wipes/starsHD.tga
+	    scroll           time * -.0275, 0
+            colored
+	}
+}
+
+gui/v_mainmenu/vstarsHD_add
+{
+	{
+	    blend            add
+	    map              models/wipes/starsHD_add.tga
+	    scroll           time * -.035, 0
+            colored
+	}
+}
+
+gui/v_mainmenu/vmars_sign
+{
+	{
+	    blend            add
+	    map              guis/v_mainmenu/assets/vmars_sign.tga
+            red	             parm0 * ( 1 - ( 1 - vlogotable1 [ time * .005 ] * 2 ) )
+            green	     parm1 * ( 1 - ( 1 - vlogotable1 [ time * .005 ] * 2 ) )
+            blue	     parm2 * ( 1 - ( 1 - vlogotable1 [ time * .005 ] * 2 ) )
+	    rotate           time * 0.05
+//            colored
+            clamp
+	}
+}
+
+gui/v_mainmenu/vngarrow
+{
+	{
+	    blend            blend
+	    map              guis/v_mainmenu/assets/vngarrow.tga
+            colored
+	}
+}
+
+gui/v_mainmenu/vocto
+{
+	{
+	    blend            blend
+	    map              guis/v_mainmenu/assets/vocto.tga
+            colored
+
+//            alpha            parm3*.5
+       	}
+}
+
+gui/v_mainmenu/vidlogo
+{
+	{
+	    blend            blend
+	    map              guis/v_mainmenu/assets/vidlogo.tga
+            colored
+            clamp
+	}
+}
+
+gui/v_mainmenu/vidtech4
+{
+	{
+	    blend            blend
+	    map              guis/v_mainmenu/assets/vidtech4.tga
+            colored
+            clamp
+	}
+}
+
+gui/v_mainmenu/vfade
+{
+	{
+	    blend            blend
+	    map              guis/v_mainmenu/assets/vfade.tga
+            colored
+            clamp
+	}
+}
+
+gui/v_mainmenu/vfade_left
+{
+	{
+	    blend            blend
+	    rotate           .25
+	    map              guis/v_mainmenu/assets/vfade.tga
+            colored
+            clamp
+	}
+}
+
+gui/v_mainmenu/vfade_right
+{
+	{
+	    blend            blend
+	    map              guis/v_mainmenu/assets/vfade.tga
+            colored
+	    rotate           -.25
+            clamp
+	}
+}
+
+gui/v_mainmenu/vscanlines1
+{	
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vscanlines1.tga
+		colored
+		scroll time * -.5 , 0 //time * -.15
+	}
+}
+
+gui/v_mainmenu/vstatic1
+{
+
+	{
+    		  	 blend	blend
+				map	textures/sfx/monitor_glass2.tga
+				scale	2, 2
+				translate time * staticatable[ time * 20 ],time * staticatable[ time * 20 ]
+				rotate time * 6
+				red	parm0
+				green	parm1
+				blue	parm2
+				alpha	parm3
+	}
+}
+
+gui/v_mainmenu/vbeam
+{	
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbeam.tga
+		colored
+                scale  1 , 6
+		translate 0 , time * -0.002
+	}
+}
+
+
+//
+//Mainscreen Images
+//
+
+gui/v_mainmenu/vdoom3
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vdoom3.tga
+		rgb	pdLogoTable [ time * 0.25 ]
+		alpha	parm3 * ( 1 - vlogotable1 [ time * .035 ] )
+		
+		clamp
+	}
+
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vdoom3_2.tga
+		rgb	pdLogoTable [ time * 0.25 ]
+		alpha	parm3 * ( 1 - ( 1 - vlogotable1 [ time * .035 ] * 2 ) )
+		
+		clamp
+	}
+}
+
+gui/v_mainmenu/vdoom3_roe
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vdoom3_roe.tga
+		rgb	pdLogoTable [ time * 0.25 ]
+		alpha	parm3 * ( 1 - vlogotable1 [ time * .035 ] )
+		
+		clamp
+	}
+
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vdoom3_roe2.tga
+		rgb	pdLogoTable [ time * 0.25 ]
+		alpha	parm3 * ( 1 - ( 1 - vlogotable1 [ time * .035 ] * 2 ) )
+		
+		clamp
+	}
+}
+
+gui/v_mainmenu/vborderb_corner2a
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vborderb_corner2a.tga
+		colored
+
+		clamp
+	}
+
+	{
+		maskcolor
+		map		guis/v_mainmenu/assets/vborderb_corner2a.tga
+
+	}
+
+	{
+    		  	 blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+				map	guis/v_mainmenu/assets/vlinemask.tga
+				scroll  0 , time * .5
+
+                                rgb	0.3 + ( 0.15 * pdStarTable [ time * 0.1 ] )
+	}
+}
+
+gui/v_mainmenu/vborderb_line2a
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vborderb_line2a.tga
+		colored
+
+		clamp
+	}
+
+	{
+		maskcolor
+		map		guis/v_mainmenu/assets/vborderb_line2a.tga
+
+	}
+
+	{
+    		  	 blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+				map	guis/v_mainmenu/assets/vlinemask.tga
+				scroll  0 , time * .5
+
+                                rgb	0.3 + ( 0.15 * pdStarTable [ time * 0.1 ] )
+	}
+
+}
+
+gui/v_mainmenu/vborderb_line2b
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vborderb_line2b.tga
+		colored
+
+		clamp
+	}
+
+	{
+		maskcolor
+		map		guis/v_mainmenu/assets/vborderb_line2b.tga
+
+	}
+
+	{
+    		  	 blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+				map	guis/v_mainmenu/assets/vlinemask.tga
+				scroll  0 , time * .5
+
+                                rgb	0.3 + ( 0.15 * pdStarTable [ time * 0.1 ] )
+	}
+
+}
+
+gui/v_mainmenu/vborderb_line2c
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vborderb_line2b.tga
+		colored
+                scale 1 , -1
+		clamp
+	}
+
+	{
+		maskcolor
+		map		guis/v_mainmenu/assets/vborderb_line2b.tga
+                scale 1 , -1
+	}
+
+	{
+    		  	 blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+				map	guis/v_mainmenu/assets/vlinemask.tga
+				scroll  0 , time * .5
+
+                                rgb	0.3 + ( 0.15 * pdStarTable [ time * 0.1 ] )
+	}
+
+}
+
+//button style 1
+gui/v_mainmenu/vbutton1_R
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton1_R.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton1_M
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton1_M.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton1_L
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton1_L.tga
+		colored
+
+		clamp
+	}
+}
+
+//button style 2
+gui/v_mainmenu/vbutton2_R
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton2_R.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton2_M
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton2_M.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton2_L
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton2_L.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton2_R_glow
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton2_R_glow.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton2_M_glow
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton2_M_glow.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton2_L_glow
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton2_L_glow.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton2_R_highlight
+{
+	{
+		blend add
+		map guis/v_mainmenu/assets/vbutton2_R_highlight.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton2_M_highlight
+{
+	{
+		blend add
+		map guis/v_mainmenu/assets/vbutton2_M_highlight.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton2_L_highlight
+{
+	{
+		blend add
+		map guis/v_mainmenu/assets/vbutton2_L_highlight.tga
+		colored
+
+		clamp
+	}
+}
+
+//button style 3
+gui/v_mainmenu/vbutton3_R
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_R.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton3_M
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_M.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton3_L
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_L.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton3_R_glow
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_R_glow.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton3_M_glow
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_M_glow.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton3_L_glow
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_L_glow.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton3_R_highlight
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_R_highlight.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton3_M_highlight
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_M_highlight.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vbutton3_L_highlight
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vbutton3_L_highlight.tga
+		colored
+
+		clamp
+	}
+}
+
+//Borders
+gui/v_mainmenu/vborderb_angle2
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vborderb_angle2.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vborderb_line2
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vborderb_line2.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcframe_small3_off
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcframe_small3_off.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcframe_small3_on
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcframe_small3_on.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcontent_corner
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcontent_corner.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcontent_border
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcontent_border.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcontent_border_half
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcontent_border_half.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcontent_border_none
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcontent_border_none.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcontent_border_v
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcontent_border.tga
+		colored
+
+                rotate   -.25
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcontent_angle
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcontent_angle.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcontent_btn_side
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcontent_btn_side.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcontent_btn_center
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcontent_btn_center.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vswarm
+{
+	{
+		blend filter
+		map guis/v_mainmenu/assets/vswarm.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vswarm2
+{
+	{
+		blend filter
+		map guis/v_mainmenu/assets/vswarm2.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vuac1
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vuac1.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vuac1_shadow
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vuac1.tga
+//                centerscale  1.1 , 1.1
+                red     0
+                green   0
+                blue    0
+                alpha   parm3
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vmapslider1
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vmapslider1.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vmapslider2
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vmapslider2.tga
+		colored
+	}
+}
+
+gui/v_mainmenu/vmapslider_btn
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vmapslider_btn.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcase_off
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcase_off.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcase_on
+{
+	{
+		blend blend
+		map guis/v_mainmenu/assets/vcase_on.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vfog
+{
+	{
+		blend blend
+		map            guis/v_mainmenu/assets/vfog.tga
+                rgb            0.5
+                alpha          parm3*0.5
+		centerscale    0.55 , 0.55
+                translate      time*-.06 , time*0.008
+	}
+	{
+		blend blend
+		map            guis/v_mainmenu/assets/vfog.tga
+                rgb            0.5
+                alpha          parm3*0.5
+		centerscale    0.52 , 0.52
+                translate      time*-.06 , time*-0.012
+	}
+	{
+		blend blend
+		map            guis/v_mainmenu/assets/vfog.tga
+                rgb            0.5
+                alpha          parm3*0.5
+		centerscale    0.53 , 0.53
+                translate      time*-.06 , time*-0.008
+	}
+	{
+		blend blend
+		map            guis/v_mainmenu/assets/vfog.tga
+                rgb            0.5
+                alpha          parm3*0.5
+		centerscale    0.56 , 0.56
+                translate      time*-.06 , time*0.012
+	}
+}
+
+//
+//MAPS SCREENS
+//
+
+gui/v_mainmenu/vmap_mc1
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/v_mainmenu/assets/vmc1.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_mcu
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/mc_underground.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_mc2
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/mars_city2.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_adm
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/admin.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_al1
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/alphalabs1.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_al2
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/alphalabs2.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_al3
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/alphalabs3.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_al4
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/alphalabs4.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_enp
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/enpro.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_como
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/commoutside.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_com1
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/comm1.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_rec1
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/recycling1.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_rec2
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/recycling2.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_mora
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/monorail.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_del1
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/delta1.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_del2a
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/delta2a.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_del2b
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/delta2b.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_del3
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/delta3.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_del4
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/delta4.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_hell
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/hell1.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_del5
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/delta5.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_cpu
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/cpu.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_cpub
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/cpuboss.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_sit
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/site3.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_cav1
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/caverns1.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_cav2
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/caverns2.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vmap_helo
+{
+	{
+		maskcolor
+		map     guis/v_mainmenu/assets/vmapfx.tga
+                alpha   parm3
+                clamp
+	}
+	{
+    		blend	GL_DST_ALPHA, GL_ONE_MINUS_DST_ALPHA
+		map     guis/assets/splash/hellhole.tga
+		centerscale 	0.9-(0.025*sintable[time* 0.1]), 0.9-(0.025*sintable[time* 0.1])
+                red     parm0
+                green   parm1
+                blue    parm2
+                clamp
+ 	}
+}
+
+gui/v_mainmenu/vcolors_frame
+{
+	{
+		blend		blend
+		map 		guis/v_mainmenu/assets/vcolors_frame.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcolors_team
+{
+	{
+		blend 		add
+		map 		guis/v_mainmenu/assets/vcolors_team.tga
+		colored
+
+		clamp
+	}
+}
+
+gui/v_mainmenu/vcolors_color
+{
+	{
+		blend 		add
+		map 		guis/v_mainmenu/assets/vcolors_color.tga
+		colored
+
+		clamp
+	}
+}
+
+gui_v_mainmenu/vdirtyframe
+{
+	{
+		blend		filter
+		map		textures/sfx/act1glass3a
+	}
+}
+
+gui/v_mainmenu/mp_back_d3_video {
+	qer_editorimage	textures/editor/video.tga
+        {
+		videomap        loop guis/v_mainmenu/assets/mp_back_d3_video.roq
+	}
+}

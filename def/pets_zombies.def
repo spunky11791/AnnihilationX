@@ -1,0 +1,163 @@
+/**************************************************
+	PETS: ZOMBIES
+**************************************************/
+
+entityDef pet_fat {
+	"inherit"					"monster_zombie_fat"
+	"team"						"0"
+	"npc_name"					"Fatty"
+
+	"look_joint head"			"-0.2 0.4 0"
+	"look_joint waist"			"0.2 0.4 1"
+	"look_joint Shoulders"		"0 0.2 1"
+
+	"cam_bone"					"head"
+}
+entityDef pet_fat2 {
+	"inherit"					"monster_zombie_fat"
+	"team"						"0"
+	"npc_name"					"Fatty"
+	"health"					"125"
+
+	"lamp"						"moveable_burger"
+	"lamp_bone"					"lhand"
+	"lamp_angle"				"0 -30 90"
+	"lamp_offset"				"6 -2 0"
+	"lamp2"						"moveable_cokecan"
+	"lamp2_bone"				"rhand"
+	"lamp2_offset"				"-3 2 3"
+	"lamp2_angle"				"0 0 180"
+
+	"def_dropDeathItem1"		"moveable_burger"
+	"dropDeathItem1Joint"		"lhand"
+	"def_dropDeathItem2"		"moveable_cokecan"
+	"dropDeathItem2Joint"		"rhand"
+
+	"snd_chatter"				"zombie_mmboy"
+
+	"look_joint head"			"-0.2 0.4 0"
+	"look_joint waist"			"0.2 0.4 1"
+	"look_joint Shoulders"		"0 0.2 1"
+}
+
+entityDef pet_fat_wrench {
+	"inherit"					"monster_zombie_fat_wrench"
+	"team"						"0"
+	"npc_name"					"Fatty"
+
+	"look_joint head"			"-0.2 0.4 0"
+	"look_joint waist"			"0.2 0.4 1"
+	"look_joint Shoulders"		"0 0.2 1"
+
+	"cam_bone"					"head"
+}
+
+entityDef pet_bernie {
+	"inherit"					"monster_zombie_bernie"
+	"team"						"0"
+	"npc_name"					"Bernie"
+	"lamp"						"petlight_point_bernie"
+	"lamp_bone"					"Flamehips"
+	"lamp_color"				"1 0.25 0"		// dfm
+	"lamp_offset"				"0 0 10"
+}
+entityDef pet_flashlight {
+	"inherit"					"monster_zombie_maint_flashlight"
+	"team"						"0"
+	// Lamps
+	"lamp"						"petlight_flashlight"
+	"lamp_bone"					"LHANDCONNECTOR"
+	//"lamp_relative"				"1"
+	"lamp_offset"				"0 -3 11"
+	"lamp_angle"				"0 45 0"
+	// Point Light
+	"lamp2"						"petlight_point"
+	"lamp2_bone"				"LHANDCONNECTOR"
+	"lamp2_offset"				"0 -3 11"
+	"lamp2_angle"				"0 45 0"
+}
+
+entityDef pet_chainguncommando {
+	"inherit"					"monster_zombie_commando_cgun"
+	"team"						"0"
+	"health"					"500"
+	"npc_name"					"Chaingun Commando"
+	"rank"						"0"
+	// LAMP
+	"lamp"						"petlight_flashlightwbeam"
+	"lamp_bone"					"flare"
+	"lamp_offset"				"-7 -1 -6"
+}
+entityDef pet_commando {
+	"inherit"					"monster_zombie_commando"
+	"team"						"0"
+	"npc_name"					"Commando"
+	"rank"						"0"
+}
+entityDef pet_sawyer{
+	"inherit"					"monster_zombie_sawyer"
+	"team"						"0"
+	"npc_name"					"Chainsaw Zombie"
+	"rank"						"0"
+}
+entityDef pet_boney{
+	"inherit"					"monster_zombie_boney"
+	"team"						"0"
+	"npc_name"					"Boney Zombie"
+}
+entityDef pet_hellboney{
+	"inherit"					"pet_boney"
+	"health"					"200"
+	"skin"						"skins/monsters/zombies/adrianboney01"
+	"npc_name"					"Hell Zombie"
+}
+// Misc Zombs
+entityDef pet_zom{
+	"inherit"					"monster_zombie_base"
+	"team"						"0"
+	"npc_name"					"Zombie"
+	"head_joint"				"Shoulders"	 // Unless otherwise specified
+	"def_head"					"head_skull"	// dfm
+}
+entityDef pet_zom_maint{
+	"inherit"					"pet_zom"
+	"model"						"monster_zombie_jumpy"
+	"def_head"					"head_zombie2"
+}
+entityDef pet_zom_labcoat{
+	"inherit"					"pet_zom"
+	"model"						"monster_zombie_labcoat"
+	"def_head"					"head_asian_zomb"
+}
+entityDef pet_zom_jumpsuit{
+	"inherit"					"pet_zom"
+	"model"						"monster_zombie_jumpsuit"
+	"def_head"					"head_zombie3"
+}
+entityDef pet_zom_suit{
+	"inherit"					"pet_zom"
+	"model"						"monster_zombie_suit"
+	"def_head"					"head_stump"
+}
+entityDef pet_zom_shirt{
+	"inherit"					"pet_zom"
+	"model"						"monster_zombie_soldier"
+	"def_head"					"head_zombie4"
+}
+
+
+// Custom Lights
+entityDef petlight_point_bernie {
+	"inherit"					"light"
+	"light_radius"				"150 150 150"	// "200 200 200"
+	"noshadows" 				"0"
+	"_color"					"1 0.25 0"
+	"texture"					"lights/pet_fire"
+}
+
+// Custom Models
+model head_asian_zomb {
+	inherit						head_asian_old
+	skin						skins\characters\npcs\head_asian_zomb.skin
+}
+

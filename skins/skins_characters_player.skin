@@ -1,0 +1,123 @@
+skin skins/characters/player/greenmarine {
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	//models/characters/player/body textures/common/nodraw
+	//models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/skeleton_mp {
+	//HEADS
+	models/characters/sarge2/helmet textures/common/nodraw
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	//models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine textures/common/nodraw
+	//models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/tshirt_mp {
+	//HEADS
+	models/characters/sarge2/helmet textures/common/nodraw
+	models/items/powerups/blite1 textures/common/nodraw
+	models/items/powerups/blite2 textures/common/nodraw
+	models/items/powerups/blite3 textures/common/nodraw
+	models/items/powerups/berserker textures/common/nodraw
+	models/items/powerups/berserkerflame1 textures/common/nodraw
+	models/items/powerups/berserkerfx textures/common/nodraw
+	models/items/powerups/atom textures/common/nodraw
+	models/characters/male_npc/marine/stump textures/common/nodraw
+	models/monsters/skeleton/skeleton01head textures/common/nodraw
+
+	//BODIES
+	//models/characters/male_npc/soldier/soldier textures/common/nodraw
+	models/characters/male_npc/marine/marine textures/common/nodraw
+	models/monsters/skeleton/skeleton01 textures/common/nodraw
+	models/characters/player/body textures/common/nodraw
+	models/characters/male_npc/marine/marine2 textures/common/nodraw
+}
+
+skin skins/characters/player/ss_pistol {
+	//models/weapons/pistol/pistol textures/common/nodraw
+	//models/weapons/pistol/pistol_clip textures/common/nodraw
+	textures/common/shadow2 textures/common/nodraw
+	models/weapons/chainsaw/chainsaw textures/common/nodraw
+	models/weapons/chainsaw/chain textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflash textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflash2 textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflashb textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_mflashb textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_mflash textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_fx2 textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_fx textures/common/nodraw
+	models/weapons/shotgun/shotbits textures/common/nodraw
+	models/weapons/shotgun/shotgun2 textures/common/nodraw
+	models/weapons/machinegun/machinegun textures/common/nodraw
+	models/weapons/machinegun/m_gui textures/common/nodraw
+}
+
+skin skins/characters/player/ss_shotgun {
+	models/weapons/pistol/pistol textures/common/nodraw
+	models/weapons/pistol/pistol_clip textures/common/nodraw
+	textures/common/shadow2 textures/common/nodraw
+	models/weapons/chainsaw/chainsaw textures/common/nodraw
+	models/weapons/chainsaw/chain textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflash textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflash2 textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflashb textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_mflashb textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_mflash textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_fx2 textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_fx textures/common/nodraw
+	//models/weapons/shotgun/shotbits textures/common/nodraw
+	//models/weapons/shotgun/shotgun2 textures/common/nodraw
+	models/weapons/machinegun/machinegun textures/common/nodraw
+	models/weapons/machinegun/m_gui textures/common/nodraw
+}
+
+skin skins/characters/player/ss_chainsaw {
+	models/weapons/pistol/pistol textures/common/nodraw
+	models/weapons/pistol/pistol_clip textures/common/nodraw
+	textures/common/shadow2 textures/common/nodraw
+	//models/weapons/chainsaw/chainsaw textures/common/nodraw
+	//models/weapons/chainsaw/chain textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflash textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflash2 textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflashb textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_mflashb textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_mflash textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_fx2 textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_fx textures/common/nodraw
+	models/weapons/shotgun/shotbits textures/common/nodraw
+	models/weapons/shotgun/shotgun2 textures/common/nodraw
+	models/weapons/machinegun/machinegun textures/common/nodraw
+	models/weapons/machinegun/m_gui textures/common/nodraw
+}
+
+skin skins/characters/player/ss_machinegun {
+	models/weapons/pistol/pistol textures/common/nodraw
+	models/weapons/pistol/pistol_clip textures/common/nodraw
+	textures/common/shadow2 textures/common/nodraw
+	models/weapons/chainsaw/chainsaw textures/common/nodraw
+	models/weapons/chainsaw/chain textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflash textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflash2 textures/common/nodraw
+	models/weapons/shotgun/shotgun_mflashb textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_mflashb textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_mflash textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_fx2 textures/common/nodraw
+	models/weapons/rocketlauncher/rocketlauncher_fx textures/common/nodraw
+	models/weapons/shotgun/shotbits textures/common/nodraw
+	models/weapons/shotgun/shotgun2 textures/common/nodraw
+	//models/weapons/machinegun/machinegun textures/common/nodraw
+	//models/weapons/machinegun/m_gui textures/common/nodraw
+}

@@ -1,0 +1,53 @@
+// flame ball particles, added by Mausus Atlas
+
+particle imp_flame_ball
+{
+	{
+		count			1
+		material		textures/particles/imp_flame_ball
+		time			0.100
+		cycles			0.000
+		bunching		1.000
+		distribution		rect 0.000 0.000 0.000 
+		direction		outward 0.000 
+		orientation		view 
+		speed			"0.000" 
+		size			"16.000"
+		aspect			"1.000" 
+		randomDistribution	1
+		boundsExpansion		0.000
+		fadeIn			0.000
+		fadeOut			0.000
+		fadeIndex		0.000
+		color			0.400 0.090 0.000 1.000
+		fadeColor		0.000 0.000 0.000 0.000
+		offset			0.000 0.000 0.000
+		gravity			world 0.000
+	}
+}
+
+particle hellknight_flame_ball
+{
+	{
+		count			1
+		material		textures/particles/hellknight_flame_ball
+		time			0.100
+		cycles			0.000
+		bunching		1.000
+		distribution		rect 0.000 0.000 0.000 
+		direction		outward 0.000 
+		orientation		view 
+		speed			"0.000" 
+		size			"24.000"
+		aspect			"1.000" 
+		randomDistribution	1
+		boundsExpansion		0.000
+		fadeIn			0.000
+		fadeOut			0.000
+		fadeIndex		0.000
+		color			0.000 0.400 0.090 1.000
+		fadeColor		0.000 0.000 0.000 0.000
+		offset			0.000 0.000 0.000
+		gravity			world 0.000
+	}
+}

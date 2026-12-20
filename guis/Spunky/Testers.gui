@@ -1,0 +1,73 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	windowDef unnamed
+	{
+		rect	65,-18,450,72
+		visible	1
+		forecolor	1,0,0,1
+		text	"Testers"
+		textscale	1
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed1
+	{
+		rect	209,65,154,32
+		visible	1
+		forecolor	0,1,0,1
+		text	"Al<-Sniper"
+		textscale	0.25
+		textalign	1
+	}
+	windowDef unnamed2
+	{
+		rect	209,90,159,26
+		visible	1
+		forecolor	0,0,1,1
+		text	"Marine!"
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed3
+	{
+		rect	203,120,173,25
+		visible	1
+		forecolor	1,0,0,1
+		text	"Darth"
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed4
+	{
+		rect	194,151,194,29
+		visible	1
+		forecolor	1,1,0,1
+		text	"{SS}BRUTE FORCE"
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed5
+	{
+		rect	213,179,163,31
+		visible	1
+		forecolor	0,0,1,1
+		text	"Chaz"
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed6
+	{
+		rect	206,210,168,34
+		visible	1
+		forecolor	1,0,0,1
+		text	"Fear.I.Am"
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+}

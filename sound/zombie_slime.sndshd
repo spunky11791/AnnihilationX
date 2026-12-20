@@ -1,0 +1,77 @@
+zslime_attack {
+	minDistance	5
+	maxDistance	25
+	volume		0
+	no_dups
+	
+	sound/monsters/zombie_slime/attack_01.wav
+	sound/monsters/zombie_slime/attack_02.wav
+	sound/monsters/zombie_slime/attack_03.wav
+	sound/monsters/zombie_slime/attack_04.wav
+}
+
+zslime_chatter {
+	minDistance	5
+	maxDistance	35
+	volume		0
+	
+	sound/monsters/zombie_slime/chatter_01.wav
+	sound/monsters/zombie_slime/chatter_02.wav
+	sound/monsters/zombie_slime/chatter_03.wav
+}
+
+zslime_chatter_combat {
+	minDistance	5
+	maxDistance	35
+	volume		0
+	
+	sound/monsters/zombie_slime/chatter_combat_01.wav
+	sound/monsters/zombie_slime/chatter_combat_02.wav
+	sound/monsters/zombie_slime/chatter_combat_03.wav
+}
+
+zslime_regulator {
+	minDistance	1
+	maxDistance	25
+	volume		-10
+	looping
+	
+	sound/monsters/zombie_slime/rebreather_01.wav
+	sound/monsters/zombie_slime/rebreather_02.wav
+	sound/monsters/zombie_slime/rebreather_03.wav
+	sound/monsters/zombie_slime/rebreather_04.wav
+	sound/monsters/zombie_slime/rebreather_05.wav
+}
+
+zslime_death {
+	minDistance	5
+	maxDistance	45
+	volume		0
+	
+	sound/monsters/zombie_slime/death_01.wav
+	sound/monsters/zombie_slime/death_03.wav
+	sound/monsters/zombie_slime/death_04.wav
+}
+
+zslime_pain {
+	minDistance	5
+	maxDistance	45
+	volume		0
+	
+	sound/monsters/zombie_slime/pain_01.wav
+	sound/monsters/zombie_slime/pain_02.wav
+	sound/monsters/zombie_slime/pain_03.wav
+	sound/monsters/zombie_slime/pain_04.wav
+	sound/monsters/zombie_slime/pain_05.wav
+}
+
+zslime_sight {
+	minDistance	5
+	maxDistance	45
+	volume		0
+	
+	sound/monsters/zombie_slime/sight_01.wav
+	sound/monsters/zombie_slime/sight_02.wav
+	sound/monsters/zombie_slime/sight_03.wav
+	sound/monsters/zombie_slime/sight_04.wav
+}

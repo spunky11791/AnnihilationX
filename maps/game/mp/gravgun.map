@@ -1,0 +1,370 @@
+Version 2
+// entity 0
+{
+"classname" "worldspawn"
+// primitive 0
+{
+ brushDef3
+ {
+  ( 0 0 -1 664 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_rib_panel_04_fin" 0 0 0
+  ( 0 0 1 -672 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_rib_panel_04_fin" 0 0 0
+  ( 0 -1 0 -512 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_rib_panel_04_fin" 0 0 0
+  ( 1 0 0 -576 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_rib_panel_04_fin" 0 0 0
+  ( 0 1 0 -384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_rib_panel_04_fin" 0 0 0
+  ( -1 0 0 -384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_rib_panel_04_fin" 0 0 0
+ }
+}
+// primitive 1
+{
+ brushDef3
+ {
+  ( 0 0 -1 280 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 0 1 -664 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 -1 0 384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 1 0 0 -576 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 1 0 -392 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( -1 0 0 -384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+ }
+}
+// primitive 2
+{
+ brushDef3
+ {
+  ( 0 0 -1 280 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 0 1 -664 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 -1 0 -520 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 1 0 0 -576 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 1 0 512 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( -1 0 0 -384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+ }
+}
+// primitive 3
+{
+ brushDef3
+ {
+  ( 0 0 -1 280 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 0 1 -664 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 -1 0 -512 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 1 0 0 384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 1 0 -384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( -1 0 0 -392 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+ }
+}
+// primitive 4
+{
+ brushDef3
+ {
+  ( 0 0 -1 280 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 0 1 -664 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 -1 0 -512 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 1 0 0 -584 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( 0 1 0 -384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+  ( -1 0 0 576 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/base_wall/a_lfwall26_d02" 0 0 0
+ }
+}
+// primitive 5
+{
+ brushDef3
+ {
+  ( 0 0 -1 8 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 7.5625 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 0 1 -272 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 -7.5625 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 -1 0 -512 ) ( ( 0.0078125 0 -7.5625 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 1 0 0 -584 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 1 0 -384 ) ( ( 0.0078125 0 7.5625 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( -1 0 0 576 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+ }
+}
+// primitive 6
+{
+ brushDef3
+ {
+  ( 0 0 -1 8 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 0 1 -272 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 -1 0 -512 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 1 0 0 384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 1 0 -384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( -1 0 0 -392 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+ }
+}
+// primitive 7
+{
+ brushDef3
+ {
+  ( 0 0 -1 8 ) ( ( 0.0078125 0 4.6875 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 0 1 -272 ) ( ( 0.0078125 0 4.6875 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 -1 0 -520 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 1 0 0 -576 ) ( ( 0.0078125 0 4.6875 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 1 0 512 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( -1 0 0 -384 ) ( ( 0.0078125 0 -4.6875 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+ }
+}
+// primitive 8
+{
+ brushDef3
+ {
+  ( 0 0 -1 8 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 0 1 -272 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 -1 0 384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 1 0 0 -576 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( 0 1 0 -392 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+  ( -1 0 0 -384 ) ( ( 0.0078125 0 0 ) ( 0 0.0078125 0 ) ) "textures/hell/cbrick3" 0 0 0
+ }
+}
+// primitive 9
+{
+ brushDef3
+ {
+  ( 0 0 -1 272 ) ( ( 0.0031250005 0 1.6000001431 ) ( 0 0.0034722222 0.8333336115 ) ) "textures/hell/boards1" 0 0 0
+  ( 0 0 1 -280 ) ( ( 0.0031250005 0 1.6000001431 ) ( 0 0.0034722222 0.1666663885 ) ) "textures/hell/boards1" 0 0 0
+  ( -1 0.0000001343 0 -47.9999198914 ) ( ( 0.0031250005 0 -0.6000001431 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( -0.0000001341 -1 0 -511.9999694824 ) ( ( 0.0034722222 0 0.1666663885 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( 1 -0.0000001343 0 -240.0000762939 ) ( ( 0.0031250005 0 1.6000001431 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( 0.0000001343 1 0 192.0000152588 ) ( ( 0.0034722222 0 0.8333336115 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+ }
+}
+// primitive 10
+{
+ brushDef3
+ {
+  ( 0 0 -1 272 ) ( ( 0.0017857144 0 0.914285779 ) ( 0 0.0029761905 -0.1428569555 ) ) "textures/hell/boards1" 0 0 0
+  ( 0 0 1 -280 ) ( ( 0.0017857144 0 0.914285779 ) ( 0 0.0029761905 1.1428569555 ) ) "textures/hell/boards1" 0 0 0
+  ( -1 0.0000001343 0 -383.9999389648 ) ( ( 0.0017857144 0 0.0857141912 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( -0.0000001342 -1 0 -512 ) ( ( 0.0029761905 0 1.1428569555 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( 1 -0.0000001343 0 47.9999389648 ) ( ( 0.0017857144 0 0.914285779 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( 0.0000001343 1 0 -47.9999427795 ) ( ( 0.0029761905 0 -0.1428569555 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+ }
+}
+// primitive 11
+{
+ brushDef3
+ {
+  ( 0 0 -1 272 ) ( ( 0.0017857145 0 0.9142856598 ) ( 0 0.0029761905 1.7142858505 ) ) "textures/hell/boards1" 0 0 0
+  ( 0 0 1 -280 ) ( ( 0.0017857145 0 0.9142856598 ) ( 0 0.0029761905 -0.7142859101 ) ) "textures/hell/boards1" 0 0 0
+  ( -1 0.0000001344 0 240.0000610352 ) ( ( 0.0017857145 0 0.0857143402 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( -0.0000001343 -1 0 -511.9999084473 ) ( ( 0.0029761905 0 -0.7142859101 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( 1 -0.0000001343 0 -576.0000610352 ) ( ( 0.0017857145 0 0.9142856598 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( 0.0000001343 1 0 -48.0000267029 ) ( ( 0.0029761905 0 1.7142858505 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+ }
+}
+// primitive 12
+{
+ brushDef3
+ {
+  ( 0 0 -1 272 ) ( ( 0.0029761905 0 -0.1428571492 ) ( 0 0.0010416667 0.6000000238 ) ) "textures/hell/boards1" 0 0 0
+  ( 0 0 1 -280 ) ( ( 0.0029761905 0 -0.1428571492 ) ( 0 0.0010416667 0.400000006 ) ) "textures/hell/boards1" 0 0 0
+  ( 0 -1 0 48 ) ( ( 0.0010416667 0 0.400000006 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( 1 0 0 -576 ) ( ( 0.0029761905 0 -0.1428571492 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( 0 1 0 -384 ) ( ( 0.0010416667 0 0.6000000238 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+  ( -1 0 0 -384 ) ( ( 0.0029761905 0 1.1428571939 ) ( 0 0.125 35 ) ) "textures/hell/boards1" 0 0 0
+ }
+}
+// primitive 13
+{
+ brushDef3
+ {
+  ( 0 0 -1 0 ) ( ( 0.0011160715 0 0.571428597 ) ( 0 0.0010416667 0.6000000238 ) ) "textures/enpro/encyl2" 0 0 0
+  ( 0 0 1 -8 ) ( ( 0.0011160715 0 0.571428597 ) ( 0 0.0010416667 0.400000006 ) ) "textures/enpro/encyl2" 0 0 0
+  ( 0 -1 0 -512 ) ( ( 0.0010416667 0 0.400000006 ) ( 0 0.125 1 ) ) "textures/enpro/encyl2" 0 0 0
+  ( 1 0 0 -576 ) ( ( 0.0011160715 0 0.571428597 ) ( 0 0.125 1 ) ) "textures/enpro/encyl2" 0 0 0
+  ( 0 1 0 -384 ) ( ( 0.0010416667 0 0.6000000238 ) ( 0 0.125 1 ) ) "textures/enpro/encyl2" 0 0 0
+  ( -1 0 0 -384 ) ( ( 0.0011160715 0 0.4285714328 ) ( 0 0.125 1 ) ) "textures/enpro/encyl2" 0 0 0
+ }
+}
+}
+// entity 1
+{
+"classname" "env_ragdoll_skeleton"
+"name" "env_ragdoll_skeleton_1"
+"origin" "192 -440 328"
+}
+// entity 2
+{
+"classname" "env_ragdoll_imp"
+"name" "env_ragdoll_imp_1"
+"origin" "56 -304 328"
+}
+// entity 3
+{
+"classname" "env_ragdoll_pinky"
+"name" "env_ragdoll_pinky_1"
+"origin" "48 -424 328"
+}
+// entity 4
+{
+"classname" "env_ragdoll_zsecm"
+"name" "env_ragdoll_zsecm_1"
+"origin" "208 -336 328"
+}
+// entity 5
+{
+"classname" "env_ragdoll_commando"
+"name" "env_ragdoll_commando_1"
+"origin" "136 -336 328"
+}
+// entity 6
+{
+"classname" "env_ragdoll_hellknight"
+"name" "env_ragdoll_hellknight_1"
+"origin" "184 272 328"
+}
+// entity 7
+{
+"classname" "env_ragdoll_lab4"
+"name" "env_ragdoll_lab4_1"
+"origin" "256 304 328"
+}
+// entity 8
+{
+"classname" "env_ragdoll_marine6"
+"name" "env_ragdoll_marine6_1"
+"origin" "408 344 328"
+}
+// entity 9
+{
+"classname" "env_ragdoll_marine2"
+"name" "env_ragdoll_marine2_1"
+"origin" "320 144 328"
+}
+// entity 10
+{
+"classname" "env_ragdoll_marine1"
+"name" "env_ragdoll_marine1_1"
+"origin" "392 72 328"
+}
+// entity 11
+{
+"classname" "env_ragdoll_archvile"
+"name" "env_ragdoll_archvile_1"
+"origin" "312 272 328"
+}
+// entity 12
+{
+"classname" "env_ragdoll_cherub"
+"name" "env_ragdoll_cherub_1"
+"origin" "440 240 328"
+}
+// entity 13
+{
+"classname" "moveable_trashcan01"
+"name" "moveable_trashcan01_1"
+"origin" "456 0 112"
+}
+// entity 14
+{
+"classname" "moveable_mopbucket"
+"name" "moveable_mopbucket_1"
+"origin" "536 -72 112"
+}
+// entity 15
+{
+"classname" "moveable_pc1"
+"name" "moveable_pc1_1"
+"origin" "480 -40 112"
+}
+// entity 16
+{
+"inv_item" "1"
+"classname" "moveable_item_shield"
+"name" "moveable_item_shield_1"
+"origin" "520 16 96"
+}
+// entity 17
+{
+"classname" "moveable_infusion"
+"name" "moveable_infusion_1"
+"origin" "528 80 8"
+}
+// entity 18
+{
+"classname" "moveable_cone"
+"name" "moveable_cone_1"
+"origin" "456 56 16"
+}
+// entity 19
+{
+"classname" "moveable_compcart"
+"name" "moveable_compcart_1"
+"origin" "512 120 16"
+}
+// entity 20
+{
+"classname" "moveable_chair2"
+"name" "moveable_chair2_1"
+"origin" "512 160 16"
+}
+// entity 21
+{
+"classname" "moveable_chair1"
+"name" "moveable_chair1_1"
+"origin" "520 208 16"
+}
+// entity 22
+{
+"classname" "moveable_burningbarrel"
+"name" "moveable_burningbarrel_1"
+"origin" "520 264 8"
+}
+// entity 23
+{
+"classname" "moveable_cartonbox1"
+"name" "moveable_cartonbox1_1"
+"origin" "536 328 8"
+}
+// entity 24
+{
+"classname" "weapon_gravitygun"
+"name" "weapon_gravitygun_1"
+"origin" "-272 360 16"
+"rotation" "0.173648 -0.984808 0 0.984808 0.173648 0 0 0 1"
+}
+// entity 25
+{
+"classname" "light"
+"name" "light_3"
+"origin" "112 -104 136"
+"noshadows" "0"
+"nospecular" "0"
+"nodiffuse" "0"
+"falloff" "0.000000"
+"_color" "0.84 0.85 0.8"
+"light_radius" "780 744 228"
+}
+// entity 26
+{
+"classname" "info_player_start"
+"name" "info_player_start_1"
+"origin" "-256 -72 16"
+}
+// entity 27
+{
+"classname" "light"
+"name" "light_2"
+"origin" "104 -16 480"
+"noshadows" "0"
+"nospecular" "0"
+"nodiffuse" "0"
+"falloff" "0.000000"
+"_color" "0.85 0.84 0.83"
+"light_radius" "700 700 350"
+}
+// entity 28
+{
+"classname" "weapon_gravitygun"
+"name" "weapon_gravitygun_5"
+"origin" "-224 360 16"
+"rotation" "0.173648 -0.984808 0 0.984808 0.173648 0 0 0 1"
+}
+// entity 29
+{
+"classname" "weapon_gravitygun"
+"name" "weapon_gravitygun_6"
+"origin" "-176 360 16"
+"rotation" "0.173648 -0.984808 0 0.984808 0.173648 0 0 0 1"
+}
+// entity 30
+{
+"classname" "weapon_gravitygun"
+"name" "weapon_gravitygun_7"
+"origin" "-136 360 16"
+"rotation" "0.173648 -0.984808 0 0.984808 0.173648 0 0 0 1"
+}

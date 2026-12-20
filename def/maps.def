@@ -1,0 +1,432 @@
+
+mapDef game/mars_city1 {
+	"name"		"^3Mars City"
+	"devname"		"02-Mars City"
+	"singleplayer"		"1"
+	"size0"		"241381796"
+	"size1"		"241381796"
+	"size2"		"360373649"
+	"size3"		"509824838"
+}
+mapDef game/mc_underground {
+	"name"		"^1Mars City Underground"
+	"devname"		"03-MC Underground"
+	"singleplayer"		"1"
+	"size0"		"255573815"
+	"size1"		"255573815"
+	"size2"		"382288635"
+	"size3"		"540655908"
+}
+mapDef game/mars_city2 {
+	"name"		"^2Mars City"
+	"devname"		"04-Mars City 2"
+	"singleplayer"		"1"
+	"size0"		"214993446"
+	"size1"		"214993446"
+	"size2"		"337536192"
+	"size3"		"489790269"
+}
+mapDef game/admin {
+	"name"		"^5UAC Administration"
+	"devname"		"05-Admin"
+	"singleplayer"		"1"
+	"size0"		"175009749"
+	"size1"		"175009749"
+	"size2"		"290086374"
+	"size3"		"425076481"
+}
+mapDef game/alphalabs1 {
+	"name"		"^3Alpha Labs Sector 1"
+	"devname"		"06-Alpha 1"
+	"singleplayer"		"1"
+	"size0"		"208322592"
+	"size1"		"208322592"
+	"size2"		"325950691"
+	"size3"		"470025492"
+}
+mapDef game/alphalabs2 {
+	"name"		"^6Alpha Labs Sector 2"
+	"devname"		"07-Alpha 2"
+	"singleplayer"		"1"
+	"size0"		"216968995"
+	"size1"		"216968995"
+	"size2"		"338687855"
+	"size3"		"479351335"
+}
+mapDef game/alphalabs3 {
+	"name"		"^4Alpha Labs Sector 3"
+	"devname"		"08-Alpha 3"
+	"singleplayer"		"1"
+	"size0"		"149590497"
+	"size1"		"149590497"
+	"size2"		"246631772"
+	"size3"		"358483216"
+}
+mapDef game/alphalabs4 {
+	"name"		"^1Alpha Labs Sector 4"
+	"devname"		"09-Alpha 4"
+	"singleplayer"		"1"
+	"size0"		"193870193"
+	"size1"		"193870193"
+	"size2"		"305560317"
+	"size3"		"442955571"
+}
+mapDef game/enpro {
+	"name"		"^2EnPro Plant"
+	"devname"		"10-Enpro"
+	"singleplayer"		"1"
+	"size0"		"214271969"
+	"size1"		"214271969"
+	"size2"		"336685005"
+	"size3"		"478756102"
+}
+mapDef game/commoutside {
+	"name"		"^5Communications Transfer"
+	"devname"		"11-Comm Out"
+	"singleplayer"		"1"
+	"size0"		"199297356"
+	"size1"		"199297356"
+	"size2"		"324143934"
+	"size3"		"470626437"
+}
+mapDef game/comm1 {
+	"name"		"^1Communications"
+	"devname"		"12-Communications"
+	"singleplayer"		"1"
+	"size0"		"219312713"
+	"size1"		"219312713"
+	"size2"		"345777343"
+	"size3"		"506793983"
+}
+mapDef game/recycling1 {
+	"name"		"^3Recycling Sector 1"
+	"devname"		"13-Recycling 1"
+	"singleplayer"		"1"
+	"size0"		"189751399"
+	"size1"		"189751399"
+	"size2"		"305798361"
+	"size3"		"426188600"
+}
+mapDef game/recycling2 {
+	"name"		"^2Recycling Sector 2"
+	"devname"		"14-Recycling 2"
+	"singleplayer"		"1"
+	"size0"		"168090603"
+	"size1"		"168090603"
+	"size2"		"265471659"
+	"size3"		"369650237"
+}
+mapDef game/monorail {
+	"name"		"^6Monorail"
+	"devname"		"15-Monorail"
+	"singleplayer"		"1"
+	"size0"		"192843018"
+	"size1"		"192843018"
+	"size2"		"309521938"
+	"size3"		"440702822"
+}
+mapDef game/delta1 {
+	"name"		"^4Delta Labs Sector 1"
+	"devname"		"16-Delta 1"
+	"singleplayer"		"1"
+	"size0"		"193509186"
+	"size1"		"193509186"
+	"size2"		"306636507"
+	"size3"		"439911244"
+}
+mapDef game/delta2a {
+	"name"		"^4Delta Labs Sector 2a"
+	"devname"		"17-Delta 2A"
+	"singleplayer"		"1"
+	"size0"		"205050093"
+	"size1"		"205050093"
+	"size2"		"330096160"
+	"size3"		"477236506"
+}
+mapDef game/delta2b {
+	"name"		"^4Delta Labs Sector 2b"
+	"devname"		"18-Delta 2B"
+	"singleplayer"		"1"
+	"size0"		"205949877"
+	"size1"		"205949877"
+	"size2"		"324818414"
+	"size3"		"475416418"
+}
+mapDef game/delta3 {
+	"name"		"^4Delta Labs Sector 3"
+	"devname"		"19-Delta 3"
+	"singleplayer"		"1"
+	"size0"		"188442086"
+	"size1"		"188442086"
+	"size2"		"293665120"
+	"size3"		"423450246"
+}
+mapDef game/delta4 {
+	"name"		"^4Delta Labs Sector 4"
+	"devname"		"20-Delta 4"
+	"singleplayer"		"1"
+	"size0"		"114374005"
+	"size1"		"114374005"
+	"size2"		"198882904"
+	"size3"		"298921007"
+}
+mapDef game/hell1 {
+	"name"		"^1Hell"
+	"devname"		"21-Hell"
+	"singleplayer"		"1"
+	"size0"		"186676678"
+	"size1"		"186676678"
+	"size2"		"302002774"
+	"size3"		"428573804"
+}
+mapDef game/delta5 {
+	"name"		"^4Delta Labs Sector 5"
+	"devname"		"22-Delta 5"
+	"singleplayer"		"1"
+	"size0"		"175616475"
+	"size1"		"175616475"
+	"size2"		"280277981"
+	"size3"		"419592440"
+}
+mapDef game/cpu {
+	"name"		"^6Central Processing"
+	"devname"		"23-CPU 1"
+	"singleplayer"		"1"
+	"size0"		"158182640"
+	"size1"		"158182640"
+	"size2"		"261839023"
+	"size3"		"374825535"
+}
+mapDef game/cpuboss {
+	"name"		"^5Central Server Banks"
+	"devname"		"24-CPU Boss"
+	"singleplayer"		"1"
+	"size0"		"158533127"
+	"size1"		"158533127"
+	"size2"		"276219445"
+	"size3"		"404664900"
+}
+mapDef game/site3 {
+	"name"		"^2Site 3"
+	"devname"		"25-Site 3"
+	"singleplayer"		"1"
+	"size0"		"181599152"
+	"size1"		"181599152"
+	"size2"		"301729201"
+	"size3"		"434146458"
+}
+mapDef game/caverns1 {
+	"name"		"^3Caverns Area 1"
+	"devname"		"26-Caverns 1"
+	"singleplayer"		"1"
+	"size0"		"187042073"
+	"size1"		"187042073"
+	"size2"		"290594108"
+	"size3"		"397547743"
+}
+mapDef game/caverns2 {
+	"name"		"^6Caverns Area 2"
+	"devname"		"27-Caverns 2"
+	"singleplayer"		"1"
+	"size0"		"142680291"
+	"size1"		"142680291"
+	"size2"		"233599715"
+	"size3"		"327039879"
+}
+mapDef game/hellhole {
+	"name"		"^1Primary Excavation Site"
+	"devname"		"28-Hell Hole"
+	"singleplayer"		"1"
+	"size0"		"158309408"
+	"size1"		"158309408"
+	"size2"		"268269006"
+	"size3"		"389205648"
+}
+mapDef game/mp/d3dm1 {
+	"name"		"^6Tomiko Reactor"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+	"size0"		"114318720"
+	"size1"		"114318720"
+	"size2"		"196881115"
+	"size3"		"312221073"
+}
+mapDef game/mp/d3dm2 {
+	"name"		"^2Delta Lab(Redux)"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+	"size0"		"95408403"
+	"size1"		"95408403"
+	"size2"		"156752006"
+	"size3"		"240774370"
+}
+mapDef game/mp/d3dm3 {
+	"name"		"^5Frag Chamber"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+	"size0"		"98412930"
+	"size1"		"98412930"
+	"size2"		"162811225"
+	"size3"		"254773562"
+}
+mapDef game/mp/d3dm4 {
+	"name"		"^2The Edge 3"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+	"size0"		"111003170"
+	"size1"		"111003170"
+	"size2"		"181057809"
+	"size3"		"275655248"
+}
+mapDef game/mp/d3dm5 {
+	"name"		"^4Lights Out"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+	"size0"		"93855710"
+	"size1"		"93855710"
+	"size2"		"156267217"
+	"size3"		"237413960"
+}
+mapDef game/mp/d3refrag {
+"name" "D3Refrag_Final"
+"Deathmatch"                  "1"
+"Team DM"               "1"
+"Last Man"              "1"
+"Tourney"               "1"
+}
+mapDef game/mp/um_dm17 {
+	"name"		"UM Q3DM17"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+}
+mapDef game/mp/dm6 {
+	"name"		"^1The ^3Campgrounds"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+}
+mapDef game/mp/mancer01 {
+"name" "mancer01"
+"Deathmatch" "1"
+"Team DM" "1"
+"Last Man" "1"
+"Tourney" "1"
+}
+mapDef game/mp/AnDM1 {
+	"name"		"^1AnDM1 ^64.0"
+	"Deathmatch"	"1"
+	"Team DM"		"1"
+	"Tourney"		"1"
+}
+mapDef game/mp/AnDM2 {
+	"name"		"^4AnDM 2"
+	"Deathmatch"	"1"	
+	"Team DM"		"1"	
+	"Tourney"		"1"
+}
+mapDef game/mp/AnDM3 {
+	"name"		"^2AnDM 3"
+	"Deathmatch"	"1"
+	"Team DM"		"1"
+	"Tourney"		"1"
+
+}
+mapDef game/mp/AnDM4 {
+	"name"		"^1AnDM 4"
+	"Deathmatch"	"1"
+	"TeamDM"		"1"
+}
+mapDef game/mp/D3ruDM {
+	"name"		"Test station"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+}
+mapDef  game/mp/D3DM_MAYA
+{
+"Name" 			"Maya"
+"Deathmatch" 		"1"
+"Team DM" 			"0"
+"Last Man" 			"0"
+"Tourney" 			"0"
+}
+mapDef game/mp/architekt02
+{	
+"name"		"Dark Base"	
+"Deathmatch"		"1"	
+"Team DM"		"1"	
+"Last Man"		"1"	
+"Tourney"		"1"	
+"size0"		"134656112"	
+"size1"		"123459472"	
+"size2"		"199333367"	
+"size3"		"286551340"
+}
+mapDef game/mp/architekt01 {
+"name"		"Chemical Factory"
+"Deathmatch"	"1"
+"Team DM"		"1"
+"Last Man"		"1"
+"Tourney"		"1"
+"size0"		"119873614"
+"size1"		"119873614"
+"size2"		"201200217"
+"size3"		"312476658"
+}
+mapdef game/mp/DM_Noremorse {
+"name" "DM_Noremorse"
+"Deathmatch" "1"
+"Team DM" "1"
+"Last Man" "1"
+"Tourney" "1"
+}
+mapDef game/mp/castledoom
+{
+	"name"		"castledoom"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+	"size0"		"91442175"
+	"size1"		"91442175"
+	"size2"		"150409703"
+	"size3"		"221522033"
+}
+
+mapDef game/mp/d3h8tourney {
+	"name"		"d3h8tourney"
+	"Deathmatch"	"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+}
+mapDef game/mp/incubation 
+{
+	"name"		"incubation"
+	"Deathmatch"		"1"
+	"Team DM"		"1"
+	"Last Man"		"1"
+	"Tourney"		"1"
+	"size0"		"91442175"
+	"size1"		"91442175"
+	"size2"		"150409703"
+	"size3"		"221522033"
+
+}
+
+
+

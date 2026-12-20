@@ -1,0 +1,3793 @@
+//********************************************************************************************************************************//
+
+//--MultiPlayer SCREEN--//
+
+//********************************************************************************************************************************//
+
+//MultiPlayer BACKGROUND
+
+	windowDef MultiPlayerBackground {
+		rect		0, 0, 640, 480
+		visible 0
+
+//CONTENT AREA
+
+		//background part 1
+		windowDef MultiPlayerBgMain1a {
+			rect		32, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain1b {
+			rect		64, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 2
+		windowDef MultiPlayerBgMain2a {
+			rect		96, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2b {
+			rect		128, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2c {
+			rect		160, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2d {
+			rect		192, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2e {
+			rect		224, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2f {
+			rect		256, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2g {
+			rect		288, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2h {
+			rect		320, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2i {
+			rect		352, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2j {
+			rect		384, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2k {
+			rect		416, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef MultiPlayerBgMain2l {
+			rect		448, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2m {
+			rect		480, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain2n {
+			rect		512, 32, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 3
+		windowDef MultiPlayerBgMain3a {
+			rect		544, 32, -32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain3b {
+			rect		576, 32, -32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 4
+		windowDef MultiPlayerBgMain4 {
+			rect		32, 64, -32, 256
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       9
+			noevents	1
+		}
+		//background part 5
+		windowDef MultiPlayerBgMain5 {
+			rect		64, 64, 512, 288
+			backcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 6
+		windowDef MultiPlayerBgMain6 {
+			rect		576, 64, 32, 256
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+                        matscaley       9
+			noevents	1
+		}
+		//background part 7
+		windowDef MultiPlayerBgMain7 {
+			rect		32, 320, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+  			noevents	1
+		}
+		//background part 8
+		windowDef MultiPlayerBgMain8 {
+			rect		576, 320, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 9
+		windowDef MultiPlayerBgMain9a {
+			rect		32, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain9b {
+			rect		64, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 10
+		windowDef MultiPlayerBgMain10a {
+			rect		96, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10b {
+			rect		128, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10c {
+			rect		160, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10d {
+			rect		192, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10e {
+			rect		224, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10f {
+			rect		256, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10g {
+			rect		288, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10h {
+			rect		320, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10i {
+			rect		352, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10j {
+			rect		384, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10k {
+			rect		416, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef MultiPlayerBgMain10l {
+			rect		448, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10m {
+			rect		480, 352, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain10n {
+			rect		512, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 11
+		windowDef MultiPlayerBgMain11a {
+			rect		544, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef MultiPlayerBgMain11b {
+			rect		576, 352, -32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 12
+		windowDef MultiPlayerBgMain12 {
+			rect		32, 32, 576, 352
+			background	"gui/v_mainmenu/vswarm"
+			matcolor	1, 1, 1, 0
+			noevents	1
+		}
+
+//BROWSE button
+		//MultiPlayer BROWSE button left edge
+		windowDef MultiPlayerBrowseCorner {
+			rect		256, 368, 32, 32
+			noevents	1
+	
+			//MultiPlayer BROWSE button left edge
+			windowDef MultiPlayerBrowseCornerBG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//MultiPlayer BROWSE button left edge Glow
+			windowDef MultiPlayerBrowseCornerG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//MultiPlayer BROWSE button middle
+		windowDef MultiPlayerBrowseMiddle {
+			rect		288, 368, 64, 32
+			noevents	1
+	
+			//MultiPlayer BROWSE button middle
+			windowDef MultiPlayerBrowseMiddleBG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//MultiPlayer BROWSE button middle Glow
+			windowDef MultiPlayerBrowseMiddleG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+	
+		//MultiPlayer BROWSE button right edge
+		windowDef MultiPlayerBrowseRCorner {
+			rect		352, 368, 32, 32
+			noevents	1
+	
+			//MultiPlayer BROWSE button right edge
+			windowDef MultiPlayerBrowseRCornerBG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//MultiPlayer BROWSE button right edge Glow
+			windowDef MultiPlayerBrowseRCornerG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+//CREATE button
+		//MultiPlayer CREATE button left edge
+		windowDef MultiPlayerCreateCorner {
+			rect		416, 368, 32, 32
+			noevents	1
+	
+			//MultiPlayer CREATE button left edge
+			windowDef MultiPlayerCreateCornerBG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//MultiPlayer CREATE button left edge Glow
+			windowDef MultiPlayerCreateCornerG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//MultiPlayer CREATE button middle
+		windowDef MultiPlayerCreateMiddle {
+			rect		448, 368, 64, 32
+			noevents	1
+	
+			//MultiPlayer CREATE button middle
+			windowDef MultiPlayerCreateMiddleBG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//MultiPlayer CREATE button middle Glow
+			windowDef MultiPlayerCreateMiddleG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+	
+		//MultiPlayer CREATE button right edge
+		windowDef MultiPlayerCreateRCorner {
+			rect		512, 368, 32, 32
+			noevents	1
+	
+			//MultiPlayer CREATE button right edge
+			windowDef MultiPlayerCreateRCornerBG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//MultiPlayer CREATE button right edge Glow
+			windowDef MultiPlayerCreateRCornerG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//Title bar
+		windowDef MPTitleBar {
+			rect		60, 72, 518, 1
+			backcolor	0.55, 0.65, 0.75, 0.35
+			noevents	1
+		}
+
+	}
+
+
+//section MultiPlayer Settings content
+
+	windowDef MultiPlayerContent1 {
+		rect		64, 48, 522, 384
+		visible 0
+
+		//Title
+		windowDef MPSTitleText {
+		        rect		0, 0, 522, 16
+			text		"#str_3666069"
+		        textscale	0.35
+		        font "fonts/micro" //"fonts/bank"
+		        forecolor	1, 1, 1, .9 //.25
+		}
+
+		//Rendered Player Models
+		windowDef MP_player_D3 {
+			rect		0, 40, 320, 320
+			visible		1
+
+			windowDef MP_marine_D3a {
+				rect 		0, 0, 256, 256
+   			        background	"gui/v_mainmenu/mp_back_d3_video"
+			        matcolor	1 ,1 ,1 ,1
+                                notime          1
+
+			        noevents	1
+
+	 			visible		1
+
+	                        onTime 0 {
+				    resetCinematics ;
+	                        }
+	                        onTime 14975 {
+			            resetTime "0" ;
+	                        }
+			}
+
+			renderDef MP_marine_D3b1 {
+				rect 		0, 0, 256, 256
+                                notime          1
+			        noevents	1
+
+				visible		"gui::skin1"
+
+				model 		"skins/characters/player/marine_mp"
+				animClass 	"vchara_mp_d3"
+				anim 		"idle"
+
+				needsRender 	1
+
+				modelRotate 	0, 0 , 0 , 0
+				modelOrigin 	66, 0, -32, 0
+				viewOffset 	0, 0, 0, 0
+				lightOrigin 	-80, 0, 38, 0
+				lightColor 	.75, 0.75, 0.7, 1
+
+	                        onTime 0 {
+	                            transition modelRotate "0, 180, 0, 0" "0, -180, 0, 0" "14975" ;
+	                        }
+	                        onTime 14975 {
+			            resetTime "0" ;
+	                        }
+			}
+
+			renderDef MP_marine_D3b2 {
+				rect 		0, 0, 256, 256
+                                notime          1
+			        noevents	1
+
+				visible		"gui::skin2"
+
+				model 		"skins/characters/player/marine_mp_green"
+				animClass 	"vchara_mp_d3"
+				anim 		"idle"
+
+				needsRender 	1
+
+				modelRotate 	0, 0 , 0 , 0
+				modelOrigin 	66, 0, -32, 0
+				viewOffset 	0, 0, 0, 0
+				lightOrigin 	-80, 0, 38, 0
+				lightColor 	.75, 0.75, 0.7, 1
+
+	                        onTime 0 {
+	                            transition modelRotate "0, 180, 0, 0" "0, -180, 0, 0" "14975" ;
+	                        }
+	                        onTime 14975 {
+			            resetTime "0" ;
+	                        }
+			}
+
+			renderDef MP_marine_D3b3 {
+				rect 		0, 0, 256, 256
+                                notime          1
+			        noevents	1
+
+				visible		"gui::skin3"
+
+				model 		"skins/characters/player/marine_mp_blue"
+				animClass 	"vchara_mp_d3"
+				anim 		"idle"
+
+				needsRender 	1
+
+				modelRotate 	0, 0 , 0 , 0
+				modelOrigin 	66, 0, -32, 0
+				viewOffset 	0, 0, 0, 0
+				lightOrigin 	-80, 0, 38, 0
+				lightColor 	.75, 0.75, 0.7, 1
+
+	                        onTime 0 {
+	                            transition modelRotate "0, 180, 0, 0" "0, -180, 0, 0" "14975" ;
+	                        }
+	                        onTime 14975 {
+			            resetTime "0" ;
+	                        }
+			}
+
+			renderDef MP_marine_D3b4 {
+				rect 		0, 0, 256, 256
+                                notime          1
+			        noevents	1
+
+				visible		"gui::skin4"
+
+				model 		"skins/characters/player/marine_mp_red"
+				animClass 	"vchara_mp_d3"
+				anim 		"idle"
+
+				needsRender 	1
+
+				modelRotate 	0, 0 , 0 , 0
+				modelOrigin 	66, 0, -32, 0
+				viewOffset 	0, 0, 0, 0
+				lightOrigin 	-80, 0, 38, 0
+				lightColor 	.75, 0.75, 0.7, 1
+
+	                        onTime 0 {
+	                            transition modelRotate "0, 180, 0, 0" "0, -180, 0, 0" "14975" ;
+	                        }
+	                        onTime 14975 {
+			            resetTime "0" ;
+	                        }
+			}
+
+			renderDef MP_marine_D3b5 {
+				rect 		0, 0, 256, 256
+                                notime          1
+			        noevents	1
+
+				visible		"gui::skin5"
+
+				model 		"skins/characters/player/marine_mp_yellow"
+				animClass 	"vchara_mp_d3"
+				anim 		"idle"
+
+				needsRender 	1
+
+				modelRotate 	0, 0 , 0 , 0
+				modelOrigin 	66, 0, -32, 0
+				viewOffset 	0, 0, 0, 0
+				lightOrigin 	-80, 0, 38, 0
+				lightColor 	.75, 0.75, 0.7, 1
+
+	                        onTime 0 {
+	                            transition modelRotate "0, 180, 0, 0" "0, -180, 0, 0" "14975" ;
+	                        }
+	                        onTime 14975 {
+			            resetTime "0" ;
+	                        }
+			}
+
+			windowDef MP_marine_D3c {
+				rect 		0, 0, 256, 256
+			        backcolor 	0, 0, 0, 1
+
+			        noevents	1
+
+	 			visible		1
+			}
+		}
+
+		windowDef MP_marine_D3d {
+			rect 		0, 40, 256, 256
+
+          	        background	"gui/v_mainmenu/vstatic1"
+           	        matcolor	1, 1, 1, .5
+            	        matscaley	2
+             	        matscalex	2
+
+		        noevents	1
+
+ 			visible		1
+		}
+
+		//Transmission Text
+		windowDef MPSCText1 {
+			rect		0, 276, 246, 14
+			text		"#str_3666052"
+		        font            "fonts/micro"
+			textscale	0.28
+			textalign	2
+			textaligny	-6
+			forecolor	0.6, 0.8, 0.8, 1
+
+	                onTime 0 {
+                            transition forecolor "0.6, 0.8, 0.8, 1" "0.6, 0.8, 0.8, .5" "749" ".5" "0" ;
+                        }
+                        onTime 750 {
+                            transition forecolor "0.6, 0.8, 0.8, .5" "0.6, 0.8, 0.8, 1" "749" "0" ".5" ;
+                        }
+                        onTime 1499 {
+		            resetTime "0" ;
+                        }
+		}
+
+		windowDef MP_marine_D3e {
+			rect 		0, 40, 256, 256
+
+          	        background	"gui_v_mainmenu/vdirtyframe"
+           	        matcolor	1, 1, 1, .02
+                        matscaley       -1
+		        noevents	1
+
+		        bordercolor 	0.6, 0.8, 0.8, 1
+			bordersize 	1
+
+ 			visible		1
+		}
+
+		//Player Default Color 1
+		windowDef MPSColora1 {
+			rect		8, 240, -48, -48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.59, .54, .37, .8
+
+			visible		"gui::skin1"
+
+			noevents	1
+		}
+
+		//Player Default Color 2
+		windowDef MPSColora2 {
+			rect		8, 240, 48, 48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.28, .28, .28, .8
+
+			visible		"gui::skin1"
+
+			noevents	1
+		}
+
+		//Player Red Color 1
+		windowDef MPSColorb1 {
+			rect		8, 240, -48, -48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.75, .0, .0, .8
+
+			visible		"gui::skin4"
+
+			noevents	1
+		}
+
+		//Player Red Color 2
+		windowDef MPSColorb2 {
+			rect		8, 240, 48, 48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.1, .0, .0, .8
+
+			visible		"gui::skin4"
+
+			noevents	1
+		}
+
+		//Player Blue Color 1
+		windowDef MPSColorc1 {
+			rect		8, 240, -48, -48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.0, .2, .75, .8
+
+			visible		"gui::skin3"
+
+			noevents	1
+		}
+
+		//Player Blue Color 2
+		windowDef MPSColorc2 {
+			rect		8, 240, 48, 48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.0, .0, .1, .8
+
+			visible		"gui::skin3"
+
+			noevents	1
+		}
+
+		//Player Green Color 1
+		windowDef MPSColord1 {
+			rect		8, 240, -48, -48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.1, .5, .1, .8
+
+			visible		"gui::skin2"
+
+			noevents	1
+		}
+
+		//Player Green Color 2
+		windowDef MPSColord2 {
+			rect		8, 240, 48, 48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.0, .1, .0, .8
+
+			visible		"gui::skin2"
+
+			noevents	1
+		}
+
+		//Player Yellow Color 1
+		windowDef MPSColore1 {
+			rect		8, 240, -48, -48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.75, .75, .1, .8
+
+			visible		"gui::skin5"
+
+			noevents	1
+		}
+
+		//Player Yellow Color 2
+		windowDef MPSColore2 {
+			rect		8, 240, 48, 48
+                        background       "gui/v_mainmenu/vcolors_color"
+			matcolor 	.28, .28, .28, .8
+
+			visible		"gui::skin5"
+
+			noevents	1
+		}
+
+		//Player Team Color
+		windowDef MPSColorT1 {
+			rect		8, 240, 48, 48
+                        background       "gui/v_mainmenu/vcolors_team"
+			matcolor 	0.75, 0, 0, .8
+
+			visible		"gui::team" //1
+
+			noevents	1
+		}
+
+		//Player Colors Frame
+		windowDef MPSColorz {
+			rect		8, 240, 48, 48
+                        background       "gui/v_mainmenu/vcolors_frame"
+			matcolor 	0.4, 0.6, 0.6, 1
+
+			visible		1
+
+			noevents	1
+		}
+
+	//NAME
+		windowDef Name {
+			rect		284, 40, 320, 34
+
+			windowDef NameBack1L2 {
+				rect		0, 20, 8, 14
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 1
+				noevents	1
+			}
+			windowDef NameBack1M2 {
+				rect		8, 20, 214, 14
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 1
+				noevents	1
+			}
+			windowDef NameBack1R2 {
+				rect		222, 20, 8, 14
+				background	"gui/mainmenu/select_angle"
+				matcolor	0, 0, 0, 1
+				noevents	1
+			}
+
+			windowDef NameTitle {
+				rect		0, 1, 200, 14
+				text		"#str_3666057"
+		                font            "fonts/micro"
+			        textscale	0.25
+
+				textaligny	-6
+				textalign	0
+				forecolor	0.6, 1, 1, 1
+			}
+			editDef NamePrimary {
+				rect		2, 21, 220, 14
+				cvar		"ui_name"
+				maxchars 	40 
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02193" ;
+					set "ToolTip2::text" "#str_02193" ;
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+				}
+			}
+		}
+
+	//SKIN COLORS
+		windowDef Colors {
+			rect		284, 80, 320, 14
+                        float           skin_colors 0
+
+			windowDef ColorsTitle {
+				rect		0, 1, 140, 14
+				text		"#str_3666056"
+
+		                font            "fonts/micro"
+			        textscale	0.25
+
+				textaligny	-6
+				forecolor	0.6, 1, 1, 1
+			}
+			choiceDef ColorsPrimary {
+				rect		144, 1, 100, 10
+				choices		"#str_3666060"
+				values		"skins/characters/player/marine_mp;skins/characters/player/marine_mp_red;skins/characters/player/marine_mp_blue;skins/characters/player/marine_mp_green;skins/characters/player/marine_mp_yellow;skins/characters/player/marine_mp_purple;skins/characters/player/marine_mp_grey;skins/characters/player/marine_mp_orange" //"skins/characters/player/marine_mp;skins/characters/player/marine_mp_red;skins/characters/player/marine_mp_red2;skins/characters/player/marine_mp_red3;skins/characters/player/marine_mp_red4;skins/characters/player/marine_mp_blue;skins/characters/player/marine_mp_blue2;skins/characters/player/marine_mp_blue3;skins/characters/player/marine_mp_blue4;skins/characters/player/marine_mp_yellow;skins/characters/player/marine_mp_yellow2;skins/characters/player/marine_mp_yellow3;skins/characters/player/marine_mp_yellow4;skins/characters/player/marine_mp_green;skins/characters/player/marine_mp_green2;skins/characters/player/marine_mp_green3;skins/characters/player/marine_mp_green4;skins/characters/player/marine_mp_purple;skins/characters/player/marine_mp_purple2;skins/characters/player/marine_mp_purple3;skins/characters/player/marine_mp_purple4;skins/characters/player/marine_mp_grey;skins/characters/player/marine_mp_grey2;skins/characters/player/marine_mp_grey3;skins/characters/player/marine_mp_grey4;skins/characters/player/marine_mp_orange;skins/characters/player/marine_mp_orange2;skins/characters/player/marine_mp_orange3;skins/characters/player/marine_mp_orange4;skins/characters/player/marine_mp_turquoise;skins/characters/player/marine_mp_turquoise2;skins/characters/player/marine_mp_turquoise3;skins/characters/player/marine_mp_turquoise4;skins/characters/player/marine_mp_violet;skins/characters/player/marine_mp_violet2;skins/characters/player/marine_mp_violet3;skins/characters/player/marine_mp_violet4;skins/characters/player/marine_mp_white;skins/characters/player/marine_mp_white2;skins/characters/player/marine_mp_white3;skins/characters/player/marine_mp_white4;skins/characters/player/marine_mp_black;skins/characters/player/marine_mp_black2;skins/characters/player/marine_mp_black3;skins/characters/player/marine_mp_black4"
+				cvar		"ui_skin"
+				choiceType	1
+				font	        "fonts/micro"
+				textscale	0.22
+				textaligny	-4
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02195" ;
+					set "ToolTip2::text" "#str_02195" ;
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+				}
+
+		                onActionrelease {
+					    set	"cmd"	mpSkin "gui::ui_skin" ;
+					    set	"cmd"	play "guisounds_menuclickup" ;
+      		                }
+
+			}
+
+		}
+		
+	//SKIN TYPE
+		windowDef Type {
+			rect		284, 95, 320, 24
+                        float           skin_type 0
+
+			windowDef TypeTitle {
+				rect		0, 6, 140, 14
+				text		"#str_3666055"
+
+		                font            "fonts/micro"
+			        textscale	0.25
+
+				textaligny	-6
+				forecolor	0.6, 1, 1, 1
+			}
+			windowDef TypePrimary {
+				rect		144, 6, 50, 10
+//				choices		"#str_3666059"
+//				gui		"skin_type"
+//				choiceType	1
+				text		"DOOM"
+				font	        "fonts/micro"
+				textscale	0.22
+				textaligny	-4
+				forecolor	0.5, 0.5, 0.5, 1 //0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_3666062" ;
+					set "ToolTip2::text" "#str_3666062" ;
+			                set "forecolor" "0.7, 0.7, 0.7, 1"
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+			                set "forecolor" "0.5, 0.5, 0.5, 1"
+				}
+		                onAction {
+				         set	"cmd"	"play guisounds_menuerror" ;
+       		                }
+			}
+		}
+
+	//TEAM
+		windowDef Team {
+			rect		284, 120, 320, 14
+
+			windowDef TeamTitle {
+				rect		0, 1, 140, 14
+				text		"#str_3666054"
+
+		                font            "fonts/micro"
+			        textscale	0.25
+
+				textaligny	-6
+				forecolor	0.6, 1, 1, 1
+			}
+			choiceDef TeamPrimary {
+				rect		144, 1, 100, 10
+				choices		"#str_3666058"
+                                values          "Red;Blue"
+				cvar		"ui_team"
+				choiceType	1
+				font	        "fonts/micro"
+				textscale	0.22
+				textaligny	-4
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_3666063" ;
+					set "ToolTip2::text" "#str_3666063" ;
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+				}
+			}
+		}
+
+	//ALWAYS RUN
+		windowDef AlwRun {
+			rect		284, 160, 320, 14
+
+			windowDef AlwRunTitle {
+				rect		0, 1, 140, 14
+				text		"#str_3666068"
+
+		                font            "fonts/micro"
+			        textscale	0.25
+
+				textaligny	-6
+				forecolor	0.6, 1, 1, 1
+			}
+			choiceDef AlwRunPrimary {
+				rect		144, 1, 100, 10
+				choices		"#str_04221"
+				cvar		"in_alwaysRun"
+				choiceType	0
+				font	        "fonts/micro"
+				textscale	0.22
+				textaligny	-4
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_04102" ;
+					set "ToolTip2::text" "#str_04102" ;
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+				}
+			}
+		}
+
+	//CONNECTION RATE
+		windowDef Rate {
+			rect		284, 180, 320, 14
+
+			windowDef RateTitle {
+				rect		0, 1, 140, 14
+				text		"#str_3666066"
+
+		                font            "fonts/micro"
+			        textscale	0.25
+
+				textaligny	-6
+				forecolor	0.6, 1, 1, 1
+			}
+			choiceDef RatePrimary {
+				rect		144, 1, 100, 10
+				choices		"#str_04223"
+				values		"16000;25600;10000"
+				cvar		"net_clientMaxRate"
+				choiceType	1
+				font	        "fonts/micro"
+				textscale	0.22
+				textaligny	-4
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_3666067" ;
+					set "ToolTip2::text" "#str_3666067" ;
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+				}
+			}
+		}
+
+	//CD KEY
+		windowDef PS2 {
+			rect		284, 195, 300, 60
+
+			windowDef PS2Title {
+				rect		0, 6, 140, 14
+				text		"#str_3666064"
+
+		                font            "fonts/micro"
+			        textscale	0.25
+
+				textaligny	-6
+				forecolor	0.6, 1, 1, 1
+			}
+			windowDef PS2Primary {
+				rect		144, 6, 50, 14
+				text    	"gui::str_d3key_state"
+				maxchars 	16
+				font	        "fonts/micro"
+				textscale	0.22
+				textaligny	-4
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02064" ;
+					set "ToolTip2::text" "#str_02064" ;
+			                set "forecolor" "1, 1, 1, 1"
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+			                set "forecolor" "0.6, 0.8, 0.8, 1"
+				}
+
+				onActionRelease {
+					set	"cmd"	"play guisounds_menuclickup ; SetCDKey" ;
+				}
+			}
+
+			windowDef XPKeyTitle {
+				rect  		0, 26, 140, 14
+				text		"#str_3666065"
+
+		                font            "fonts/micro"
+			        textscale	0.25
+
+				textaligny	-6
+				forecolor	0.6, 1, 1, 1
+			}
+			windowDef XPKeyPrimary {
+				rect		144, 26, 50, 14
+				text    	"gui::str_xpkey_state"
+				maxchars 	16
+				font	        "fonts/micro"
+				textscale	0.22
+				textaligny	-4
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02064" ;
+					set "ToolTip2::text" "#str_02064" ;
+			                set "forecolor" "1, 1, 1, 1"
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+			                set "forecolor" "0.6, 0.8, 0.8, 1"
+				}
+
+				onActionRelease {
+					set	"cmd"	"play guisounds_menuclickup ; SetCDKey" ;
+				}
+			}
+		}
+
+	//BROWSER
+		windowDef MPSCBtn1 {
+		        rect		192, 326, 128, 24
+		        text		"#str_3666073"
+		        textscale	0.25
+		        textalign	1
+		        textaligny	3
+		        forecolor	0.6, 1, 1, 1
+
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "MultiPlayerBrowseCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerBrowseMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerBrowseRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02189" ;
+				set "ToolTip2::text" "#str_02189" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "MultiPlayerBrowseCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerBrowseMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerBrowseRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set	   "cmd"	   "play guisounds_menuclickup" ;
+				resetTime  "AnimBrowserIn" "0" ;
+			}
+		}
+
+	//CREATE
+		windowDef MPSCBtn2 {
+			rect		352, 326, 128, 24
+			text		"#str_3666072"
+			textscale	0.25
+		        textalign	1
+			textaligny	3
+			forecolor	0.6, 1, 1, 1
+
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "MultiPlayerCreateCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerCreateMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerCreateRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02191" ;
+				set "ToolTip2::text" "#str_02191" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "MultiPlayerCreateCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerCreateMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerCreateRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set	   "cmd"	  "play guisounds_menuclickup" ;
+				resetTime  "AnimCreateIn" "0" ;
+			}
+		}
+
+	}
+
+
+
+//section BROWSER content
+
+	windowDef MultiPlayerContent2 {
+		rect		64, 48, 522, 384
+		visible 0
+
+		//Title
+		windowDef MPTitleText {
+		        rect		0, 0, 522, 16
+			text		"#str_3666070"
+		        textscale	0.35
+		        font "fonts/micro" //"fonts/bank"
+		        forecolor	1, 1, 1, .9 //.25
+		}
+
+	//SERVER LIST TABS TEXT
+
+		//game browser server name
+		windowDef MPLanTab1Text {
+			rect		0, 30, 186, 16
+			text		"#str_02297"
+		        font            "fonts/micro"
+			textscale	0.18
+			textaligny	-4
+			forecolor	0.6, 0.8, 0.8, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "100" ;
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02269" ;
+				set "ToolTip2::text" "#str_02269" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "100" ;
+				resetTime "ToolTip2" "0" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; sortServerName" ;
+				set "MPLanTab1Text::forecolor" "1 1 1 1" ;
+				set "MPLanTab1aText::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+
+				set "MPLanTab1::backcolor" "0.3 0 0 0.6" ;
+				set "MPLanTab1a::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab2::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab3::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab4::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab5::backcolor" "0 0 0 0.6" ;
+			}
+		}
+		//Game Label
+		windowDef MPLanTab1aText {
+			rect		196, 30, 41, 16
+			text		"#str_07200"
+		        font            "fonts/micro"
+			textscale	0.18
+			textaligny	-4
+			forecolor	0.6, 0.8, 0.8, 1
+			//backcolor	1,0,0,1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "100" ;
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_07201" ;
+				set "ToolTip2::text" "#str_07201" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "100" ;
+				resetTime "ToolTip2" "0" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; sortGame" ;
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab1aText::forecolor" "1 1 1 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+
+				set "MPLanTab1::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab1a::backcolor" "0.3 0 0 0.6" ;
+				set "MPLanTab2::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab3::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab4::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab5::backcolor" "0 0 0 0.6" ;
+			}
+		}
+		//game browser players
+		windowDef MPLanTab2Text {
+			rect		236, 30, 67, 16
+			text		"#str_01990"
+		        font            "fonts/micro"
+			textscale	0.18
+			textaligny	-4
+			forecolor	0.6, 0.8, 0.8, 1
+
+
+			onMouseEnter {
+				transition "forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "100" ;
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02270" ;
+				set "ToolTip2::text" "#str_02270" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "100" ;
+				resetTime "ToolTip2" "0" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; sortPlayers" ;
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab1aText::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "1 1 1 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+
+				set "MPLanTab1::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab1a::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab2::backcolor" "0.3 0 0 0.6" ;
+				set "MPLanTab3::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab4::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab5::backcolor" "0 0 0 0.6" ;
+			}
+
+		}
+		//game browser ping
+		windowDef MPLanTab3Text {
+			rect		286, 30, 38, 16
+			text		"#str_02048"
+		        font            "fonts/micro"
+			textscale	0.18
+			textaligny	-4
+			forecolor	0.6, 0.8, 0.8, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "100" ;
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02271" ;
+				set "ToolTip2::text" "#str_02271" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "100" ;
+				resetTime "ToolTip2" "0" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; sortPing" ;
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab1aText::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "1 1 1 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+
+				set "MPLanTab1::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab1a::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab2::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab3::backcolor" "0.3 0 0 0.6" ;
+				set "MPLanTab4::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab5::backcolor" "0 0 0 0.6" ;
+			}
+
+		}
+		//game browser gametype
+		windowDef MPLanTab4Text {
+			rect		322, 30, 95, 16
+			text		"#str_01978"
+		        font            "fonts/micro"
+			textscale	0.18
+			textaligny	-4
+			forecolor	0.6, 0.8, 0.8, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "100" ;
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02273" ;
+				set "ToolTip2::text" "#str_02273" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "100" ;
+				resetTime "ToolTip2" "0" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; sortGameType " ;
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab1aText::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "1 1 1 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+
+				set "MPLanTab1::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab1a::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab2::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab3::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab4::backcolor" "0.3 0 0 0.6" ;
+				set "MPLanTab5::backcolor" "0 0 0 0.6" ;
+			}
+
+		}
+		//game browser map
+		windowDef MPLanTab5Text {
+			rect		402, 30, 145, 16
+			text		"#str_02049"
+		        font            "fonts/micro"
+			textscale	0.18
+			textaligny	-4
+			forecolor	0.6, 0.8, 0.8, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "100" ;
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02275" ;
+				set "ToolTip2::text" "#str_02275" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "100" ;
+				resetTime "ToolTip2" "0" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; sortMap" ;
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab1aText::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "1 1 1 1" ;
+
+				set "MPLanTab1::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab1a::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab2::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab3::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab4::backcolor" "0 0 0 0.6" ;
+				set "MPLanTab5::backcolor" "0.3 0 0 0.6" ;
+			}
+
+		}
+
+
+	//SERVER LIST BG BOX
+
+		//game browser server name
+		windowDef MPLanTab1 {
+			rect		0, 40, 194, 136
+			backcolor	0, 0, 0, 0.6
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+		}
+
+		//game browser game
+		windowDef MPLanTab1a {
+			rect		196, 40, 38, 136
+			backcolor	0, 0, 0, 0.6
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+		}
+
+		//game browser players
+		windowDef MPLanTab2 {
+			rect		236, 40, 48, 136
+			backcolor	0, 0, 0, 0.6
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+		}
+		//game browser ping
+		windowDef MPLanTab3 {
+			rect		286, 40, 34, 136
+			backcolor	0, 0, 0, 0.6
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+		}
+		//game browser gametype
+		windowDef MPLanTab4 {
+			rect		322, 40, 78, 136
+			backcolor	0, 0, 0, 0.6
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+		}
+		//game browser map
+		windowDef MPLanTab5 {
+			rect		402, 40, 120, 136
+			backcolor	0, 0, 0, 0.6
+			bordercolor 	0, 0, 0, 1
+			bordersize 	1
+		}
+
+	//SERVER LIST
+
+		listDef LANServerlist {
+			rect 		0, 41, 521, 134
+			forecolor 	0.6, 0.8, 0.8, 0.8
+			font		"fonts/bank"
+			bordersize 	0
+			bordercolor 	0.4, 0.6, 0.8, 0.5
+			textscale 	0.20
+			listName 	"serverlist"
+			tabstops	"0, 195, 216, 232, 287, 323, 403"	// SERVER NAME, PB, GAME, PLAYERS, PING, GAMETYPE, MAP NAME
+			tabAligns	"0, 1, 1, 1, 0, 0, 0"				//LEFT, CENTER, CENTER, CENTER, CENTER, TEXT, TEXT
+			tabTypes	"0, 1, 1, 0, 0, 0, 0"				//TEXT, ICON, ICON, TEXT, TEXT, TEXT, TEXT
+			tabIconSizes "0,0, 11,11, 11,11, 0,0, 0,0, 0,0, 0,0"						//TabStop 1 size 12,12
+			tabIconVOffset	 "0, 1, 1, 0, 0, 0, 0"
+			tabvaligns	"0, 1, 1, 0, 0, 0, 0"				//Only works for icon columns
+
+			mtr_doom3Icon	"guis/v_mainmenu/assets/doom3icon.tga"
+			mtr_doom3XPIcon	"guis/v_mainmenu/assets/doom3xpicon.tga"
+			mtr_doom3Mod	"guis/v_mainmenu/assets/mars_icon.tga"
+			mtr_PB		"guis/v_mainmenu/assets/pb_icon.tga"
+
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; serverList" ;
+				set "LANLevelshot::matcolor" "1 1 1 1" ;
+
+				resetTime "MPCBtn2" "0" ;
+
+				transition "MultiPlayerCreateCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerCreateMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerCreateRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+			}
+
+			onEnter {
+				set "cmd" "play guisounds_menuclickup" ;
+				set "cmd" "LANConnect" ;
+			}
+
+		}
+
+	// LOWER BUTTONS
+
+	//Apply filter
+		windowDef MPApplyFilterBtn {
+			rect		0, 180, 120, 28
+			text		"#str_3666074"
+			textscale	0.25
+			textalignx	6
+			textaligny	2
+			forecolor	0.6, 1, 1, 1
+			noevents	1
+			float activebtn 0
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "100" ;
+
+				transition "MPApplyFilterBtnLG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPApplyFilterBtnMG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPApplyFilterBtnRG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPApplyFilterBtnMH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPApplyFilterBtnRH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPApplyFilterBtnLH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02285" ;
+				set "ToolTip2::text" "#str_02285" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "100" ;
+
+				set "MPApplyFilterBtnLG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPApplyFilterBtnMG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPApplyFilterBtnRG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPApplyFilterBtnMH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPApplyFilterBtnRH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPApplyFilterBtnLH::matcolor" "0.55 0.65 0.75 0" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+
+			onAction {
+				set	"cmd"	"play guisounds_chirpconnect" ;
+				set "cmd"	"FilterServers" ;
+				set	"noevents" "1" ;
+				set	"activebtn" "0" ;
+
+				transition "forecolor" "1 1 1 1" "1 1 1 0.5" "100" ;
+
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+
+			windowDef MPApplyFilterBtnL {
+				rect		-4, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef MPApplyFilterBtnM {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef MPApplyFilterBtnR {
+				rect		110, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef MPApplyFilterBtnLG {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPApplyFilterBtnMG {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPApplyFilterBtnRG {
+				rect		110, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPApplyFilterBtnLH {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPApplyFilterBtnMH {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPApplyFilterBtnRH {
+				rect		110, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+
+		}
+
+
+	//Refresh
+		windowDef MPRefreshBtn01 {
+			rect		125, 180, 120, 28
+			text		"#str_3666075"
+			textscale	0.25
+			textalignx	6
+			textaligny	2
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "100" ;
+
+				transition "MPRefreshBtn1LG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPRefreshBtn1MG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPRefreshBtn1RG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPRefreshBtn1MH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPRefreshBtn1RH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPRefreshBtn1LH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02277" ;
+				set "ToolTip2::text" "#str_02277" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "100" ;
+
+				set "MPRefreshBtn1LG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPRefreshBtn1MG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPRefreshBtn1RG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPRefreshBtn1MH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPRefreshBtn1RH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPRefreshBtn1LH::matcolor" "0.55 0.65 0.75 0" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+
+			onAction {
+				set "cmd" "play guisounds_chirpconnect" ;
+				set "cmd" "RefreshServers" ;
+
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+			}
+
+			windowDef MPRefreshBtn1L {
+				rect		-4, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef MPRefreshBtn1M {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef MPRefreshBtn1R {
+				rect		110, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef MPRefreshBtn1LG {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPRefreshBtn1MG {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPRefreshBtn1RG {
+				rect		110, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPRefreshBtn1LH {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPRefreshBtn1MH {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPRefreshBtn1RH {
+				rect		110, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+
+		}
+
+
+	//Get new list
+		windowDef MPNewlistBtn {
+			rect		250, 180, 120, 28
+			text		"#str_3666076"
+			textscale	0.25
+			textalignx	6
+			textaligny	2
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "100" ;
+
+				transition "MPNewlistBtn1LG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPNewlistBtn1MG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPNewlistBtn1RG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPNewlistBtn1MH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPNewlistBtn1RH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPNewlistBtn1LH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02279" ;
+				set "ToolTip2::text" "#str_02279" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "100" ;
+
+				set "MPNewlistBtn1LG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPNewlistBtn1MG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPNewlistBtn1RG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPNewlistBtn1MH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPNewlistBtn1RH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPNewlistBtn1LH::matcolor" "0.55 0.65 0.75 0" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+
+			onAction {
+				set "cmd" "play guisounds_chirpconnect" ;
+				set "cmd" "UpdateServers" ;
+
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+			}
+
+			windowDef MPNewlistBtn1L {
+				rect		-4, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef MPNewlistBtn1M {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef MPNewlistBtn1R {
+				rect		110, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef MPNewlistBtn1LG {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPNewlistBtn1MG {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPNewlistBtn1RG {
+				rect		110, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPNewlistBtn1LH {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPNewlistBtn1MH {
+				rect		12, -4, 98, 32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPNewlistBtn1RH {
+				rect		110, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+
+		}
+
+
+	//Show internet
+		windowDef MPInternetBtn {
+			rect		375, 180, 40, 28
+			text		"#str_3666077"
+			textscale	0.25
+			textalignx	6
+			textaligny	2
+			forecolor	0.6, 1, 1, 1
+
+			noevents	1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "100" ;
+
+				transition "MPInternetBtnLG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPInternetBtnMG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPInternetBtnRG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPInternetBtnMH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPInternetBtnRH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPInternetBtnLH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02281" ;
+				set "ToolTip2::text" "#str_02281" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "100" ;
+
+				set "MPInternetBtnLG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPInternetBtnMG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPInternetBtnRG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPInternetBtnMH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPInternetBtnRH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPInternetBtnLH::matcolor" "0.55 0.65 0.75 0" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+
+			onAction {
+				set	"cmd"	"play guisounds_chirpconnect" ;
+				set "gui::lanSet" "0" ;
+				set "cmd"	"UpdateServers" ;
+				set "noevents" "1" ;
+				set "MPLanBtn::noevents" "0" ;
+
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+			}
+
+
+			windowDef MPInternetBtnL {
+				rect		-4, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef MPInternetBtnM {
+				rect		12, -4, 18, 32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef MPInternetBtnR {
+				rect		30, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef MPInternetBtnLG {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPInternetBtnMG {
+				rect		12, -4, 18, 32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPInternetBtnRG {
+				rect		30, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPInternetBtnLH {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPInternetBtnMH {
+				rect		12, -4, 18, 32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPInternetBtnRH {
+				rect		30, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+
+		}
+
+
+	//Show lan
+		windowDef MPLanBtn {
+			rect		420, 180, 40, 28
+			text		"#str_3666078"
+			textscale	0.25
+			textalignx	6
+			textaligny	2
+			forecolor	0.6, 1, 1, 1
+
+			noevents	0 //1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "100" ;
+
+				transition "MPLanBtnLG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPLanBtnMG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPLanBtnRG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPLanBtnMH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPLanBtnRH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPLanBtnLH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02283" ;
+				set "ToolTip2::text" "#str_02283" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "100" ;
+
+				set "MPLanBtnLG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPLanBtnMG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPLanBtnRG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPLanBtnMH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPLanBtnRH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPLanBtnLH::matcolor" "0.55 0.65 0.75 0" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+
+			onAction {
+				set	"cmd"	"play guisounds_chirpconnect" ;
+				set "gui::lanSet" "1" ;
+				set "cmd"	"UpdateServers" ;
+				set "noevents" "1" ;
+				set "MPInternetBtn::noevents" "0" ;
+
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+			}
+
+			windowDef MPLanBtnL {
+				rect		-4, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef MPLanBtnM {
+				rect		12, -4, 18, 32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef MPLanBtnR {
+				rect		30, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef MPLanBtnLG {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPLanBtnMG {
+				rect		12, -4, 18, 32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPLanBtnRG {
+				rect		30, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPLanBtnLH {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPLanBtnMH {
+				rect		12, -4, 18, 32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPLanBtnRH {
+				rect		30, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+	//PunkBuster on/off
+		choiceDef CLPunkBusterClick {
+			rect		465, 180, 60, 28
+			choices		"#str_3666079"
+			gui		"gui_cl_punkbuster"
+			choiceType	0
+			textscale	0.25
+			textalignx	6
+			textaligny	2
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "100" ;
+
+				transition "CLPunkBusterClkLG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "CLPunkBusterClkMG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "CLPunkBusterClkRG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "CLPunkBusterClkMH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "CLPunkBusterClkRH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "CLPunkBusterClkLH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_07236" ;
+				set "ToolTip2::text" "#str_07236" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "100" ;
+
+				set "CLPunkBusterClkLG::matcolor" "0.55 0.65 0.75 1" ;
+				set "CLPunkBusterClkMG::matcolor" "0.55 0.65 0.75 1" ;
+				set "CLPunkBusterClkRG::matcolor" "0.55 0.65 0.75 1" ;
+				set "CLPunkBusterClkMH::matcolor" "0.55 0.65 0.75 0" ;
+				set "CLPunkBusterClkRH::matcolor" "0.55 0.65 0.75 0" ;
+				set "CLPunkBusterClkLH::matcolor" "0.55 0.65 0.75 0" ;
+
+				resetTime "ToolTip2" "0" ;
+			}			
+			onActionRelease {
+				set "cmd" "punkbuster client";	
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "100" ;
+
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+			}
+
+			windowDef CLPunkBusterClkL {
+				rect		-4, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef CLPunkBusterClkM {
+				rect		12, -4, 33, 32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef CLPunkBusterClkR {
+				rect		45, -4, 16, 32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef CLPunkBusterClkLG {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef CLPunkBusterClkMG {
+				rect		12, -4, 33, 32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef CLPunkBusterClkRG {
+				rect		45, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef CLPunkBusterClkLH {
+				rect		-4, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef CLPunkBusterClkMH {
+				rect		12, -4, 33, 32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef CLPunkBusterClkRH {
+				rect		45, -4, 16, 32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+	//Filters box
+                windowDef MPfilterBox1_1 {
+			rect		3, 202, 116, 6
+			backcolor	0.6, 0.8, 1, 0.1
+			noevents	1
+
+		        bordercolor 	0, 0, 0, .35
+			bordersize 	1
+		}
+		windowDef MPfilterBox1_2 {
+			rect		0, 208, 245, 84
+			backcolor	0.6, 0.8, 1, 0.1
+			noevents	1
+
+		        bordercolor 	0, 0, 0, .35
+			bordersize 	1
+		}
+                windowDef MPfilterBox1_3 {
+			rect		3, 292, 118, 6
+			backcolor	0.6, 0.8, 1, 0.1
+			noevents	1
+
+		        bordercolor 	0, 0, 0, .35
+			bordersize 	1
+		}
+
+	//GAMETYPE FILTER
+
+		windowDef MPLANC1 {
+			rect		3, 212, 240, 14
+			windowDef MPLANC1L1 {
+				rect		0, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC1M1 {
+				rect		8, 0, 102, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC1R1 {
+				rect		110, 0, -8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC1L12 {
+				rect		121, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC1M2 {
+				rect		129, 0, 103, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC1R2 {
+				rect		232, 0, 6, 12
+				background	"gui/mainmenu/select_angle"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC1Title {
+				rect		1, 1, 112, 14
+				// gametype
+				text		"#str_01978"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 0.5
+				noevents	1
+			}
+			choiceDef MPLANC1Primary {
+				rect		125, 1, 195, 14
+				choices		"#str_07203"
+				choiceType  0
+				cvar		"gui_filter_gameType"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 0.8
+
+				onAction {
+					if ("MPApplyFilterBtn::activebtn" == 0) {
+						set "MPApplyFilterBtn::activebtn" "1" ;
+						set "MPApplyFilterBtn::noevents" "0" ;
+						set "MPApplyFilterBtn::forecolor" "0.6 1 1 1" ;
+					}
+				}
+			}
+		}
+
+	// PASSWORD
+		windowDef MPLANC3 {
+			rect		3, 228, 240, 14
+			windowDef MPLANC3L1 {
+				rect		0, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC3M1 {
+				rect		8, 0, 102, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC3R1 {
+				rect		110, 0, -8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC3L12 {
+				rect		121, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC3M2 {
+				rect		129, 0, 103, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC3R2 {
+				rect		232, 0, 6, 12
+				background	"gui/mainmenu/select_angle"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC3Title {
+				rect		1, 1, 112, 14
+				text		"#str_02291"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 0.5
+				noevents	1
+			}
+			choiceDef MPLANC3Primary {
+				rect		125, 1, 195, 14
+				choices		"#str_04225"
+				choiceType	0
+				cvar		"gui_filter_password"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 0.8
+
+				onAction {
+					if ("MPApplyFilterBtn::activebtn" == 0) {
+						set "MPApplyFilterBtn::activebtn" "1" ;
+						set "MPApplyFilterBtn::noevents" "0" ;
+						set "MPApplyFilterBtn::forecolor" "0.6 1 1 1" ;
+					}
+				}
+			}
+		}
+
+
+	// SERVER PLAYERS
+
+		windowDef MPLANC4 {
+			rect		3, 244, 240, 14
+			windowDef MPLANC4L1 {
+				rect		0, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4M1 {
+				rect		8, 0, 102, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4R1 {
+				rect		110, 0, -8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4L12 {
+				rect		121, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4M2 {
+				rect		129, 0, 103, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4R2 {
+				rect		232, 0, 6, 12
+				background	"gui/mainmenu/select_angle"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4Title {
+				rect		1, 1, 112, 14
+				text		"#str_02292"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 0.5
+				noevents	1
+			}
+			choiceDef MPLANC4Primary {
+				rect		125, 1, 195, 14
+				choices		"#str_04226"
+				choiceType	0
+				cvar		"gui_filter_players"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 0.8
+
+				onAction {
+					if ("MPApplyFilterBtn::activebtn" == 0) {
+						set "MPApplyFilterBtn::activebtn" "1" ;
+						set "MPApplyFilterBtn::noevents" "0" ;
+						set "MPApplyFilterBtn::forecolor" "0.6 1 1 1" ;
+					}
+				}
+			}
+		}
+
+// IDLE SERVERS
+
+		windowDef MPLANC4_2 {
+			rect		3, 260, 240, 14
+			windowDef MPLANC4_2L1 {
+				rect		0, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4_2M1 {
+				rect		8, 0, 102, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4_2R1 {
+				rect		110, 0, -8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4_2L12 {
+				rect		121, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4_2M2 {
+				rect		129, 0, 103, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4_2R2 {
+				rect		232, 0, 6, 12
+				background	"gui/mainmenu/select_angle"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC4Title_2 {
+				rect		1, 1, 112, 14
+				text		"#str_07181"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 0.5
+				noevents	1
+			}
+			choiceDef MPLANC4Primary_2 {
+				rect		125, 1, 195, 14
+				choices		"#str_07182"
+				choiceType	0
+				cvar		"gui_filter_idle"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 0.8
+
+				onAction {
+					if ("MPApplyFilterBtn::activebtn" == 0) {
+						set "MPApplyFilterBtn::activebtn" "1" ;
+						set "MPApplyFilterBtn::noevents" "0" ;
+						set "MPApplyFilterBtn::forecolor" "0.6 1 1 1" ;
+					}
+				}
+			}
+		}
+	// Game
+
+		windowDef MPLANC5 {
+			rect		3, 276, 240, 14
+			windowDef MPLANC5L1 {
+				rect		0, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC5M1 {
+				rect		8, 0, 102, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC5R1 {
+				rect		110, 0, -8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC5L12 {
+				rect		121, 0, 8, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC5M2 {
+				rect		129, 0, 103, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC5R2 {
+				rect		232, 0, 6, 12
+				background	"gui/mainmenu/select_angle"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC5Title {
+				rect		1, 1, 112, 14
+				text		"#str_07200"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 0.5
+				noevents	1
+			}
+			choiceDef MPLANC5Primary {
+				rect		125, 1, 195, 14
+				choices		"gui::game_list"
+				choiceType	0
+				cvar		"gui_filter_game"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 0.8
+
+				onAction {
+					if ("MPApplyFilterBtn::activebtn" == 0) {
+						set "MPApplyFilterBtn::activebtn" "1" ;
+						set "MPApplyFilterBtn::noevents" "0" ;
+						set "MPApplyFilterBtn::forecolor" "0.6 1 1 1" ;
+					}
+				}
+			}
+
+		}
+
+	//IP ADDRESS
+
+		windowDef MPLANC6 {
+			rect		3, 299, 118, 14
+
+			windowDef MPLANC6L {
+				rect		0, 0, -6, -12
+				background	"gui/mainmenu/select_angle"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC6M {
+				rect		6, 0, 106, 12
+				background	"gui/mainmenu/select_border"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			windowDef MPLANC6R {
+				rect		112, 0, -6, 12
+				background	"gui/mainmenu/select_edge"
+				matcolor	0, 0, 0, 0.8
+				noevents	1
+			}
+			editDef MPLANC6Title {
+				rect		4, 1, 130, 12
+				text		"gui::inetGame"
+				font		"fonts/bank"
+				textscale	0.23
+				textaligny	-7
+				forecolor	1, 1, 1, 0.5
+				maxchars 	99
+
+				onAction {
+					resetTime "MPIpConnectBtn" "0" ;
+				}
+			}
+		}
+
+	//IP Connect
+		windowDef MPIpConnectBtn {
+			rect		124, 290, 120, 28
+			text		"#str_02286"
+			textscale	0.25
+			textalignx	6
+			textaligny	4 
+			forecolor	0.6, 1, 1, 1
+
+			noevents	1
+
+			onTime 0 {
+				if ( "MPLANC6Title::text" "!=" "" ) {
+					set "MPIpConnectBtn::noevents" "0" ;
+					set "MPIpConnectBtn::forecolor" "0.6 1 1 1" ;
+				} else {
+					set "MPIpConnectBtn::noevents" "1" ;
+					set "MPIpConnectBtn::forecolor" "0.6 1 1 0.5" ;
+				}
+
+				set "MPIpConnectBtnEdgeG::matcolor" "0.5 0.7 0.8 0.5" ;
+				set "MPIpConnectBtnBorderG::matcolor" "0.5 0.7 0.8 0.5" ;
+				set "MPIpConnectBtnCornerG::matcolor" "0.5 0.7 0.8 0.5" ;
+			}
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "100" ;
+
+				transition "MPIpConnectBtnLG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPIpConnectBtnMG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPIpConnectBtnRG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "100" ;
+				transition "MPIpConnectBtnMH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPIpConnectBtnRH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+				transition "MPIpConnectBtnLH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.75" "100" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02287" ;
+				set "ToolTip2::text" "#str_02287" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "100" ;
+
+				set "MPIpConnectBtnLG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPIpConnectBtnMG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPIpConnectBtnRG::matcolor" "0.55 0.65 0.75 1" ;
+				set "MPIpConnectBtnMH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPIpConnectBtnRH::matcolor" "0.55 0.65 0.75 0" ;
+				set "MPIpConnectBtnLH::matcolor" "0.55 0.65 0.75 0" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; inetConnect" ;
+				set	"noevents" "1" ;
+
+				set "MPLanTab1Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab2Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab3Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab4Text::forecolor" "0.6 0.8 0.8 1" ;
+				set "MPLanTab5Text::forecolor" "0.6 0.8 0.8 1" ;
+			}
+
+			windowDef MPIpConnectBtnL {
+				rect		-4, -4, 16, -32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_L"
+				noevents	1
+			}
+			windowDef MPIpConnectBtnM {
+				rect		12, -4, 98, -32
+				background	"gui/v_mainmenu/vbutton3_M"
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				noevents	1
+			}
+			windowDef MPIpConnectBtnR {
+				rect		110, -4, 16, -32
+				matcolor	0.45 ,0.55 ,0.7 ,0.5
+				background	"gui/v_mainmenu/vbutton3_R"
+				noevents	1
+			}
+			windowDef MPIpConnectBtnLG {
+				rect		-4, -4, 16, -32
+				background	"gui/v_mainmenu/vbutton3_L_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPIpConnectBtnMG {
+				rect		12, -4, 98, -32
+				background	"gui/v_mainmenu/vbutton3_M_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPIpConnectBtnRG {
+				rect		110, -4, 16, -32
+				background	"gui/v_mainmenu/vbutton3_R_glow"
+				matcolor	0.55 ,0.65 ,0.75 ,1
+				noevents	1
+			}
+			windowDef MPIpConnectBtnLH {
+				rect		-4, -4, 16, -32
+				background	"gui/v_mainmenu/vbutton3_L_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPIpConnectBtnMH {
+				rect		12, -4, 98, -32
+				background	"gui/v_mainmenu/vbutton3_M_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+			windowDef MPIpConnectBtnRH {
+				rect		110, -4, 16, -32
+				background	"gui/v_mainmenu/vbutton3_R_highlight"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+
+		}
+
+	//GAME INFO BOX
+
+		windowDef MPLanBox2_1 {
+			rect		250, 208, 270, 104
+			backcolor	0.6, 0.8, 1, 0.1
+
+		        bordercolor 	0, 0, 0, .8
+			bordersize 	1
+
+			noevents	1
+
+
+			windowDef MPLANBoxTitle2 {
+				rect		1, 1, 266, 13
+				text		"gui::server_name"
+				font		"fonts/bank"
+				textscale	0.24
+				textaligny	-5
+				textalign	1
+				forecolor	1, 1, 1, 0.8
+				backcolor	0, 0, 0, 0.25
+				noevents	1
+			}
+
+			windowDef MPLANServerText1 {
+				rect		2, 26, 164, 74
+//				text		"#str_01990"
+//				font		"fonts/bank"
+//				textscale	0.25
+//				textaligny	-6
+//				forecolor	1, 1, 1, .9
+				backcolor	0.6, 0.8, 0.8, 0.1
+
+		                bordercolor 	0, 0, 0, .4
+			        bordersize 	1
+
+				noevents	1
+
+			windowDef MPLANServerPlayer1 {
+				rect		0, 0, 180, 8
+				text		"gui::player1"
+				font		"fonts/bank"
+				textscale	0.2
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+
+			windowDef MPLANServerPlayer2 {
+				rect		0, 8, 180, 8
+				text		"gui::player2"
+				font		"fonts/bank"
+				textscale	0.2
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+
+			windowDef MPLANServerPlayer3 {
+				rect		0, 16, 180, 8
+				text		"gui::player3"
+				font		"fonts/bank"
+				textscale	0.2
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+
+			windowDef MPLANServerPlayer4 {
+				rect		0, 24, 180, 8
+				text		"gui::player4"
+				font		"fonts/bank"
+				textscale	0.2
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+
+			windowDef MPLANServerPlayer5 {
+				rect		0, 32, 180, 8
+				text		"gui::player5"
+				font		"fonts/bank"
+				textscale	0.2
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+
+			windowDef MPLANServerPlayer6 {
+				rect		0, 40, 180, 8
+				text		"gui::player6"
+				font		"fonts/bank"
+				textscale	0.2
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+
+			windowDef MPLANServerPlayer7 {
+				rect		0, 48, 180, 8
+				text		"gui::player7"
+				font		"fonts/bank"
+				textscale	0.2
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+
+			windowDef MPLANServerPlayer8 {
+				rect		0, 56, 180, 8
+				text		"gui::player8"
+				font		"fonts/bank"
+				textscale	0.2
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+
+			}
+
+			windowDef LANLevelshot {
+				rect		168, 26, 98, 74
+				background      "gui::browser_levelshot"
+				matcolor 	1, 1, 1, 0
+
+		                bordercolor 	0.6, 0.8, 0.8, .6
+			        bordersize 	1
+
+				noevents	1
+			}
+
+			windowDef MPLANServerGameInfo1 {
+				rect		1, 12, 268, 14
+				text		"gui::server_map"
+				font		"fonts/bank"
+				textscale	0.22
+				textalign	1
+				textaligny	-4 //-6
+				forecolor	1, 1, 1, .8
+				noevents	1
+			}
+
+			windowDef MPLANServerGameInfo2 {
+				rect		170, 90, 94, 14
+				text		"gui::server_gametype"
+				font		"fonts/bank"
+				textscale	0.22
+				textalign	1
+				textaligny	-6
+				forecolor	1, 1, 1, 0.8
+				noevents	1
+			}
+
+			windowDef MPLANServerInfo1 {
+				rect		2, 90, 164, 10
+				text		"#str_02294"
+				font		"fonts/bank"
+				textscale	0.22
+				textaligny	-6
+				forecolor	0.5, 0.6, 0.6, 0.8
+
+		                bordercolor 	0, 0, 0, .6
+			        bordersize 	1
+
+				noevents	1
+			}
+
+			windowDef MPLANServerInfo1a {
+				rect		19, 90, 147, 10
+				text		"gui::server_IP"
+				font		"fonts/bank"
+				textscale	0.20
+				textaligny	-4 //-6
+				forecolor	0.6, 0.8, 0.8, 0.8
+				noevents	1
+			}
+
+			windowDef MPLANServerInfo3 {
+				rect		170, 82, 94, 14
+				text		"gui::server_passworded"
+				font		"fonts/bank"
+				textscale	0.20
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 0.7
+				noevents	1
+			}
+
+		}
+
+	//BACK
+		windowDef MPCBtn1 {
+		        rect		192, 326, 128, 24
+		        text		"#str_3666080"
+		        textscale	0.25
+		        textalign	1
+		        textaligny	3
+		        forecolor	0.6, 1, 1, 1
+
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "MultiPlayerBrowseCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerBrowseMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerBrowseRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02189" ;
+				set "ToolTip2::text" "#str_02189" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "MultiPlayerBrowseCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerBrowseMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerBrowseRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set	   "cmd"	   "play guisounds_menuclickup" ;
+				resetTime  "AnimBrowserOut" "0" ;
+			}
+		}
+
+	//JOIN
+		windowDef MPCBtn2 {
+			rect		352, 326, 128, 24
+			text		"#str_02288"
+			textscale	0.25
+		        textalign	1
+			textalignx	-5
+			textaligny	3
+			forecolor	0.6, 1, 1, 1
+
+
+			onTime 0 {
+				if ( "gui::serverlist_sel_0" >= 0 ) {
+					set "noevents" "0" ;
+					set "forecolor" "0.6 1 1 1" ;
+				} else {
+					set "noevents" "1" ;
+					set "forecolor" "0.6 1 1 0.5" ;
+				}
+
+			        set "MultiPlayerCreateCornerG::matcolor" "0.45 0.55 0.55 0.5" ;
+			        set "MultiPlayerCreateMiddleG::matcolor" "0.45 0.55 0.55 0.5" ;
+			        set "MultiPlayerCreateRCornerG::matcolor" "0.45 0.55 0.55 0.5" ;
+			        set "MultiPlayerCreateCornerBG::matcolor" "0.45 0.5 0.5 0.25" ;
+			        set "MultiPlayerCreateMiddleBG::matcolor" "0.45 0.5 0.5 0.25" ;
+			        set "MultiPlayerCreateRCornerBG::matcolor" "0.45 0.5 0.5 0.25" ;
+
+			}
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "MultiPlayerCreateCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerCreateMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerCreateRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02191" ;
+				set "ToolTip2::text" "#str_02191" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "MultiPlayerCreateCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerCreateMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerCreateRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set "cmd" "play guisounds_menuclickup" ;
+				set "cmd" "LANConnect" ;
+			}
+		}
+
+	}
+
+//section CREATE content
+
+	windowDef MultiPlayerContent3 {
+		rect		64, 48, 522, 384
+		visible 0
+
+		//Title
+		windowDef MPSTitleText {
+		        rect		0, 0, 522, 16
+			text		"#str_3666071"
+		        textscale	0.35
+		        font "fonts/micro" //"fonts/bank"
+		        forecolor	1, 1, 1, .9 //.25
+		}
+
+	//MAP CHOOSER
+
+		windowDef MPLANMC1 {
+			rect		0, 30, 160, 278
+			backcolor	0, 0, 0, 0.6
+
+			bordersize 	1
+			bordercolor 	0, 0, 0, .8
+
+			noevents	1
+		}
+
+		windowDef LANLevelChooser {
+			rect		5, 35, 150, 112
+			background      "gui::current_levelshot"
+			matcolor 	1, 1, 1, 1
+			bordersize 	1
+			bordercolor 	0.4, 0.6, 0.6, 1
+			noevents	1
+		}
+
+		windowDef MPLANCS1Title {
+			rect		3, 150, 100, 14
+			text		"#str_02296"
+			font		"fonts/bank"
+			textscale	0.27
+			textaligny	-6
+			forecolor	1, 1, 1, 1
+			noevents	1
+		}
+
+		listDef SGLGameMapVal {
+			rect 		5, 164, 150, 140
+			forecolor 	1, 1, 1, 0.6
+			backcolor 	.6, .8, .8, 0.1
+			bordercolor	0.4, 0.6, 0.6, 0.5
+			bordersize 	1
+			textaligny	-5
+			textscale 	0.22
+			font		"fonts/bank"
+
+			listName	"mapList"
+			
+			onAction {
+				set "cmd" "play guisounds_menuclickup ; click_mapList" ;
+			}
+		}
+		
+	//SERVER NAME
+
+		windowDef MPLANCS0 {
+			rect		0, 30, 510, 22
+
+			windowDef MPLANCS0R1 {
+				rect		165, 0, 355, 20
+				backcolor	0, 0, 0, 0.6
+
+			        bordersize 	1
+			        bordercolor 	0, 0, 0, .8
+
+				noevents	1
+			}
+
+			editDef MPLANCS0Primary {
+				rect		175, 1, 290, 20
+				cvar		"si_name"
+				maxchars 	24
+		                textscale	0.28
+		                font	        "fonts/micro"
+		                textalign	1
+				textaligny	-2
+				forecolor	1, 0.8, 0.4, 0.8
+				hovercolor	1, 1, 0.8, 0.8
+			}
+		}
+
+
+	//BIG BOX
+
+		windowDef BIGBOX1 {
+			rect		165, 54, 345, 256
+
+	//SERVER TYPE
+
+		windowDef MPLANCS1 {
+			rect		0, 0, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPLANCS1Title {
+				rect		1, 1, 170, 14
+				text		"#str_3666082"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef MPLANCS1Primary {
+				rect		180, 1, 100, 14
+				choices		"#str_04227"
+				gui		"server_type"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}		
+
+	//GAMETYPE
+
+		windowDef MPLANCS2 {
+			rect		0, 16, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPLANCS2Title {
+				rect		1, 1, 170, 14
+				text		"#str_3666083"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef MPLANCS2Primary {
+				rect		180, 1, 100, 14
+				choices		"#str_04228"
+				// you can use both cvar and gui, gui is in choiceType 0 all the time so it works with scripts
+				cvar		"si_gameType"
+				gui		"currentGameType"
+				currentChoice	0
+				choiceType	1
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onAction {
+					set "cmd" "MAPScan" ;
+					resetTime "MPLANCS3" "0";
+				}
+			}
+		}
+
+	//TEAM DAMAGE
+
+		windowDef MPLANCS3 {
+			rect		0, 32, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			onTime 0 {
+				if ( "gui::currentGameType" == 2 ) {
+					set "MPLANCS3Title::forecolor" "1 1 1 1" ;
+					set "MPLANCS3Primary::forecolor" "0.6 0.8 0.8 1" ;
+					set "MPLANCS3Primary::noevents" "0"
+				} else {
+					set "MPLANCS3Title::forecolor" "1 1 1 0.4" ;
+					set "MPLANCS3Primary::forecolor" "0.6 0.8 0.8 0.4" ;
+					set "MPLANCS3Primary::noevents" "1"
+				}
+			}
+			windowDef MPLANCS3Title {
+				rect		1, 1, 170, 14
+				text		"#str_3666084"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 0.4
+				noevents	1
+			}
+			choiceDef MPLANCS3Primary {
+				rect		180, 1, 100, 14
+				choices		"#str_04221"
+				cvar		"si_teamDamage"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 0.4
+				noevents	1
+			}
+		}
+
+	//FRAG/POINT LIMIT & TIME LIMIT
+
+		windowDef MPLANCS4 {
+			rect		0, 48, 165, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPLANCS4Title {
+				rect		1, 1, 105, 14
+				text		"#str_3666085"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			editDef MPLANCS4Primary {
+				rect		115, 1, 60, 14
+				cvar		"si_fragLimit"
+				maxchars	3
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+		windowDef MPLANCS5 {
+			rect		170, 48, 175, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPLANCS5Title {
+				rect		1, 1, 95, 14
+				text		"#str_3666087"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			editDef MPLANCS5Primary {
+				rect		105, 1, 70, 14
+				cvar		"si_timeLimit"
+				maxchars	2
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//PLAYERS
+
+		windowDef MPLANCS6 {
+			rect		0, 64, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPLANCS6Title {
+				rect		1, 1, 170, 14
+				text		"#str_3666088"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			editDef MPLANCS6Primary {
+				rect		180, 1, 100, 14
+				cvar		"si_maxPlayers"
+				maxchars 	1
+				cvarmax		4
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//DO WARMUP
+
+		windowDef MPLANCS7 {
+			rect		0, 80, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPLANCS7Title {
+				rect		1, 1, 170, 14
+				text		"#str_3666089"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef MPLANCS7Primary {
+				rect		180, 1, 100, 14
+				choices		"#str_04221"
+				cvar		"si_warmup"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+
+	//ALLOW SPECTATORS
+
+		windowDef MPLANCS9 {
+			rect		0, 96, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPLANCS9Title {
+				rect		1, 1, 170, 14
+				text		"#str_3666090"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef MPLANCS9Primary {
+				rect		180, 1, 100, 14
+				choices		"#str_04221"
+				cvar		"si_spectators"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//DEDICATED
+
+		windowDef MPLANCS10 {
+			rect		0, 112, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPLANCS10Title {
+				rect		1, 1, 170, 14
+				text		"#str_3666091"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef MPLANCS10Primary {
+				rect		180, 1, 100, 14
+				choices		"#str_04221"
+				gui			"dedicated"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//PUNKBUSTER
+
+		windowDef MPLANCS11 {
+			rect		0, 128, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef SVPunkBusterMsg {
+				rect		1, 1, 170, 14
+				text		"#str_3666092"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef SVPunkBusterClick {
+				rect		180, 1, 100, 14
+				choices		"#str_04221"//"#str_07234"
+				gui			"gui_sv_punkbuster"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				onAction {
+					set "cmd" "punkbuster server";	 
+				}
+			}
+		}
+
+	//PASSWORD
+
+		windowDef MPLANCS12a {
+			rect		0, 144, 165, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef MPassTitle {
+				rect		1, 1, 105, 14
+				text		"#str_3666093"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef MPassPrimary {
+				rect		115, 1, 60, 14
+				choices		"#str_04221"
+				cvar		"si_usepass"
+				currentChoice	0
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onActionRelease {
+					resetTime "MPLANCS12b" "0";
+				}
+			}
+		}
+
+		windowDef MPLANCS12b {
+			rect		170, 144, 175, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			onTime 0 {
+				if ( "gui::si_usePass" == 1 ) {
+					set "MPassdefineTitle::forecolor" "1 1 1 1" ;
+					set "MPassdefinePrimary::forecolor" "0.6 0.8 0.8 1" ;
+					set "MPassdefinePrimary::noevents" "0"
+				} else {
+					set "MPassdefineTitle::forecolor" "1 1 1 0.4" ;
+					set "MPassdefinePrimary::forecolor" "0.6 0.8 0.8 0.4" ;
+					set "MPassdefinePrimary::noevents" "1"
+				}
+			}			
+
+			windowDef MPassdefineTitle {
+				rect		1, 1, 70, 14
+				text		"#str_3666100"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	1
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			editDef MPassdefinePrimary {
+				rect		75, 1, 110, 14
+				cvar		"g_password"
+				maxchars 	16
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				noevents	1
+			}
+		}
+
+	//REMOTE PASSWORD
+
+		windowDef MPLANCS13 {
+			rect		0, 160, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef SVRemotepasswordMsg {
+				rect		1, 1, 170, 14
+				text		"#str_3666094"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			editDef SVRemotepasswordClick {
+				rect		180, 1, 100, 14
+				cvar		"g_password"
+				maxchars 	16
+				cvar		"net_serverRemoteConsolePassword"
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				onAction {
+					set "cmd" "punkbuster server";	 
+				}
+			}
+		}
+
+	//RELOAD ENGINE
+
+		windowDef MPLANCS14 {
+			rect		0, 176, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef SVReloadengineMsg {
+				rect		1, 1, 170, 14
+				text		"#str_3666095"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef SVReloadengineClick {
+				rect		180, 1, 100, 14
+				choices		"#str_04221"
+				cvar		"net_serverReloadEngine"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				onAction {
+					set "cmd" "punkbuster server";	 
+				}
+			}
+		}
+
+	//ALLOW SERVER MODS
+
+		windowDef MPLANCS15 {
+			rect		0, 192, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef SVServermodsMsg {
+				rect		1, 1, 170, 14
+				text		"#str_3666096"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef SVServermodsClick {
+				rect		180, 1, 100, 14
+				choices		"#str_04221"
+				cvar		"net_serverAllowServerMod"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				onAction {
+					set "cmd" "punkbuster server";	 
+				}
+			}
+		}
+
+	//MAP CYCLE FILE
+
+		windowDef MPLANCS161 {
+			rect		0, 208, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef SVCyclefileMsg {
+				rect		1, 1, 170, 14
+				text		"#str_3666097"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			editDef SVCyclefileClick {
+				rect		180, 1, 150, 14
+				cvar		"g_mapCycle"
+				maxchars 	200
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				onAction {
+					set "cmd" "punkbuster server";	 
+				}
+			}
+		}
+
+	//PURE SERVER
+
+		windowDef MPLANCS17 {
+			rect		0, 224, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef SVPureserverMsg {
+				rect		1, 1, 170, 14
+				text		"#str_3666098"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef SVPureserverClick {
+				rect		180, 1, 100, 14
+				choices		"#str_04221"
+				cvar		"si_pure"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				onAction {
+					set "cmd" "punkbuster server";	 
+				}
+			}
+		}
+
+	//SERVER RATE
+
+		windowDef MPLANCS18 {
+			rect		0, 240, 345, 14
+                        backcolor       0, 0, 0, .6
+		        bordersize 	1
+		        bordercolor 	0, 0, 0, .8
+
+			windowDef SVServerrateMsg {
+				rect		1, 1, 170, 14
+				text		"#str_3666099"
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+				noevents	1
+			}
+			choiceDef SVServerrateClick {
+				rect		180, 1, 100, 14
+				choices		"#str_04229"
+				cvar		"gui_configServerRate"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.25
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+				onAction {
+					set "cmd" "punkbuster server";	 
+				}
+			}
+		}
+
+		}
+
+
+	//BACK
+		windowDef MPSCBtn1 {
+		        rect		192, 326, 128, 24
+		        text		"#str_3666080"
+		        textscale	0.25
+		        textalign	1
+		        textaligny	3
+		        forecolor	0.6, 1, 1, 1
+
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "MultiPlayerBrowseCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerBrowseCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerBrowseMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerBrowseRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02189" ;
+				set "ToolTip2::text" "#str_02189" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "MultiPlayerBrowseCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerBrowseCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerBrowseMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerBrowseRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onAction {
+				set	   "cmd"	   "play guisounds_menuclickup" ;
+				resetTime  "AnimCreateOut" "0" ;
+			}
+		}
+
+	//CREATE
+		windowDef MPSCBtn2 {
+			rect		352, 326, 128, 24
+			text		"#str_3666081"
+			textscale	0.25
+		        textalign	1
+			textaligny	3
+			forecolor	0.6, 1, 1, 1
+
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+
+			        transition "MultiPlayerCreateCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			        transition "MultiPlayerCreateCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerCreateMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			        transition "MultiPlayerCreateRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_02191" ;
+				set "ToolTip2::text" "#str_02191" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+
+				transition "MultiPlayerCreateCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "MultiPlayerCreateCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerCreateMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "MultiPlayerCreateRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+
+				resetTime "ToolTip2" "0" ;
+			}
+	
+			onActionRelease {
+				set "cmd"	"play guisounds_menuclickup" ;
+				set "cmd"	"startMultiplayer" ;
+			}
+		}
+
+	}

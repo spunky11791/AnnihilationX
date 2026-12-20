@@ -1,0 +1,91 @@
+grabber_mainfire {
+	minDistance	2
+	maxDistance	25
+	volume		0
+	sound/weapons/grabber/fire_mix_02.wav
+}
+
+grabber_maindrop {
+	minDistance	2
+	maxDistance	25
+	volume		0
+	sound/weapons/grabber/drop.wav
+}
+
+player_grabber_warning  {
+	minDistance	2
+	maxDistance	15
+	volume	 	-6
+	sound/weapons/grabber/beeps/beep_06.wav
+}
+
+player_grabber_cangrab  {
+	minDistance	2
+	maxDistance	15
+	volume	 	-13
+	sound/weapons/grabber/beeps/beep_05.wav
+}
+
+grabber_present {
+	minDistance	5
+	maxDistance	20
+	volume		-4
+
+	sound/weapons/grabber/raise.wav
+}
+
+grabber_fireloop {
+	minDistance	3
+	maxDistance	20
+	volume		-9
+	looping
+
+	sound/weapons/grabber/fire_01.wav
+}
+
+grabber_idle {
+	minDistance	2
+	maxDistance	10
+	volume		-10
+	looping
+
+	sound/weapons/grabber/idle_05.wav
+}
+
+grabber_stopfire {
+	minDistance	4
+	maxDistance	10
+	volume		-5
+
+	//sound/weapons/grabber/stopfire_05.wav
+	sound/weapons/grabber/stopfire_06.wav
+}
+
+grabber_startfire {
+	minDistance	4
+	maxDistance	10
+	volume		-3
+
+	sound/weapons/grabber/startfire_04.wav
+}
+
+grabber_electro {
+	minDistance	2
+	maxDistance	15
+	volume		-12
+	looping
+
+	sound/weapons/grabber/electro_03.wav
+	sound/weapons/grabber/electro_01.wav
+	sound/weapons/grabber/electro_02.wav
+	sound/weapons/grabber/electro_04.wav
+}
+
+grabber_release {
+	minDistance	2
+	maxDistance	25
+	volume		-5
+
+	sound/weapons/grabber/fire_release_03.wav
+
+}

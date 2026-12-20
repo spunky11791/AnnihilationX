@@ -1,0 +1,43 @@
+######################################################
+######################################################
+
+!!ARBvp1.0 OPTION ARB_position_invariant;
+
+# basic texcoord
+MOV 	result.texcoord[0], vertex.texcoord[0];
+
+END
+
+######################################################
+######################################################
+
+!!ARBfp1.0 
+OPTION ARB_precision_hint_nicest;
+
+PARAM 	xero = { 0.0, 0.0, 0.0 };
+
+TEMP R1, R2, R3, TC1, W;
+
+### convert pixel position to texcoord
+MUL	TC1, fragment.position, program.env[1];
+MUL	TC1, TC1, program.env[0];
+
+### fetch samples
+TEX	R2, fragment.texcoord[0], texture[1], 2D;
+TEX	R1, TC1, texture[0], 2D;
+
+### weight
+TEX	W, xero, texture[2], 2D;
+MUL	W, W, 1.2;
+#ADD	W, W, 0.3;
+MUL_SAT	R1, R1, W;
+
+### modulate and displace
+MUL	R2, R2, R2;
+SUB	R3, 1.0, R2;
+MUL	R1, R1, R3;
+
+### add up result
+ADD	result.color.xyz, R2, R1;
+
+END;

@@ -1,0 +1,4 @@
+chris_spunky_tex //name of texture in editor
+{
+		diffusemap        textures/custom/chris_spunky.tga //accual texture
+}

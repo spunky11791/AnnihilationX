@@ -1,0 +1,60 @@
+/**************************************************
+	PETS: ROE Expansion
+**************************************************/
+
+// Demons
+entityDef pet_bruiser {
+	"inherit"					"monster_demon_d3xp_bruiser"
+	"npc_name"					"Bruiser"
+	"team"						"0"
+	"rank" 						"0"
+}
+entityDef pet_vulgar {
+	"inherit"					"monster_demon_vulgar"
+	"npc_name"					"Vulgar"
+	"team"						"0"
+	"rank" 						"0"
+}
+
+// Flying
+entityDef pet_forgotten {
+	"inherit"					"monster_flying_forgotten"
+	"npc_name"					"Forgotten"
+	"team"						"0"
+	"rank" 						"0"
+}
+
+// Bosses (Hunters)
+entityDef pet_hunter_berzerk {
+	"inherit"					"monster_hunter_berzerk"
+	"npc_name"					"Hunter: Berzerk"
+	"team"						"0"
+	"rank" 						"0"
+}
+entityDef pet_hunter_invul {
+	"inherit"					"monster_hunter_invul"
+	"npc_name"					"Hunter: Invulerable"
+	"team"						"0"
+	"rank" 						"0"
+}
+entityDef  pet_hunter_helltime {
+	"inherit"					"monster_hunter_helltime"
+	"npc_name"					"Hunter: Hell Time"
+	"team"						"0"
+	"rank" 						"0"
+}
+
+entityDef  pet_zom_hazmat_xp {
+	"inherit"					"monster_zombie_hazmat"
+	"npc_name"					"Hazmat"
+	// LAMP
+	"lamp"						"petlight_flashlight"
+	"lamp_bone"					"headcontrol"
+	"lamp_offset"				"11 -5.5 9"
+	"lamp_angle"				"0 0 0"
+	"team"						"0"
+	"rank" 						"0"
+}
+
+
+

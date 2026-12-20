@@ -1,0 +1,10 @@
+textures/bulbmy03
+{
+	translucent
+	twoSided
+	noshadows
+	sort close	
+	glass
+	qer_editorimage	textures/bulbmy03.tga
+	
+}

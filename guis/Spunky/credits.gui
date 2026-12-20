@@ -1,0 +1,141 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	windowDef unnamed
+	{
+		rect	11,-36,531,83
+		visible	1
+		forecolor	1,0,0,1
+		text	"Annihilation X Is:"
+		textscale	0.5
+		textalign	1
+	}
+	windowDef unnamed1
+	{
+		rect	25,67,481,32
+		visible	1
+		forecolor	1,0,0,1
+		text	"Darth - Tester"
+		textscale	0.25
+	}
+	windowDef unnamed2
+	{
+		rect	25,86,484,47
+		visible	1
+		forecolor	1,0,0,1
+		text	"Bear - Models, skins, other projects"
+		textscale	0.25
+	}
+	windowDef unnamed3
+	{
+		rect	25,103,416,24
+		visible	1
+		forecolor	1,0,0,1
+		text	"Spunky - Leader, Programmer"
+		textscale	0.25
+	}
+	windowDef unnamed4
+	{
+		rect	24,120,459,25
+		visible	1
+		forecolor	1,0,0,1
+		text	"Neurological - Music/Theme"
+		textscale	0.25
+	}
+	windowDef unnamed5
+	{
+		rect	24,138,519,29
+		visible	1
+		forecolor	1,1,0,1
+		text	"LMS Dev Team - Various reasons"
+		textscale	0.25
+	}
+	windowDef unnamed6
+	{
+		rect	24,153,462,34
+		visible	1
+		forecolor	1,0,0,1
+		text	"Ultima669 - Use of the Pet Mod"
+		textscale	0.25
+	}
+	windowDef unnamed7
+	{
+		rect	47,63,470,26
+		visible	1
+		forecolor	1,0,0,1
+		text	"Element117 - Testing"
+		textscale	0.25
+		textalign	2
+	}
+	windowDef unnamed8
+	{
+		rect	0,81,640,25
+		visible	1
+		forecolor	1,0,0,1
+		text	"www.doom3world.org - various reasons"
+		textscale	0.25
+		textalign	2
+	}
+	windowDef unnamed9
+	{
+		rect	-30,100,549,27
+		visible	1
+		forecolor	1,0,0,1
+		text	"Xao - Monster skins"
+		textscale	0.25
+		textalign	2
+	}
+	windowDef unnamed10
+	{
+		rect	42,115,480,24
+		visible	1
+		forecolor	1,0,0,1
+		text	"LDAsh - PDA playlist"
+		textscale	0.25
+		textalign	2
+	}
+	windowDef unnamed11
+	{
+		rect	45,131,522,26
+		visible	1
+		forecolor	1,0,0,1
+		text	"DJ ThrAsh - Being awsome"
+		textscale	0.25
+		textalign	2
+	}
+	windowDef unnamed12
+	{
+		rect	364,153,542,25
+		visible	1
+		forecolor	1,0,0,1
+		text	"Chris - Support"
+		textscale	0.25
+	}
+	windowDef unnamed13
+	{
+		rect	150,186,334,29
+		visible	1
+		forecolor	1,0,0,1
+		text	"Mark - Various reasons"
+		textscale	0.25
+		textalign	1
+	}
+	windowDef unnamed14
+	{
+		rect	191,202,270,23
+		visible	1
+		forecolor	1,0,0,1
+		text	"Father - Being a dumbass"
+		textscale	0.25
+		textalign	1
+	}
+	windowDef unnamed15
+	{
+		rect	187,219,267,33
+		visible	1
+		forecolor	1,0,0,1
+		text	"The_Master - No Reason"
+		textscale	0.25
+		textalign	1
+	}
+}

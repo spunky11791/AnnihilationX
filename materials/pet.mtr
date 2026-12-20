@@ -1,0 +1,14 @@
+lights/pet_fire
+{
+	{
+		forceHighQuality
+		//map	makeintensity( lights/blamplight2.tga )
+		map	lights/blamplight2.tga 
+		colored
+		red		parm0*bathroomtable[ time *.3 ]
+		green	parm1*bathroomtable[ time *.3 ]
+		blue	parm2*bathroomtable[ time *.3 ]
+		zeroClamp
+	}
+}
+

@@ -1,0 +1,166 @@
+/**************************************************
+	PETS: ZSEC
+**************************************************/
+
+entityDef pet_shotgun {
+	"inherit"					"army_zsec_shotgun"
+	"team"						"0"
+	"npc_name"					"ZSec: Shotgun"
+	// Shotgun Light
+	"lamp"						"petlight_flashlightwbeam"
+	"lamp_bone"					"barrel"
+	"lamp_offset"				"0 0 2"
+	"lamp_color"				"1.1 1.1 .9"		// dfm
+	//"lamp_angle"				"-28 -1 60"
+	"lamp_angle"				"-40 10 45"
+	"lamp2"						"petlight_point"
+	"lamp2_bone"				"barrel"
+	"rank" 						"0"
+}
+entityDef pet_shotgunsarg {
+	"inherit"					"army_zsec_shotgun_sargent"
+	"team"						"0"
+	"npc_name"					"ZSec: Shotgun Sgt."
+	// Shotgun Light
+	"lamp"						"petlight_flashlightwbeam"
+	"lamp_bone"					"barrel"
+	"lamp_offset"				"0 0 2"
+	"lamp_color"				"1.1 1.1 .9"		// dfm
+	//"lamp_angle"				"-28 -1 60"
+	"lamp_angle"				"-40 10 45"
+	"lamp2"						"petlight_point"
+	"lamp2_bone"				"barrel"
+	"rank" 						"0"
+}
+
+entityDef pet_machinegun {
+	"inherit"					"army_zsec_machinegun"
+	"team"						"0"
+	"npc_name"					"ZSec: Machinegun"
+	// Shotgun Light
+	"lamp"						"petlight_flashlightwbeam"
+	"lamp_bone"					"barrel"
+	"lamp_offset"				"0 0 0"
+	"lamp_color"				".9 .9 1.1"		// dfm
+	"lamp_angle"				"-60 45 -15"
+	"lamp2"						"petlight_point"
+	"lamp2_bone"				"barrel"
+	"rank" 						"0"
+}
+entityDef pet_machinegunsarg {
+	"inherit"					"army_zsec_machinegun_sargent"
+	"team"						"0"
+	"npc_name"					"ZSec: Machinegun Sgt."
+	// Shotgun Light
+	"lamp"						"petlight_flashlightwbeam"
+	"lamp_bone"					"barrel"
+	"lamp_offset"				"0 0 0"
+	"lamp_color"				".9 .9 1.1"		// dfm
+	"lamp_angle"				"-60 45 -15"
+	"lamp2"						"petlight_point"
+	"lamp2_bone"				"barrel"
+	"rank" 						"0"
+}
+entityDef pet_plasma {
+	"inherit"					"army_zsec_plasma"
+	"team"						"0"
+	"npc_name"					"ZSec: Plasma"
+	"model"						"model_monster_zsec_plasmagun"	//"model_monster_zsec_plasma"
+	// Shotgun Light
+	"lamp"						"petlight_flashlightwbeam"
+	"lamp_bone"					"barrel"
+	"lamp_offset"				"0 0 0"
+	"lamp_color"				".9 1.1 .9"		// dfm
+	"lamp_angle"				"-60 45 -15"
+	"lamp2"						"petlight_point"
+	"lamp2_bone"				"barrel"
+	"rank" 						"0"
+}
+entityDef pet_plasmagun {
+	"inherit"					"army_zsec_plasmagun"
+	"team"						"0"
+	"npc_name"					"ZSec: Plasmagun"
+	"model"						"model_monster_zsec_plasmagun"	//"model_monster_zsec_plasma"
+	// Shotgun Light
+	"lamp"						"petlight_flashlightwbeam"
+	"lamp_bone"					"barrel"
+	"lamp_offset"				"0 0 0"
+	"lamp_color"				".9 1.1 .9"		// dfm
+	"lamp_angle"				"-60 45 -15"
+	"lamp2"						"petlight_point"
+	"lamp2_bone"				"barrel"
+	"rank" 						"0"
+}
+// CUSTOM MODELS
+model model_monster_zsec_plasma{
+	inherit							model_monster_zsec_machinegun
+	anim crouch_range_attack_loop	models/md5/monsters/zombies/zsec_machinegun/machinegun_crouch_range_attack_loop.md5anim {
+		frame 4						sound_weapon plasma_fire
+		frame 4							launch_missile barrel
+		frame 7						sound_weapon plasma_fire
+		frame 7							launch_missile barrel
+		frame 10					sound_weapon plasma_fire
+		frame 10						launch_missile barrel
+		frame 13					sound_weapon plasma_fire
+		frame 13						launch_missile barrel
+		frame 16					sound_weapon plasma_fire
+		frame 16						launch_missile barrel
+		frame 19					sound_weapon plasma_fire
+		frame 19						launch_missile barrel
+		frame 22					sound_weapon plasma_fire
+		frame 22						launch_missile barrel
+		frame 25					sound_weapon plasma_fire
+		frame 25						launch_missile barrel
+		frame 28					sound_weapon plasma_fire
+		frame 28						launch_missile barrel
+		frame 31					sound_weapon plasma_fire
+		frame 31						launch_missile barrel
+
+	}
+	anim range_attack_loop1			models/md5/monsters/zombies/zsec_machinegun/machinegun_stand_fire.md5anim {
+		frame 4						sound_weapon plasma_fire
+		frame 4							launch_missile barrel
+		frame 7						sound_weapon plasma_fire
+		frame 7							launch_missile barrel
+		frame 10					sound_weapon plasma_fire
+		frame 10						launch_missile barrel
+		frame 13					sound_weapon plasma_fire
+		frame 13						launch_missile barrel
+		frame 16					sound_weapon plasma_fire
+		frame 16						launch_missile barrel
+		frame 19					sound_weapon plasma_fire
+		frame 19						launch_missile barrel
+		frame 22					sound_weapon plasma_fire
+		frame 22						launch_missile barrel
+		frame 25					sound_weapon plasma_fire
+		frame 25						launch_missile barrel
+		frame 28					sound_weapon plasma_fire
+		frame 28						launch_missile barrel
+		frame 31					sound_weapon plasma_fire
+		frame 31						launch_missile barrel
+	}
+	anim range_attack_loop2			models/md5/monsters/zombies/zsec_machinegun/machinegun_stand_fire.md5anim {
+		frame 4						sound_weapon plasma_fire
+		frame 4							launch_missile barrel
+		frame 7						sound_weapon plasma_fire
+		frame 7							launch_missile barrel
+		frame 10					sound_weapon plasma_fire
+		frame 10						launch_missile barrel
+		frame 13					sound_weapon plasma_fire
+		frame 13						launch_missile barrel
+		frame 16					sound_weapon plasma_fire
+		frame 16						launch_missile barrel
+		frame 19					sound_weapon plasma_fire
+		frame 19						launch_missile barrel
+		frame 22					sound_weapon plasma_fire
+		frame 22						launch_missile barrel
+		frame 25					sound_weapon plasma_fire
+		frame 25						launch_missile barrel
+		frame 28					sound_weapon plasma_fire
+		frame 28						launch_missile barrel
+		frame 31					sound_weapon plasma_fire
+		frame 31						launch_missile barrel
+	}
+}
+
+

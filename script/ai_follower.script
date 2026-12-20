@@ -1,0 +1,6 @@
+#include "script/ai_player_pet.script"
+// Custom Pet Scripts
+//#include "pet_custom.script"
+//#include "script/pet_guardian.script"
+//#include "script/pet_sabaoth.script"
+//#include "script/pet_archvile.script"

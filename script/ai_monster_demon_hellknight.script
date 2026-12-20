@@ -1,0 +1,662 @@
+/***********************************************************************
+
+ai_monster_demon_hellknight.script
+
+monster_demon_hellknight		D3 Alpha only ! Fixed: Now, can run & grab !
+
+***********************************************************************/
+//Modified by UAC Weapons R&D team.
+#define HELLKNIGHT_ATTACK_RATE			1.5		//3
+#define	HELLKNIGHT_PAIN_DELAY			0.25
+#define HELLKNIGHT_NOFOVTIME			3		//6
+#define HK_RUNDISTANCE					125		//192 added by DFM
+#define HK_WALKTURN						65
+#define HK_STOMP_CHANCE					0.5		// dfm
+#define HK_GRAB_CHANCE					0.5		// dfm
+
+//#define BRUISER_CHANCE					0.35	// was 0.35
+
+// anim blend times
+#define	HELLKNIGHT_PAIN_TO_IDLE			2
+#define HELLKNIGHT_PAIN_TO_PAIN			0
+#define HELLKNIGHT_SIGHT_TO_IDLE		2		//4
+#define	HELLKNIGHT_MELEE_TO_IDLE		2		//4
+#define HELLKNIGHT_RANGE_TO_IDLE		2		//4
+#define HELLKNIGHT_WAIT_TO_OUT			2		//4
+#define	HELLKNIGHT_IN_TO_WAIT			2		//4
+#define	HELLKNIGHT_WALK_TO_WAIT			2		//4
+#define HELLKNIGHT_WALK_TO_ACTION		2		//4
+#define HELLKNIGHT_ACTION_TO_IDLE		2		//4
+#define HELLKNIGHT_IDLE_TO_PAIN			0
+#define HELLKNIGHT_IDLE_TO_WALK			2		//4
+#define HELLKNIGHT_IDLE_TO_SIGHT		2		//4
+#define HELLKNIGHT_WALK_TO_IDLE			2		//4
+#define HELLKNIGHT_WALK_TO_RANGEATTACK	2		//4
+#define HELLKNIGHT_IDLE_TO_RANGEATTACK	2		//4
+#define HELLKNIGHT_WALK_TO_MELEE		2		//4
+#define HELLKNIGHT_IDLE_TO_TURRETATTACK	2		//4
+#define HELLKNIGHT_TURRETATTACK_TO_IDLE	2		//4
+
+object monster_demon_hellknight : monster_base {
+	entity		toss_enemy;						//pbmax
+	float		rhand_joint;					//pbmax
+	vector		rhand_pos;						//pbmax
+	vector		toss_enemy_pos;					//pbmax
+	vector		move_dir;						//pbmax
+	float		distance;						//pbmax
+	float		current_time;					//pbmax
+	float		random_num;						//pbmax
+	boolean		cangrab;						// dfm
+	float		grabchance;						// dfm
+
+	float		nextAttack;
+	float		nextNoFOVAttack;
+	entity		combat_node;
+	string		range_attack_anim;
+
+	//
+	// States
+	//
+	void		state_Begin();
+	void		state_Idle();
+
+	// attacks
+	float		check_attacks();
+	void		do_attack( float attack_flags );
+	void		combat_range();
+	void		combat_melee();
+
+	void		init();
+
+	// torso anim states
+	void		Torso_Idle();
+	void		Torso_Pain();
+	void		Torso_MeleeAttack();
+	void		Torso_RangeAttack();
+	void		Torso_TurretAttack();
+
+	// legs anim states
+	void		Legs_Idle();
+	void		Legs_Walk();
+	void		Legs_Walk_Left();	// dfm
+	void		Legs_Run();			// dfm
+
+	void		Torso_Grab();						//pbmax
+	void		Torso_Toss();						//pbmax
+	void		combat_toss_enemy();				//pbmax
+	void		monster_damage(entity tossed_enemy); //pbmax
+};
+
+/***********************************************************************
+
+	Torso animation control
+
+***********************************************************************/
+
+void monster_demon_hellknight::Torso_Idle() {
+	idleAnim( ANIMCHANNEL_TORSO, "stand" );
+
+	while( !AI_PAIN && AI_ONGROUND ) {
+		waitFrame();
+	}
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Pain", HELLKNIGHT_IDLE_TO_PAIN );
+}
+
+void monster_demon_hellknight::Torso_Pain() {
+	string animname;
+	float nextpain;
+	float currenttime;
+
+	animname = getPainAnim();
+	playAnim( ANIMCHANNEL_TORSO, animname );
+
+	nextpain = sys.getTime() + HELLKNIGHT_PAIN_DELAY;
+
+	while( !animDone( ANIMCHANNEL_TORSO, HELLKNIGHT_PAIN_TO_IDLE ) ) {
+		if ( AI_PAIN ) {
+			currenttime = sys.getTime();
+			if ( currenttime > nextpain ) {
+				animState( ANIMCHANNEL_TORSO, "Torso_Pain", HELLKNIGHT_PAIN_TO_PAIN );
+			}
+		}
+		waitFrame();
+	}
+
+	finishAction( "pain" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", HELLKNIGHT_PAIN_TO_IDLE );
+}
+
+void monster_demon_hellknight::Torso_MeleeAttack() {
+	playAnim( ANIMCHANNEL_TORSO, "melee_attack" );
+
+	while( !animDone( ANIMCHANNEL_TORSO, HELLKNIGHT_MELEE_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	finishAction( "melee_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", HELLKNIGHT_MELEE_TO_IDLE );
+}
+
+void monster_demon_hellknight::Torso_RangeAttack() {
+	string anim;
+
+	//disablePain();
+	faceEnemy();
+
+	playAnim( ANIMCHANNEL_TORSO, range_attack_anim );
+	while( !animDone( ANIMCHANNEL_TORSO, HELLKNIGHT_RANGE_TO_IDLE ) ) {
+		lookAtEnemy( 1 );
+		waitFrame();
+	}
+
+	allowMovement( true );
+	finishAction( "range_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", HELLKNIGHT_RANGE_TO_IDLE );
+}
+
+void monster_demon_hellknight::Torso_TurretAttack() {
+	allowMovement( false );
+	//disablePain();
+	faceEnemy();
+
+	playAnim( ANIMCHANNEL_TORSO, "turret_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "turret_attack" );
+	allowMovement( true );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void monster_demon_hellknight::Torso_Grab() {									//pbmax CODE START
+	float	toss_flag = 0;
+
+	random_num = sys.random(100);
+	rhand_joint = getJointHandle("rhand");
+
+	playAnim( ANIMCHANNEL_TORSO, "grab" );
+	current_time = sys.getTime();
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {								//durring grab animation, kill monster when hand gets close enough and then move monster towards the hand
+		if (toss_enemy == $null_entity) {								//game might crash if monster is removed from map (gibbed or burns away) durring a while loop
+			break;
+		}
+		if (sys.getTime() > current_time + .25 && toss_flag == 0 ) {					//wait a fraction of a sec so the monster does not get grabed at the start of the animation
+			rhand_pos = getJointPos(rhand_joint);
+			toss_enemy_pos = toss_enemy.getWorldOrigin();
+			toss_enemy_pos_z = rhand_pos_z;								//only care about 2d distance
+			distance = sys.vecLength(rhand_pos - toss_enemy_pos);
+			if (distance <= 30) {									//kill monster when hand is this units away
+				toss_enemy.kill();
+				toss_flag = 1;
+				waitFrame();									//allows ragdoll to replace monster
+			}
+		}
+
+		if (toss_flag == 1) {										//only move monster towards hand if its been grabbed for the remainder of the animation
+			rhand_pos = getJointPos(rhand_joint);
+			toss_enemy_pos = toss_enemy.getWorldOrigin();
+			move_dir = rhand_pos - toss_enemy_pos;
+			distance = sys.vecLength(move_dir);
+			move_dir = sys.vecNormalize(move_dir);
+			toss_enemy.setLinearVelocity(move_dir * distance * 200);
+		}
+		waitFrame();
+	}
+
+	if (toss_flag == 1) {											//only move monster towards hand if its been grabbed
+		if (random_num >= 25) {										//toss monster at player most of the time
+			lookAt($player1, 2);
+			faceEntity($player1);
+			current_time = sys.getTime();
+
+			while (sys.getTime() < current_time + abs(self.getTurnDelta())/85 ) {			//wait a little bit for hk to turn towards player before starting toss animation
+				if (toss_enemy == $null_entity) {						//game might crash if monster is removed from map (gibbed or burns away) durring a while loop
+					break;
+				}
+				rhand_pos = getJointPos(rhand_joint);
+				toss_enemy_pos = toss_enemy.getWorldOrigin();
+				move_dir = rhand_pos - toss_enemy_pos;
+				distance = sys.vecLength(move_dir);
+				move_dir = sys.vecNormalize(move_dir);
+				toss_enemy.setLinearVelocity(move_dir * distance * 200);
+				waitFrame();
+			}
+		}
+		animState( ANIMCHANNEL_TORSO, "Torso_Toss", 4 );
+	} else {
+		finishAction( "toss_attack" );
+		animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+	}
+}
+
+void monster_demon_hellknight::Torso_Toss() {
+
+	playAnim( ANIMCHANNEL_TORSO, "toss" );
+
+	lookAt(toss_enemy, 1);
+	current_time = sys.getTime();
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		if (toss_enemy == $null_entity) {								//game might crash if monster is removed from map (gibbed or burns away) durring a while loop
+			break;
+		}
+		if (sys.getTime() < current_time + .94) {							//toss monster after about 1 sec thru animation
+			rhand_pos = getJointPos(rhand_joint);
+			toss_enemy_pos = toss_enemy.getWorldOrigin();
+			move_dir = rhand_pos - toss_enemy_pos;
+			distance = sys.vecLength(move_dir);
+			move_dir = sys.vecNormalize(move_dir);
+			toss_enemy.setLinearVelocity(move_dir * distance * 200);
+		} else {
+			break;
+		}
+		waitFrame();
+	}
+
+	move_dir = ($player1.getWorldOrigin() + '0 0 -1000' ) - toss_enemy_pos;
+	move_dir = sys.vecNormalize(move_dir);
+	toss_enemy.setLinearVelocity(move_dir * 4000);
+
+	thread(monster_damage(toss_enemy));									//thread sys.radiusDamage so we don't hold the rest of the script
+
+	sys.wait(.65);												//wait for animation to end
+
+	finishAction( "toss_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}														//pbmax CODE END
+
+/***********************************************************************
+
+	Legs animation control
+
+***********************************************************************/
+
+void monster_demon_hellknight::Legs_Idle() {
+	idleAnim( ANIMCHANNEL_LEGS, "stand" );
+
+	eachFrame {
+		if ( getEnemy() ) {
+			if ( AI_FORWARD ) { run = true; } else { run = false; }	// dfm
+		} else {
+			run = false;
+		}
+
+		if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 4 ); }
+		if ( AI_FORWARD && !run )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 4 ); }
+	}
+}
+
+void monster_demon_hellknight::Legs_Walk() {
+	playCycle( ANIMCHANNEL_LEGS, "walk" );
+
+	eachFrame {
+		if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 4 ); }
+		if ( !AI_FORWARD )			{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 ); }
+	}
+}
+
+void monster_demon_hellknight::Legs_Walk_Left() {
+	playCycle( ANIMCHANNEL_LEGS, "walk_left" );
+
+	eachFrame {
+		if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 4 ); }
+		if ( !AI_FORWARD )			{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 ); }
+	}
+}
+
+void monster_demon_hellknight::Legs_Run() {
+	playCycle( ANIMCHANNEL_LEGS, "run" );
+
+	eachFrame {
+		if ( !run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 4 ); }
+		if ( !AI_FORWARD )			{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 ); }
+	}
+}
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_hellknight::init
+=====================
+*/
+void monster_demon_hellknight::init() {
+	cangrab = hasAnim( ANIMCHANNEL_TORSO, "grab" );
+	if ( cangrab ) {
+		grabchance = HK_GRAB_CHANCE;
+	} else {
+		grabchance = 0.0;		// no grab !!!
+	}		// can grab ???
+
+	run_distance = HK_RUNDISTANCE;
+	walk_turn = HK_WALKTURN;
+
+	setState( "state_Begin" );
+}
+
+/***********************************************************************
+
+	States
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_hellknight::state_Begin
+=====================
+*/
+void monster_demon_hellknight::state_Begin() {
+/*	float		demontospawn;									//pbmax start
+	float		teleport_type;
+	entity		new_bruiser;
+*/
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 0 );
+
+/*	teleport_type = getIntKey( "teleport" );
+
+	if ( ( teleport_type > 0 ) && ( sys.random(1) < BRUISER_CHANCE ) && sys.strLeft( getKey("name"), 13 ) == "monster_demon" ) {
+		hide();
+		waitUntil( AI_ACTIVATED );
+		waitUntil( canBecomeSolid() || AI_ONGROUND );
+		becomeSolid();
+		setMoveType( MOVETYPE_STATIC );
+		setNeverDormant( true );
+		trigger_wakeup_targets();
+
+		demontospawn = sys.random(1);		// random number to select the new monster that replace the Imp !
+
+		if (demontospawn < 0.55) {
+			teleport_type = 1;
+			startFx( getKey( "fx_teleport" ) );
+			wait( 1.6 );
+		} else {
+			if ( teleport_type == 1 ) {
+				startFx( getKey( "fx_teleport1" ) );
+				wait( 1.6 );
+			} else if ( teleport_type == 2 ) {
+				startFx( getKey( "fx_teleport2" ) );
+				wait( 2.6 );
+			} else if ( teleport_type == 3 ) {
+				startFx( getKey( "fx_teleport3" ) );
+				wait( 3.6 );
+			} else {
+				startFx( getKey( "fx_teleport_vulgar" ) );
+				wait( 0.6 );
+			}
+		}
+
+		if (demontospawn < 0.40) {
+			new_bruiser = sys.spawn( "monster_demon_baronofhell" );
+		} else if (demontospawn < 0.60) {
+			new_bruiser = sys.spawn( "monster_demon_baronofhell2" );
+		} else if (demontospawn < 0.75) {
+			new_bruiser = sys.spawn( "monster_demon_hellknightbranded" );
+		} else if (demontospawn < 0.85) {
+			new_bruiser = sys.spawn( "monster_shambler_dark" );
+		} else {	// if (demontospawn < 0.95) {
+			new_bruiser = sys.spawn( "monster_shambler" );
+		//} else {
+		//	new_bruiser = sys.spawn( "monster_demon_d3xp_bruiser" );
+		}
+
+		new_bruiser.setWorldOrigin( self.getWorldOrigin() );
+		new_bruiser.turnTo( self.getCurrentYaw() );
+		//new_bruiser.setEnemy($player1);
+		new_bruiser.setEnemy(getEnemy());
+		new_bruiser.locateEnemy();
+		new_bruiser.faceEnemy();
+		new_bruiser.turnToEntity(getEnemy());
+		new_bruiser.moveToEnemy();								// added by DFM
+		if ( !getEnemy() ) { new_bruiser.moveToCover(); }
+
+		//sys.wait( sys.random(3) + 3 );
+		kill();	//how can i remove death sounds?!?!?!? I have to use kill(), because if i don't useit then the monster do not make triggering !!! (Do NOT use remove() !!!)
+		waitFrame();
+	} else { */
+		monster_begin();
+//	}															//pbmax end
+
+	setMoveType( MOVETYPE_ANIM );
+	setState( "state_Idle" );
+}
+
+/*
+=====================
+monster_demon_hellknight::state_Idle
+=====================
+*/
+void monster_demon_hellknight::state_Idle() {
+	wait_for_enemy();
+
+	nextAttack		= 0;
+	nextNoFOVAttack = 0;
+
+	setState( "state_Combat" );
+}
+
+/***********************************************************************
+
+	attacks
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_hellknight::do_attack
+=====================
+*/
+void monster_demon_hellknight::do_attack( float attack_flags ) {
+	nextNoFOVAttack = sys.getTime() + HELLKNIGHT_NOFOVTIME;
+	if ( attack_flags & ATTACK_COMBAT_NODE ) {
+		combat_ainode( combat_node );
+	} else if ( attack_flags & ATTACK_MELEE ) {
+		combat_melee();
+	} else if ( attack_flags & ATTACK_MISSILE ) {
+		combat_range();
+	}
+}
+
+/*
+=====================
+monster_demon_hellknight::check_attacks
+=====================
+*/
+float monster_demon_hellknight::check_attacks() {
+	float	currentTime;
+	float	canMelee;
+	float	attack_flags;
+	vector	vel;
+	float	t;
+	vector	jumpTarget;
+	string	anim;
+
+  if ( cangrab ) {
+	float	loop;															//pbmax CODE START
+	float	loop_plus_1;
+	float	best;
+	float	loop_limit;
+	float	distance2;
+	entity	toss_enemy2;
+	float	hk_player_dist;
+
+	best = 1;
+	loop_limit = $player1.getFloatKey("entry_number");										//gets the total number of monsters registered with the player
+
+	if (loop_limit >= 2) {
+		for(loop = 1; loop <= loop_limit-1; loop++) {										//goes thru the monster list and picks the one that is closest, alive, not hidden and not removed from the map
+			loop_plus_1 = loop + 1;
+			toss_enemy = sys.getEntity($player1.getKey("monster_list" + best));
+			toss_enemy2 = sys.getEntity($player1.getKey("monster_list" + loop_plus_1));
+			distance = sys.vecLength(self.getWorldOrigin() - toss_enemy.getWorldOrigin());
+			distance2 = sys.vecLength(self.getWorldOrigin() - toss_enemy2.getWorldOrigin());
+			if (toss_enemy == $player1 || distance2 <= distance && toss_enemy2 != $null_entity && toss_enemy2.getHealth() > 0 && toss_enemy2.isHidden() == 0 || toss_enemy == $null_entity || toss_enemy.getHealth() <= 0 || toss_enemy.isHidden() == 1) {
+				best = loop + 1;
+			}
+		}
+		toss_enemy = sys.getEntity($player1.getKey("monster_list" + best));
+
+	} else if (loop_limit == 1) {
+		toss_enemy = sys.getEntity($player1.getKey("monster_list" + "1"));
+	}
+
+	distance = sys.vecLength(self.getWorldOrigin() - toss_enemy.getWorldOrigin());
+	hk_player_dist = sys.vecLength(self.getWorldOrigin() - $player1.getWorldOrigin());
+
+	if ( toss_enemy == $player1 || toss_enemy != $null_entity && distance <= hk_player_dist/1.3 && toss_enemy.getHealth() > 0 && toss_enemy.isHidden() == 0) {//move to selected monster if monster is not removed from map, not hidden, alive or player is not too close to hk
+		self.moveToEntity(toss_enemy);
+		while (self.moveStatus() == MOVE_STATUS_MOVING) {											//stop moving if hk reaches monster, monster removed from map, monster is hidden, monster dies or player is too close to hk
+			distance = sys.vecLength(self.getWorldOrigin() - toss_enemy.getWorldOrigin());
+			hk_player_dist = sys.vecLength(self.getWorldOrigin() - $player1.getWorldOrigin());
+			if ( distance <= 85 || toss_enemy == $null_entity || toss_enemy.isHidden() == 1 || distance >= hk_player_dist/1.3 || toss_enemy.getHealth() <= 0 ) {
+				self.stopMove();
+			}
+			waitFrame();
+		}
+	}
+
+	if ( toss_enemy == $player1 || distance <= 95 && toss_enemy != $null_entity && toss_enemy.isHidden() == 0 && toss_enemy.getHealth() > 0) {		//grab monster if its close enough, not removed from map, not hidden and alive
+		self.faceEntity( toss_enemy );
+		if ( cangrab && sys.random( 1 ) < grabchance ) {		// dfm
+			combat_toss_enemy();
+		} else {	// dfm
+			setEnemy( toss_enemy );						// dfm
+		}			// dfm
+	}													//pbmax CODE END
+  }		// cangrab
+
+	attack_flags = 0;
+
+	canMelee = testMeleeAttack();
+	currentTime = sys.getTime();
+	if ( !canMelee ) {
+		combat_node = getCombatNode();
+		if ( combat_node ) {
+			attack_flags |= ATTACK_COMBAT_NODE;
+		}
+	}
+
+	if ( canMelee ) {
+		if ( cangrab && sys.random( 1 ) < grabchance && getEnemy() == $player1 ) {
+			toss_enemy = $player1;
+			self.faceEntity( toss_enemy );
+			combat_toss_enemy();
+		} else {
+			attack_flags |= ATTACK_MELEE;
+			return attack_flags;			// dfm
+		}
+	} else if ( AI_PAIN && sys.random( 1 ) < HK_STOMP_CHANCE ) {		// dfm
+		attack_flags |= ATTACK_MELEE;	// dfm
+		startSound( "snd_pain", SND_CHANNEL_VOICE, false );				// dfm
+		return attack_flags;			// dfm
+	}
+
+	if ( ( ( sys.getTime() > nextNoFOVAttack ) && AI_ENEMY_VISIBLE ) || AI_ENEMY_IN_FOV ) {
+		if ( !canReachEnemy() || ( currentTime >= nextAttack ) ) {
+			range_attack_anim = chooseAnim( ANIMCHANNEL_LEGS, "turret_attack" );
+			if ( canHitEnemyFromAnim( range_attack_anim ) ) {
+				attack_flags |= ATTACK_MISSILE;
+			}
+
+			anim = chooseAnim( ANIMCHANNEL_LEGS, "range_attack" );
+			if ( testAnimMoveTowardEnemy( anim ) ) {
+				if ( canHitEnemyFromAnim( anim ) ) {
+					range_attack_anim = anim;
+					attack_flags |= ATTACK_MISSILE;
+				}
+			}
+		}
+	}
+
+	return attack_flags;
+}
+
+/*
+=====================
+monster_demon_hellknight::combat_range
+=====================
+*/
+void monster_demon_hellknight::combat_range() {
+	faceEnemy();
+	if ( !AI_ENEMY_IN_FOV ) {
+		if ( AI_FORWARD && hasAnim( ANIMCHANNEL_LEGS, "Legs_Walk_Left" ) ) { 	// dfm
+			if ( testAnimMove( "Legs_Walk_Left" ) ) {				// dfm
+				animState( ANIMCHANNEL_LEGS, "Legs_Walk_Left", 4 );	// dfm
+				while( !animDone( ANIMCHANNEL_LEGS, 4 ) ) {			// dfm
+					waitFrame(); // dfm
+				}				// dfm
+			} else {			// dfm
+				sys.wait( 0.4 ); // dfm
+			}					// dfm
+		} else { 				// dfm
+			sys.wait( 0.4 );
+		}						// dfm
+	}
+
+	faceEnemy();				// dfm
+	animState( ANIMCHANNEL_TORSO, "Torso_RangeAttack", HELLKNIGHT_WALK_TO_RANGEATTACK );
+	waitAction( "range_attack" );
+
+	// don't attack for a bit
+	nextAttack = DelayTime( HELLKNIGHT_ATTACK_RATE );
+	nextNoFOVAttack = sys.getTime() + HELLKNIGHT_NOFOVTIME;
+}
+
+/*
+=====================
+monster_demon_hellknight::combat_melee
+=====================
+*/
+void monster_demon_hellknight::combat_melee() {
+	lookAtEnemy( 100 );
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_MeleeAttack", HELLKNIGHT_WALK_TO_MELEE );
+	waitAction( "melee_attack" );
+	lookAtEnemy( 1 );
+}
+
+/*																	//pbmax CODE START
+=====================
+monster_demon_hellknight::combat_toss_enemy
+=====================
+*/
+void monster_demon_hellknight::combat_toss_enemy() {
+	animState( ANIMCHANNEL_TORSO, "Torso_Grab", 5 );
+	waitAction( "toss_attack" );
+	stopMove();
+}
+
+/*
+=====================
+monster_demon_hellknight::monster_damage
+=====================
+*/
+
+void monster_demon_hellknight::monster_damage(entity tossed_enemy) {
+
+	while ( sys.vecLength(tossed_enemy.getLinearVelocity()) >= 400 ) {				//allow tossed monster to do damage above this speed
+		if (toss_enemy == $null_entity) {											//game might crash if monster is removed from map (gibbed or burns away) durring a while loop
+			break;
+		}
+		sys.radiusDamage( tossed_enemy.getJointPos(tossed_enemy.getJointHandle("waist")), tossed_enemy, self, self, "damage_toss_enemy", 1 );
+		//sys.radiusDamage(tossed_enemy.getWorldOrigin(), tossed_enemy, self, self, "damage_toss_enemy", 1);
+		waitFrame();
+	}
+}																	//pbmax CODE END
+
+
+/***********************************************************************
+
+1. state_begin- state_idle
+2. state_idle- wait_for_enemy() (waits until an enemy is in fov), then state_combat
+3. state_combat- check_attacks()
+4. check_attacks- returns melee, range or turret attack, then do_attack
+5. do_attack- performs attack animation
+6.
+
+***********************************************************************/

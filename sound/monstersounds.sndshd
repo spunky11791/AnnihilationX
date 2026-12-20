@@ -1,0 +1,44 @@
+monster_demon_paine_pain
+
+{	
+	minDistance	12
+	maxDistance	45
+	volume		1
+	no_dups
+	sound/ruinerfx/painepain.ogg
+
+}
+
+monster_demon_paine_chatter
+{
+	minDistance	12
+	maxDistance	45
+	volume		2
+	no_dups
+
+
+	sound/ruinerfx/painechat.ogg
+	sound/ruinerfx/painechat2.ogg
+	sound/ruinerfx/painechat3.ogg
+}
+
+monster_demon_paine_die
+{
+	minDistance	12
+	maxDistance	45
+	volume		12
+
+	sound/ruinerfx/painedie.ogg
+}
+
+monster_demon_paine_sight
+{
+	minDistance	12
+	maxDistance	45
+	volume		6
+	no_dups
+
+	sound/ruinerfx/painespot.ogg
+	sound/ruinerfx/painespot2.ogg
+	}
+	

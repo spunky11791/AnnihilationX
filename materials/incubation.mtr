@@ -1,0 +1,852 @@
+
+
+//script by thematrixer
+
+//*******************Bumpmap***************************
+
+
+textures/incubation/text06
+{
+qer_editorimage textures/incubation/text06.tga
+diffusemap textures/incubation/text06.tga
+//specularmap textures/incubation/text06_s.tga
+//bumpmap textures/incubation/text06_n.tga
+}
+
+
+textures/incubation/alien01
+{
+qer_editorimage textures/incubation/alien01_d.tga
+diffusemap textures/incubation/alien01_d.tga
+specularmap textures/incubation/alien01_s.tga
+bumpmap textures/incubation/alien01_n.tga
+}
+
+textures/incubation/alien03
+{
+qer_editorimage textures/incubation/alien03_d.tga
+diffusemap textures/incubation/alien03_d.tga
+specularmap textures/incubation/alien03_s.tga
+bumpmap textures/incubation/alien03_n.tga
+}
+
+textures/incubation/boden1
+{
+
+	qer_EditorImage		textures/incubation/eX_wall_01_d.tga
+	
+	bumpMap addnormals	(textures/incubation/eX_wall_01_local.tga, heightmap ( textures/incubation/eX_wall_01_h.tga,1 ) )
+	diffuseMap			textures/incubation/eX_wall_01_d.tga
+	specularMap			textures/incubation/eX_wall_01_s.tga
+}
+
+textures/incubation/boden2
+{
+qer_editorimage textures/incubation/boden2_d.tga
+diffusemap textures/incubation/boden2_d.tga
+specularmap textures/incubation/boden2_s.tga
+bumpmap textures/incubation/boden2_n.tga
+}
+
+textures/incubation/boden3
+{
+qer_editorimage textures/incubation/boden3_d.tga
+diffusemap textures/incubation/boden3_d.tga
+specularmap textures/incubation/boden3_s.tga
+bumpmap textures/incubation/boden3_n.tga
+}
+
+textures/incubation/boden4
+{
+qer_editorimage textures/incubation/boden4_d.tga
+diffusemap textures/incubation/boden4_d.tga
+specularmap textures/incubation/boden4_s.tga
+bumpmap textures/incubation/boden4_n.tga
+}
+
+textures/incubation/boden5
+{
+
+	qer_EditorImage		textures/incubation/eX_wall_panels_08_d.tga
+	
+	bumpMap addnormals	(textures/incubation/eX_wall_panels_08_local.tga, heightmap ( textures/incubation/eX_wall_panels_08_h.tga,1 ) )
+	diffuseMap			textures/incubation/eX_wall_panels_08_d.tga
+	specularMap			textures/incubation/eX_wall_panels_08_s.tga
+}
+
+textures/incubation/wand01
+{
+qer_editorimage textures/incubation/wand01_d.tga
+diffusemap textures/incubation/wand01_d.tga
+specularmap textures/incubation/wand01_s.tga
+bumpmap textures/incubation/wand01_n.tga
+}
+
+textures/incubation/wand02
+{
+
+	qer_EditorImage		textures/incubation/eXmetal_plate01c_d.tga
+	
+	bumpMap addnormals	(textures/incubation/eXmetal_plate01c_local.tga, heightmap ( textures/incubation/eXmetal_plate01c_h.tga,1 ) )
+	diffuseMap			textures/incubation/eXmetal_plate01c_d.tga
+	specularMap			textures/incubation/eXmetal_plate01c_s.tga
+}
+
+textures/incubation/wand03
+{
+
+	qer_EditorImage		textures/incubation/eX_wall_pipe_d.tga
+	
+	bumpMap addnormals	(textures/incubation/eX_wall_pipe_local.tga, heightmap ( textures/incubation/eX_wall_pipe_s.tga,4 ) )
+	diffuseMap			textures/incubation/eX_wall_pipe_d.tga
+	specularMap			textures/incubation/eX_wall_pipe_s.tga
+}
+
+textures/incubation/wand03b
+{
+
+	qer_EditorImage		textures/incubation/eX_wall_u207_d.tga
+	
+	bumpMap addnormals	(textures/incubation/eX_wall_u207_local.tga, heightmap ( textures/incubation/eX_wall_u207_h.tga,1 ) )
+	diffuseMap			textures/incubation/eX_wall_u207_d.tga
+	specularMap			textures/incubation/eX_wall_u207_s.tga
+}
+
+
+textures/incubation/wand08
+{
+qer_editorimage textures/incubation/wand08_d.tga
+diffusemap textures/incubation/wand08_d.tga
+specularmap textures/incubation/wand08_s.tga
+bumpmap textures/incubation/wand08_n.tga
+}
+
+textures/incubation/wand09
+{
+qer_editorimage textures/incubation/wand09_d.tga
+diffusemap textures/incubation/wand09_d.tga
+specularmap textures/incubation/wand09_s.tga
+bumpmap textures/incubation/wand09_n.tga
+}
+
+textures/incubation/wand10
+{
+qer_editorimage textures/incubation/wand10_d.tga
+diffusemap textures/incubation/wand10_d.tga
+specularmap textures/incubation/wand10_s.tga
+bumpmap textures/incubation/wand10_n.tga
+}
+
+textures/incubation/wand11
+{
+qer_editorimage textures/incubation/wand11_d.tga
+diffusemap textures/incubation/wand11_d.tga
+specularmap textures/incubation/wand11_s.tga
+bumpmap textures/incubation/wand11_n.tga
+}
+
+textures/incubation/wand12
+{
+qer_editorimage textures/incubation/wand12_d.tga
+diffusemap textures/incubation/wand12_d.tga
+specularmap textures/incubation/wand12_s.tga
+bumpmap textures/incubation/wand12_n.tga
+}
+
+textures/incubation/wand13
+{
+qer_editorimage textures/incubation/wand13_d.tga
+diffusemap textures/incubation/wand13_d.tga
+specularmap textures/incubation/wand13_s.tga
+bumpmap textures/incubation/wand13_n.tga
+}
+
+textures/incubation/rost02
+{
+qer_editorimage textures/incubation/rost02.tga
+diffusemap textures/incubation/rost02.tga
+}
+
+textures/incubation/kreis01
+{
+qer_editorimage textures/incubation/kreis01_d.tga
+diffusemap textures/incubation/kreis01_d.tga
+bumpmap	textures/incubation/kreis01_n.tga
+specularmap textures/incubation/kreis01_s.tga
+}
+
+textures/incubation/bodensteg
+{
+qer_editorimage textures/incubation/black7_d.tga
+diffusemap textures/incubation/black7_d.tga
+bumpmap	textures/incubation/black7_n.tga
+specularmap textures/incubation/black7_s.tga
+}
+
+textures/incubation/kabelwand5
+{
+qer_editorimage textures/incubation/kabelwand5_d.tga
+diffusemap textures/incubation/kabelwand5_d.tga
+bumpmap	textures/incubation/kabelwand5_n.tga
+specularmap textures/incubation/kabelwand5_s.tga
+}
+
+textures/incubation/wandevilslair
+{
+qer_editorimage textures/incubation/wandevilslair_d.tga
+diffusemap textures/incubation/wandevilslair_d.tga
+specularmap textures/incubation/wandevilslair_s.tga
+bumpmap textures/incubation/wandevilslair_n.tga
+}
+
+textures/incubation/rohr03
+{
+twoSided
+qer_EditorImage		textures/incubation/eX_cretewall_01_d.tga
+	
+bumpMap addnormals	(textures/incubation/eX_cretewall_01_local.tga, heightmap ( textures/incubation/eX_cretewall_01_h.tga,1 ) )
+diffuseMap			textures/incubation/eX_cretewall_01_d.tga
+specularMap			textures/incubation/eX_cretewall_01_s.tga
+}
+
+textures/incubation/kette01
+{
+qer_editorimage textures/incubation/kette01_d.tga
+diffusemap textures/incubation/kette01_d.tga
+specularmap textures/incubation/kette01_s.tga
+bumpmap textures/incubation/kette01_n.tga
+}
+
+textures/incubation/prey01_d
+{
+
+	qer_EditorImage		textures/incubation/prey01_d.tga
+	
+	bumpMap addnormals	(textures/incubation/prey01_local.tga, heightmap ( textures/incubation/prey01_h.tga,1 ) )
+	diffuseMap			textures/incubation/prey01_d.tga
+	specularMap			textures/incubation/prey01_s.tga
+}
+
+textures/incubation/prey02_d
+{
+
+	qer_EditorImage		textures/incubation/prey02_d.tga
+	
+	bumpMap addnormals	(textures/incubation/prey02_local.tga, heightmap ( textures/incubation/prey02_h.tga,1 ) )
+	diffuseMap			textures/incubation/prey02_d.tga
+	specularMap			textures/incubation/prey02_s.tga
+}
+
+
+
+//*******************Decals*****************************
+
+textures/incubation/schatten01
+{
+	twoSided
+	translucent
+	noshadows
+	sort 1
+	qer_editorimage textures/incubation/schatten01.tga
+
+	{       
+      		blend		gl_dst_color,gl_zero
+		map		textures/incubation/schatten01	
+		
+	}
+
+}
+
+textures/incubation/schatten02
+{
+	twoSided
+	translucent
+	noshadows
+	sort 1
+	qer_editorimage textures/incubation/schatten02.tga
+
+	{       
+      		blend		gl_dst_color,gl_zero
+		map		textures/incubation/schatten02	
+		
+	}
+
+}
+
+textures/incubation/smaker
+{
+
+	qer_editorimage textures/incubation/smaker.tga
+	DECAL_MACRO
+
+	{
+		if ( parm7 == 0 )
+		blend gl_dst_color,gl_zero
+		map	textures/incubation/smaker.tga
+		clamp
+	}
+ }
+
+
+
+//***Transparent************************
+
+textures/incubation/rohr02.tga
+{
+translucent
+twoSided
+nonsolid
+noimpact
+noshadows
+qer_editorimage    textures/incubation/rohr02.tga
+{
+blend     diffusemap
+map    textures/incubation/rohr02.tga
+alphatest  .25
+ }
+}
+
+textures/incubation/rost03.tga
+{
+translucent
+twoSided
+noimpact
+noshadows
+qer_editorimage    textures/incubation/rost03.tga
+{
+blend     diffusemap
+map    textures/incubation/rost03.tga
+alphatest  .25
+ }
+}
+
+textures/incubation/kette02.tga
+{
+translucent
+twoSided
+noimpact
+noshadows
+qer_editorimage    textures/incubation/kette02.tga
+{
+blend     diffusemap
+map    textures/incubation/kette02.tga
+alphatest  .25
+ }
+}
+
+
+
+//***********************halfalpha****************************
+
+ textures/incubation/alien02
+{
+qer_editorimage textures/incubation/alien02.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/alien02.tga
+	}
+
+}
+
+textures/incubation/mask01
+{
+qer_editorimage textures/incubation/mask01.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/mask01.tga
+	}
+
+}
+
+textures/incubation/text01
+{
+qer_editorimage textures/incubation/text01.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/text01.tga
+	}
+
+}
+
+textures/incubation/text02
+{
+qer_editorimage textures/incubation/text02.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/text02.tga
+	}
+
+}
+
+textures/incubation/text03
+{
+qer_editorimage textures/incubation/text03.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/text03.tga
+	}
+
+}
+
+textures/incubation/text04
+{
+qer_editorimage textures/incubation/text04.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/text04.tga
+	}
+
+}
+
+textures/incubation/text05
+{
+qer_editorimage textures/incubation/text05.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/text05.tga
+	}
+
+}
+
+textures/incubation/maska1
+{
+qer_editorimage textures/incubation/maska1.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/maska1.tga
+	}
+
+}
+
+textures/incubation/maska2
+{
+qer_editorimage textures/incubation/maska2.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/maska2.tga
+	}
+
+}
+
+//SKYBOX****************************************
+
+textures/incubation/Incubation_sky
+{
+		qer_editorimage	textures/incubation/sky_back
+
+	noFragment
+	noshadows
+	noimpact
+	nooverlays
+	{
+		forceHighQuality
+		cameraCubeMap	textures/incubation/sky
+		texgen		skybox
+		
+	}
+}
+
+
+
+//effekt***********************************************
+
+
+textures/incubation/alienstruktur
+{
+	qer_editorimage		textures/incubation/neomatrixfx2.tga
+	    diffusemap		textures/incubation/radiogoop_d.tga
+		bumpmap		    addnormals( textures/sfx/radiogoop_local.tga, heightmap( textures/sfx/radiogoop_add.tga, 1 ) )
+	{
+		blend 		specularmap
+		map		textures/incubation/neomatrix_s.tga
+		translate	time * .02 , time * -0.05
+
+
+	}   
+	{
+		blend add
+		map textures/incubation/matrixblood.tga
+		rgb		fireballtable[ time * .02 ]
+		translate	time * 0.03 , time * 0.5
+	}
+	{
+		blend add
+		maskalpha
+		map textures/incubation/matrixblood.tga
+		rgb		fireballtable[ time * .04 ]
+		translate	time * 0.02 , time * 0.1
+	}
+
+}
+
+
+
+textures/incubation/matrixx
+{
+qer_editorimage textures/incubation/matrixx.tga
+DECAL_MACRO
+noShadows
+twoSided
+solid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/incubation/matrixx.tga
+translate	time * 0 , time * .5
+	}
+		{
+		blend gl_dst_alpha, gl_one
+	        maskalpha
+		map textures/incubation/matrixx.tga 
+		translate	time * .03 , time * .5
+
+		}
+	{
+		blend gl_dst_alpha, gl_one
+	        maskalpha
+		map textures/incubation/matrixx.tga 
+		translate	time * .05 , time * .5
+
+	}
+}
+
+textures/incubation/matrixx22
+{
+	translucent
+	twoSided
+	noshadows
+	
+	qer_editorimage	textures/incubation/matrixx.tga
+
+	{
+		blend add
+		cubeMap		env/bland
+		texgen		reflect
+		vertexcolor
+	}
+	
+	{
+	 	 blend	diffuseMap
+		map textures/incubation/matrixx.tga
+	}
+
+}
+
+textures/incubation/matrixturm
+{
+	qer_editorimage		textures/incubation/matrixturm
+	bumpmap			textures/incubation/matrixturm_local.tga
+	diffusemap		textures/incubation/matrixturm_d.tga
+	specularmap		textures/incubation/matrixturm_s.tga
+	{
+		blend		add
+		map			textures/incubation/matrixturm_add.tga
+		colored
+	}
+}
+
+textures/incubation/neomatrix
+{
+	qer_editorimage		textures/incubation/neomatrix_d.tga
+	deform particle neomatrix
+	{
+		blend			bumpmap
+		map				addnormals( textures/incubation/neomatrix_n.tga, heightmap( textures/incubation/neomatrix_h.tga, 2 ) )
+		scale			2,2
+	}
+	{
+		blend			diffusemap
+		map				textures/incubation/neomatrix_d.tga
+		scale			2,2
+	}
+	{
+		map				textures/incubation/neomatrix
+		scale			2,2
+		maskcolor
+	}
+	{
+		blend 			specularmap
+		map				textures/incubation/neomatrix_s.tga
+		scale			2,2
+		translate		time * -0.02 , time * 0.05
+	}   
+	{
+		blend			gl_dst_alpha , gl_one
+		map				textures/incubation/neomatrixfx.tga
+		red				parm0*fireballtable[ time * .05 ]
+		green			parm1*fireballtable[ time * .05 ]
+		blue			parm2*fireballtable[ time * .05 ]
+		scale			2,2
+		translate		time * .01 , time * -0.025
+	}
+	{
+		blend			gl_dst_alpha , gl_one
+		map				textures/incubation/neomatrixfx.tga
+		red				parm0*fireballtable[ time *.25 ]
+		green			parm1*fireballtable[ time *.25 ]
+		blue			parm2*fireballtable[ time *.25 ]
+		scale			3,3
+		translate		time * -.02 , 1
+	}
+}
+
+
+
+textures/incubation/blitzer
+{
+	translucent
+	twosided
+	noshadows
+	nonsolid
+	{
+		blend		add
+		map			textures/incubation/blitzer
+		translate	1,time*1.5
+		red			s_lightningtable [(time*.5)+(.66+parm4)] * parm0
+		green		s_lightningtable [(time*.5)+(.66+parm4)] * parm1
+		blue		s_lightningtable [(time*.5)+(.66+parm4)] * parm2
+		scale		1,ember1 [time*1.5]
+	}
+}
+
+textures/incubation/blitzer2
+{
+	translucent
+	twosided
+	noshadows
+	nonsolid
+	{
+		blend		add
+		map			textures/incubation/blitzer
+		translate	1,time*2
+		red			s_lightningtable [(time*.5)+parm4] * parm0
+		green		s_lightningtable [(time*.5)+parm4] * parm1
+		blue		s_lightningtable [(time*.5)+parm4] * parm2
+		scale		1,ember1 [time]
+	}
+}
+
+
+//**************Doors******************************
+
+skins/inculeft
+{
+qer_editorimage skins/inculeft_d.tga
+diffusemap skins/inculeft_d.tga
+specularmap skins/inculeft_s.tga
+bumpmap skins/inculeft_local.tga
+}
+
+skins/incuright
+{
+qer_editorimage skins/incuright_d.tga
+diffusemap skins/incuright_d.tga
+specularmap skins/incuright_s.tga
+bumpmap skins/incuright_local.tga
+}
+
+
+
+//*************PARTIKel********************
+
+
+textures/incubation/matrixxpartikel
+{
+ qer_editorimage textures/incubation/matrixx.tga
+ 	
+	noSelfShadow
+	noshadows
+	translucent
+	nonsolid
+	noimpact
+	twosided
+
+
+
+ 	{
+ 		blend add
+ 		map textures/incubation/matrixx.tga
+ 		vertexcolor
+		zeroclamp
+
+ 	}
+ 
+}
+
+//Glass**************************************************
+
+textures/incubation/incubationglass
+{
+	translucent
+	twoSided
+	noshadows
+	glass
+	forceOverlays
+	
+	qer_editorimage	textures/incubation/incubationglass.tga
+
+	{
+		blend add
+		cubeMap		env/bland
+		texgen		reflect
+		alpha 0.5
+	}
+	
+	{
+	 	 blend	diffuseMap
+		map textures/incubation/incubationglass.tga
+		//scale	 16 , 16
+	}
+
+}
+
+textures/incubation/incubationglass2
+{
+	translucent
+	twoSided
+	noshadows
+	glass
+	forceOverlays
+	
+	qer_editorimage	textures/incubation/incubationglass2.tga
+
+	{
+		blend add
+		cubeMap		env/bland
+		texgen		reflect
+		alpha 0.5
+	}
+	
+	{
+	 	 blend	diffuseMap
+		map textures/incubation/incubationglass2.tga
+		//scale	 16 , 16
+	}
+
+}
+
+//Lights*****************************************
+
+
+lights/incubationkreuz
+{	
+	{
+		forceHighQuality
+		map lights/incubationkreuz
+		colored
+		zeroclamp
+		
+	}
+}
+
+lights/incubationmatrixx
+{	
+	{
+		forceHighQuality
+		map lights/incubationmatrixx
+		colored
+		zeroclamp
+		
+	}
+}
+
+lights/incubationblock
+{	
+	{
+		forceHighQuality
+		map lights/incubationblock
+		colored
+		zeroclamp
+		
+	}
+}
+
+lights/incubationgitter
+{	
+	{
+		forceHighQuality
+		map lights/incubationgitter
+		colored
+		zeroclamp
+		
+	}
+}
+
+lights/incubation
+{	
+	{
+		forceHighQuality
+		map lights/incubation
+		colored
+		zeroclamp
+		
+	}
+}
+
+
+

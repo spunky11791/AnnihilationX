@@ -1,0 +1,40 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	windowDef unnamed
+	{
+		rect	85,106,429,67
+		visible	1
+		forecolor	1,0,0,1
+		text	"Kendra"
+		textscale	1
+		textalign	1
+	}
+	windowDef unnamed1
+	{
+		rect	249,163,100,100
+		visible	1
+		forecolor	1,0,0,1
+		text	"I"
+		textscale	1
+		textalign	1
+	}
+	windowDef unnamed2
+	{
+		rect	187,224,225,65
+		visible	1
+		forecolor	1,0,0,1
+		text	"Love"
+		textscale	1
+		textalign	1
+	}
+	windowDef unnamed3
+	{
+		rect	176,285,246,71
+		visible	1
+		forecolor	1,0,0,1
+		text	"You"
+		textscale	1
+		textalign	1
+	}
+}

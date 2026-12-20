@@ -1,0 +1,282 @@
+
+//*****************VERPISSTE**BUMPMAPS*****************
+
+textures/black/black1_d.tga 
+{
+qer_editorimage textures/black/black1_d.tga
+diffusemap textures/black/black1_d.tga  
+specularmap textures/black/black1_s.tga 
+bumpmap textures/black/black1_n.tga 
+}
+
+textures/black/black2_d.tga 
+{
+qer_editorimage textures/black/black2_d.tga
+diffusemap textures/black/black2_d.tga  
+specularmap textures/black/black2_s.tga 
+bumpmap textures/black/black2_n.tga 
+}
+
+textures/black/black3_d.tga 
+{
+qer_editorimage textures/black/black3_d.tga
+diffusemap textures/black/black3_d.tga  
+specularmap textures/black/black3_s.tga 
+bumpmap textures/black/black3_n.tga 
+}
+
+textures/black/black4_d.tga 
+{
+qer_editorimage textures/black/black4_d.tga
+diffusemap textures/black/black4_d.tga  
+specularmap textures/black/black4_s.tga 
+bumpmap textures/black/black4_n.tga 
+}
+
+textures/black/black5_d.tga 
+{
+qer_editorimage textures/black/black5_d.tga
+diffusemap textures/black/black5_d.tga  
+specularmap textures/black/black5_s.tga 
+bumpmap textures/black/black5_n.tga 
+}
+
+textures/black/black6_d.tga 
+{
+qer_editorimage textures/black/black6_d.tga
+diffusemap textures/black/black6_d.tga  
+specularmap textures/black/black6_s.tga 
+bumpmap textures/black/black6_n.tga 
+}
+
+textures/black/black7_d.tga 
+{
+qer_editorimage textures/black/black7_d.tga
+diffusemap textures/black/black7_d.tga  
+specularmap textures/black/black7_s.tga 
+bumpmap textures/black/black7_n.tga 
+}
+
+textures/black/black8_d.tga 
+{
+qer_editorimage textures/black/black8_d.tga
+diffusemap textures/black/black8_d.tga  
+specularmap textures/black/black8_s.tga 
+bumpmap textures/black/black8_n.tga 
+}
+
+textures/black/black9_d.tga 
+{
+qer_editorimage textures/black/black9_d.tga
+diffusemap textures/black/black9_d.tga  
+specularmap textures/black/black9_s.tga 
+bumpmap textures/black/black9_n.tga 
+}
+
+textures/black/black10_d.tga 
+{
+qer_editorimage textures/black/black10_d.tga
+diffusemap textures/black/black10_d.tga  
+specularmap textures/black/black10_s.tga 
+bumpmap textures/black/black10_n.tga 
+}
+
+textures/black/black11_d.tga 
+{
+qer_editorimage textures/black/black11_d.tga
+diffusemap textures/black/black11_d.tga  
+specularmap textures/black/black11_s.tga 
+bumpmap textures/black/black11_n.tga 
+}
+
+textures/black/black12_d.tga 
+{
+qer_editorimage textures/black/black12_d.tga
+diffusemap textures/black/black12_d.tga  
+specularmap textures/black/black12_s.tga 
+bumpmap textures/black/black12_n.tga 
+}
+
+textures/black/black13_d.tga 
+{
+qer_editorimage textures/black/black13_d.tga
+diffusemap textures/black/black13_d.tga  
+specularmap textures/black/black13_s.tga 
+bumpmap textures/black/black13_n.tga 
+}
+
+textures/black/black14_d.tga 
+{
+qer_editorimage textures/black/black14_d.tga
+diffusemap textures/black/black14_d.tga  
+specularmap textures/black/black14_s.tga 
+bumpmap textures/black/black14_n.tga 
+}
+
+textures/black/black15_d.tga 
+{
+qer_editorimage textures/black/black15_d.tga
+diffusemap textures/black/black15_d.tga  
+specularmap textures/black/black15_s.tga 
+bumpmap textures/black/black15_n.tga 
+}
+
+textures/black/black16_d.tga 
+{
+qer_editorimage textures/black/black16_d.tga
+diffusemap textures/black/black16_d.tga  
+specularmap textures/black/black16_s.tga 
+bumpmap textures/black/black16_n.tga 
+}
+
+//*****************ALPHA**PISSER*********
+
+textures/black/xenionalpha.tga
+{
+translucent
+twoSided
+nonsolid
+noimpact
+noshadows
+qer_editorimage textures/black/xenionalpha.tga 
+{
+blend  diffusemap
+map  textures/black/xenionalpha.tga
+alphatest .25
+ }
+}
+
+//********HALBALPHA****HEHEHE********
+
+textures/black/xenionalpha2
+{
+qer_editorimage textures/black/xenionalpha.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/black/xenionalpha.tga
+	}
+
+}
+
+textures/black/text01
+{
+qer_editorimage textures/black/text01.tga
+DECAL_MACRO
+noShadows
+twoSided
+nonsolid
+noimpact
+translucent
+{
+colored
+blend diffuseMap
+map textures/black/text01.tga
+	}
+
+}
+
+textures/black/kabelwand_d.tga 
+{
+qer_editorimage textures/black/kabelwand_d.tga
+diffusemap textures/black/kabelwand_d.tga  
+specularmap textures/black/kabelwand_s.tga 
+bumpmap textures/black/kabelwand_n.tga 
+}
+
+
+textures/black/kabelwand2_d.tga 
+{
+qer_editorimage textures/black/kabelwand2_d.tga
+diffusemap textures/black/kabelwand2_d.tga  
+specularmap textures/black/kabelwand2_s.tga 
+bumpmap textures/black/kabelwand2_n.tga 
+}
+
+textures/black/kabelwand3_d.tga 
+{
+qer_editorimage textures/black/kabelwand3_d.tga
+diffusemap textures/black/kabelwand3_d.tga  
+specularmap textures/black/kabelwand3_s.tga 
+bumpmap textures/black/kabelwand3_n.tga 
+}
+
+
+textures/black/kabelwand4_d.tga 
+{
+qer_editorimage textures/black/kabelwand4_d.tga
+diffusemap textures/black/kabelwand4_d.tga  
+specularmap textures/black/kabelwand4_s.tga 
+bumpmap textures/black/kabelwand4_n.tga 
+}
+
+textures/black/kabelwand5_d.tga 
+{
+qer_editorimage textures/black/kabelwand5_d.tga
+diffusemap textures/black/kabelwand5_d.tga  
+specularmap textures/black/kabelwand5_s.tga 
+bumpmap textures/black/kabelwand5_n.tga 
+}
+
+textures/black/floorgreen_d.tga 
+{
+qer_editorimage textures/black/floorgreen_d.tga
+diffusemap textures/black/floorgreen_d.tga  
+specularmap textures/black/floorgreen_s.tga 
+bumpmap textures/black/floorgreen_n.tga 
+}
+
+textures/black/floorgreen1_d.tga 
+{
+qer_editorimage textures/black/floorgreen1_d.tga
+diffusemap textures/black/floorgreen1_d.tga  
+specularmap textures/black/floorgreen1_s.tga 
+bumpmap textures/black/floorgreen1_n.tga 
+}
+
+textures/black/floorgreen2_d.tga 
+{
+qer_editorimage textures/black/floorgreen2_d.tga
+diffusemap textures/black/floorgreen2_d.tga  
+specularmap textures/black/floorgreen2_s.tga 
+bumpmap textures/black/floorgreen2_n.tga 
+}
+
+textures/black/kabelwand6_d.tga 
+{
+qer_editorimage textures/black/kabelwand6_d.tga
+diffusemap textures/black/kabelwand6_d.tga  
+specularmap textures/black/kabelwand6_s.tga 
+bumpmap textures/black/kabelwand6_n.tga 
+}
+
+textures/black/metallwall01_d.tga 
+{
+qer_editorimage textures/black/metallwall01_d.tga
+diffusemap textures/black/metallwall01_d.tga  
+specularmap textures/black/metallwall01_s.tga 
+bumpmap textures/black/metallwall01_n.tga 
+}
+
+
+textures/black/metallwall02_d.tga 
+{
+qer_editorimage textures/black/metallwall02_d.tga
+diffusemap textures/black/metallwall02_d.tga  
+specularmap textures/black/metallwall02_s.tga 
+bumpmap textures/black/metallwall02_n.tga 
+}
+
+textures/black/greenwall_d.tga 
+{
+qer_editorimage textures/black/greenwall_d.tga
+diffusemap textures/black/greenwall_d.tga  
+specularmap textures/black/greenwall_s.tga 
+bumpmap textures/black/greenwall_n.tga 
+}

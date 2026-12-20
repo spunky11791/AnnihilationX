@@ -1,0 +1,683 @@
+//********************************************************************************************************************************//
+
+//--NEW GAME SCREEN--//
+
+//********************************************************************************************************************************//
+
+//Scene Screen
+windowDef SceneScreen {
+	rect		180, 80, 280, 230
+	background	"gui/v_mainmenu/vmap_mc1"
+	matcolor	0.65 ,1 ,1 ,0
+//	backcolor	0.5 ,0 ,0 ,.5
+        visible         1
+	noevents	1
+}
+
+//NEW GAME BACKGROUND
+
+windowDef NewGameBackground {
+	rect		0, 0, 640, 480
+	visible 0
+
+//CONTENT AREA
+
+		//background part 1
+		windowDef NewGameBgMain1 {
+			rect		32, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 2
+		windowDef NewGameBgMain2 {
+			rect		64, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2a {
+			rect		96, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2b {
+			rect		128, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2c {
+			rect		160, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2d {
+			rect		192, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2e {
+			rect		224, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2f {
+			rect		256, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2g {
+			rect		288, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2h {
+			rect		320, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2i {
+			rect		352, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2j {
+			rect		384, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2k {
+			rect		416, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef NewGameBgMain2l {
+			rect		448, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2m {
+			rect		480, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2n {
+			rect		512, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain2o {
+			rect		544, 272, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 3
+		windowDef NewGameBgMain3 {
+			rect		576, 272, -32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 4
+		windowDef NewGameBgMain4 {
+			rect		32, 304, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 5
+		windowDef NewGameBgMain5 {
+			rect		64, 304, 512, 64
+			backcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 6
+		windowDef NewGameBgMain6 {
+			rect		576, 304, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 7
+		windowDef NewGameBgMain7 {
+			rect		32, 336, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 8
+		windowDef NewGameBgMain8 {
+			rect		576, 336, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 9
+		windowDef NewGameBgMain9 {
+			rect		32, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 10
+		windowDef NewGameBgMain10 {
+			rect		64, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10a {
+			rect		96, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10b {
+			rect		128, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10c {
+			rect		160, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10d {
+			rect		192, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10e {
+			rect		224, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10f {
+			rect		256, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10g {
+			rect		288, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10h {
+			rect		320, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10i {
+			rect		352, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10j {
+			rect		384, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10k {
+			rect		416, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef NewGameBgMain10l {
+			rect		448, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10m {
+			rect		480, 368, 32, -32
+			background	"gui/v_mainmenu/vcontent_border_none"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10n {
+			rect		512, 368, -32, -32
+			background	"gui/v_mainmenu/vcontent_border_half"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef NewGameBgMain10o {
+			rect		544, 368, -32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 11
+		windowDef NewGameBgMain11 {
+			rect		576, 368, -32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		//background part 12
+		windowDef NewGameBgMain12 {
+			rect		48, 280, 560, 112
+			background	"gui/v_mainmenu/vswarm2"
+			matcolor	1, 1, 1, 0
+			noevents	1
+		}
+
+//APPLY CHANGES button
+		//NewGame button left edge
+		windowDef NewGameResetCorner {
+			rect		416, 384, 32, 32
+			noevents	1
+	
+			//NewGame button left edge
+			windowDef NewGameResetCornerBG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//NewGame button left edge Glow
+			windowDef NewGameResetCornerG {
+				rect		0, 0, 32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//NewGame button middle
+		windowDef NewGameResetMiddle {
+			rect		448, 384, 64, 32
+			noevents	1
+	
+			//NewGame button middle
+			windowDef NewGameResetMiddleBG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//NewGame button middle Glow
+			windowDef NewGameResetMiddleG {
+				rect		0, 0, 64, 32
+				background	"gui/v_mainmenu/vcontent_btn_center"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+	
+		//NewGame button right edge
+		windowDef NewGameResetRCorner {
+			rect		512, 384, 32, 32
+			noevents	1
+	
+			//NewGame button right edge
+			windowDef NewGameResetRCornerBG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.45 ,0.55 ,0.7 ,0
+				noevents	1
+			}
+	
+			//NewGame button right edge Glow
+			windowDef NewGameResetRCornerG {
+				rect		0, 0, -32, 32
+				background	"gui/v_mainmenu/vcontent_btn_side"
+				matcolor	0.55 ,0.65 ,0.75 ,0
+				noevents	1
+			}
+		}
+
+		//Title bar
+		windowDef NGTitleBar {
+			rect		64, 310, 512, 1
+			backcolor	0.55, 0.65, 0.75, 0.35
+			noevents	1
+		}
+
+}
+
+
+//NEW GAME CONTAINER
+
+windowDef NewGameContainer {
+	rect		64, 288, 512, 144
+	visible 0
+
+	////LAUNCH
+	windowDef ResetNewGameBtnText {
+		rect		356, 102, 118, 24
+		text		"#str_3666042"
+		textscale	0.25
+		textalign	1
+		textaligny	3
+		forecolor	0.6, 1, 1, 1
+		float "exitanim" 0
+
+		onMouseEnter {
+			transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+			transition "NewGameResetCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "NewGameResetMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "NewGameResetRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "NewGameResetCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			transition "NewGameResetMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			transition "NewGameResetRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			resetTime "ToolTip1" "0" ;
+			set "ToolTip1::text" "#str_02399" ;
+			set "ToolTip2::text" "#str_02399" ;
+			set "exitanim" "1" ;
+		}
+
+		onMouseExit {
+			if ("exitanim" == 1) {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+				transition "NewGameResetCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "NewGameResetMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "NewGameResetRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "NewGameResetCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "NewGameResetMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "NewGameResetRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				resetTime "ToolTip2" "0" ;
+			set "exitanim" "0" ;
+			}
+		}
+		onAction {
+			resetTime "ToolTip2" "0" ;
+			set	"cmd"	"play guisounds_chirpconnect" ;
+
+			resetTime "AnimNewGameToMain" "0" ;
+
+			set "NewGameMenuParent::optionsSelected" "0" ;
+
+			transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+			transition "NewGameResetCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "NewGameResetMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "NewGameResetRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "NewGameResetCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+			transition "NewGameResetMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+			transition "NewGameResetRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;			
+
+			set "exitanim" "0" ;
+			set "desktop::selected" "0" ;
+			transition "NewGameBtnText::forecolor" "1 1 1 0.1" "1 1 1 0.4" "200" ;
+
+			resetTime "AnimNewGame" "0" ;
+		}
+	}
+
+//BUTTON TEXT
+
+        //"New Game"
+	windowDef NGBtnText0 {
+		rect		0, 0, 240, 16
+		text		"#str_02207"
+		textscale	0.35
+		font "fonts/micro" //"fonts/bank"
+		forecolor	1, 1, 1, .9 //.25
+	}
+
+        //"Difficulty"
+	windowDef NGBtnText1 {
+		rect		0, 28, 120, 16
+		text		"#str_3666044"
+		textscale	0.27
+		font "fonts/micro"
+		forecolor	0.6, 1, 1, 1
+	}
+
+        //Difficulty Choice
+	choiceDef NGBtnText2 {
+		rect		110, 35, 100, 10
+		choices		"#str_3666041"
+		values		"0;1;2;3"
+		cvar		"g_skill"
+                liveUpdate	1
+		choiceType	1
+//		font		"fonts/an"
+		font	        "fonts/micro"
+//		font		"fonts/bank"
+		textscale	0.22
+		textaligny	-4
+		forecolor	0.6, 0.8, 0.8, 1
+	}
+
+        //"Select Scene"
+	windowDef NGBtnText3 {
+		rect		0, 50, 180, 16
+		text		"#str_3666043"
+		textscale	0.27
+		font "fonts/micro"
+		forecolor	0.6, 1, 1, 1
+	}
+
+        //Scene Name
+	choiceDef NGBtnText4 {
+		rect		110, 57, 220, 10
+		choices		"#str_3666045"
+		values		"marscity1;mcunderground;marscity2;admin;alpha1;alpha2;alpha3;alpha4;enpro;commout;communications;recycling1;recycling2;monorail;delta1;delta2a;delta2b;delta3;delta4;hell;delta5;cpu1;cpuboss;site3;caverns1;caverns2;hellhole" //"#str_3666046"
+		gui		"gui_ngscene"
+                liveUpdate	1
+		choiceType	1
+		textscale	0.22
+		font	        "fonts/micro"
+		textaligny	-4
+		forecolor	0.6, 0.8, 0.8, 1
+
+	        onTime 0 {
+			if ("gui::gui_ngscene" == 0) {
+				set     "NGBtnText5::text" "#str_03468" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_mc1" ;
+		        } else if ( "gui::gui_ngscene" == 1 ) {
+				set     "NGBtnText5::text" "#str_03504" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_mcu" ;
+		        } else if ( "gui::gui_ngscene" == 2 ) {
+				set     "NGBtnText5::text" "#str_03468" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_mc2" ;
+		        } else if ( "gui::gui_ngscene" == 3 ) {
+				set     "NGBtnText5::text" "#str_02647" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_adm" ;
+		        } else if ( "gui::gui_ngscene" == 4 ) {
+				set     "NGBtnText5::text" "#str_03474" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_al1" ;
+		        } else if ( "gui::gui_ngscene" == 5 ) {
+				set     "NGBtnText5::text" "#str_03474" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_al2" ;
+		        } else if ( "gui::gui_ngscene" == 6 ) {
+				set     "NGBtnText5::text" "#str_03474" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_al3" ;
+		        } else if ( "gui::gui_ngscene" == 7 ) {
+				set     "NGBtnText5::text" "#str_03474" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_al4" ;
+		        } else if ( "gui::gui_ngscene" == 8 ) {
+				set     "NGBtnText5::text" "#str_03498" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_enp" ;
+		        } else if ( "gui::gui_ngscene" == 9 ) {
+				set     "NGBtnText5::text" "#str_03484" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_como" ;
+		        } else if ( "gui::gui_ngscene" == 10 ) {
+				set     "NGBtnText5::text" "#str_03482" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_com1" ;
+		        } else if ( "gui::gui_ngscene" == 11 ) {
+				set     "NGBtnText5::text" "#str_03505" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_rec1" ;
+		        } else if ( "gui::gui_ngscene" == 12 ) {
+				set     "NGBtnText5::text" "#str_03509" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_rec2" ;
+		        } else if ( "gui::gui_ngscene" == 13 ) {
+				set     "NGBtnText5::text" "#str_03505" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_mora" ;
+		        } else if ( "gui::gui_ngscene" == 14 ) {
+				set     "NGBtnText5::text" "#str_03493" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_del1" ;
+		        } else if ( "gui::gui_ngscene" == 15 ) {
+				set     "NGBtnText5::text" "#str_03493" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_del2a" ;
+		        } else if ( "gui::gui_ngscene" == 16 ) {
+				set     "NGBtnText5::text" "#str_03493" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_del2b" ;
+		        } else if ( "gui::gui_ngscene" == 17 ) {
+				set     "NGBtnText5::text" "#str_03493" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_del3" ;
+		        } else if ( "gui::gui_ngscene" == 18 ) {
+				set     "NGBtnText5::text" "#str_03493" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_del4" ;
+		        } else if ( "gui::gui_ngscene" == 19 ) {
+				set     "NGBtnText5::text" "#str_04698" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_hell" ;
+		        } else if ( "gui::gui_ngscene" == 20 ) {
+				set     "NGBtnText5::text" "#str_03493" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_del5" ;
+		        } else if ( "gui::gui_ngscene" == 21 ) {
+				set     "NGBtnText5::text" "#str_03485" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_cpu" ;
+		        } else if ( "gui::gui_ngscene" == 22 ) {
+				set     "NGBtnText5::text" "#str_03486" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_cpub" ;
+		        } else if ( "gui::gui_ngscene" == 23 ) {
+				set     "NGBtnText5::text" "#str_03511" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_sit" ;
+		        } else if ( "gui::gui_ngscene" == 24 ) {
+				set     "NGBtnText5::text" "#str_03479" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_cav1" ;
+		        } else if ( "gui::gui_ngscene" == 25 ) {
+				set     "NGBtnText5::text" "#str_03481" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_cav2" ;
+		        } else if ( "gui::gui_ngscene" == 26 ) {
+				set     "NGBtnText5::text" "#str_03501" ;
+				set     "SceneScreen::background" "gui/v_mainmenu/vmap_helo" ;
+		        }
+                }
+	        onTime 250 {
+	               resetTime "0" ;
+                }
+
+	}
+
+        //Scene Subtitle
+	windowDef NGBtnText5 {
+		rect		110, 60, 240, 14
+		text		"#str_03468"
+		textscale	0.20
+		font		"fonts/an"
+		textscale	0.20
+		textaligny	3
+		forecolor	0.6, 0.6, 0.6, 1
+	}
+
+        //Level sliders
+	windowDef NGmapslider1 {
+		rect		-3, 82, 18, 8
+		background	"gui/v_mainmenu/vmapslider1"
+		matcolor	0.55 ,0.65 ,0.75 ,1
+ 		noevents        1
+	}
+	windowDef NGmapslider2 {
+		rect		15, 82, 450, 8
+		background	"gui/v_mainmenu/vmapslider2"
+		matcolor	0.55 ,0.65 ,0.75 ,1
+                matscalex       25
+		noevents        1
+	}
+	windowDef NGmapslider3 {
+		rect		465, 82, -18, 8
+		background	"gui/v_mainmenu/vmapslider1"
+		matcolor	0.55 ,0.65 ,0.75 ,1
+		noevents        1
+	}
+
+	windowDef MapCurrentChoice {
+	       	rect		-3+("gui::gui_ngscene"*18), 82, 18, 8
+	        background	"gui/v_mainmenu/vmapslider_btn"
+	        matcolor	0.55 ,0.65 ,0.75 ,0.75
+        }
+
+        //"Play Custom"
+	windowDef NGBtnText6 {
+		rect		360, 28, 180, 16
+		text		"#str_3666047"
+		textscale	0.27
+		font "fonts/micro"
+		forecolor	0.6, 1, 1, 1
+	}
+
+	windowDef CustomBackground {
+		rect		360, 55, 144, 14
+
+		windowDef BckL {
+			rect		1, 0, 8, 14
+			background	"gui/mainmenu/select_edge"
+			matcolor	0, 0, 0, 1
+			noevents	1
+		}
+		windowDef BckM {
+			rect		9, 0, 127, 14
+			background	"gui/mainmenu/select_border"
+			matcolor	0, 0, 0, 1
+			noevents	1
+		}
+		windowDef BckR {
+			rect		136, 0, 8, 14
+			background	"gui/mainmenu/select_angle"
+			matcolor	0, 0, 0, 1
+			noevents	1
+		}
+	}
+
+	windowDef NGcustom_case {
+		rect		348, 57, 10, 10
+		background	"gui/v_mainmenu/vcase_off"
+		matcolor	0.55 ,0.65 ,0.75 ,.75
+                float           "casecheck" "0"
+ 
+                onActionrelease {
+			if ("NGcustom_case::casecheck" == 0) {
+		         set "NGcustom_case::casecheck" "1" ;
+		         set "NGcustom_case::background" "gui/v_mainmenu/vcase_on" ;
+                        } else {
+		         set "NGcustom_case::casecheck" "0" ;
+		         set "NGcustom_case::background" "gui/v_mainmenu/vcase_off" ;
+                        }
+                }
+	}
+
+	editDef NGcustomPrimary {
+		rect		362, 55, 140, 14
+		cvar		"si_map"
+//		cvar		"si_serverurl"
+		maxchars 	40
+		font		"fonts/bank"
+		textscale	0.23
+		textaligny	-4
+		forecolor	0.6, 0.8, 0.8, 1
+	}
+
+}
+

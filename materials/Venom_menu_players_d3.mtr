@@ -1,0 +1,608 @@
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+//
+//             D3 MARINES COLORS
+//
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+
+models/characters/marine/vmarine_default
+{
+	noSelfShadow
+	unsmoothedTangents
+	flesh
+	forceOverlays
+	clamp
+	collision
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/marine_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color1.tga
+                red     0.59
+                green   0.54
+                blue    0.37
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color2.tga
+                red     0.14
+                green   0.14
+                blue    0.14
+	}
+
+	bumpmap		  addnormals(models/characters/male_npc/marine/marine_local.tga, heightmap(models/characters/male_npc/marine/marine_h.tga, 10 ) )
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vhelmet_d3_default
+{
+	noSelfShadow
+	unsmoothedTangents
+	metal
+	collision
+	clamp
+	forceoverlays
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/head_d3_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color1.tga
+                red     0.59
+                green   0.54
+                blue    0.37
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color2.tga
+                red     0.14
+                green   0.14
+                blue    0.14
+	}
+
+	bumpmap			models/characters/sarge2/helmet_local.tga
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vmarine_red1
+{
+	noSelfShadow
+	unsmoothedTangents
+	flesh
+	forceOverlays
+	clamp
+	collision
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/marine_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color1.tga
+                red     0.75
+                green   0.0
+                blue    0.0
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color2.tga
+                red     0.05
+                green   0.0
+                blue    0.0
+	}
+
+	bumpmap		  addnormals(models/characters/male_npc/marine/marine_local.tga, heightmap(models/characters/male_npc/marine/marine_h.tga, 10 ) )
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vhelmet_d3_red1
+{
+	noSelfShadow
+	unsmoothedTangents
+	metal
+	collision
+	clamp
+	forceoverlays
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/head_d3_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color1.tga
+                red     0.75
+                green   0.0
+                blue    0.0
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color2.tga
+                red     0.05
+                green   0.0
+                blue    0.0
+	}
+
+	bumpmap			models/characters/sarge2/helmet_local.tga
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vmarine_blue1
+{
+	noSelfShadow
+	unsmoothedTangents
+	flesh
+	forceOverlays
+	clamp
+	collision
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/marine_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color1.tga
+                red     0.0
+                green   0.2
+                blue    0.75
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color2.tga
+                red     0.0
+                green   0.0
+                blue    0.05
+	}
+
+	bumpmap		  addnormals(models/characters/male_npc/marine/marine_local.tga, heightmap(models/characters/male_npc/marine/marine_h.tga, 10 ) )
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vhelmet_d3_blue1
+{
+	noSelfShadow
+	unsmoothedTangents
+	metal
+	collision
+	clamp
+	forceoverlays
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/head_d3_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color1.tga
+                red     0.0
+                green   0.2
+                blue    0.75
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color2.tga
+                red     0.0
+                green   0.0
+                blue    0.05
+	}
+
+	bumpmap			models/characters/sarge2/helmet_local.tga
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vmarine_yellow1
+{
+	noSelfShadow
+	unsmoothedTangents
+	flesh
+	forceOverlays
+	clamp
+	collision
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/marine_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color1.tga
+                red     0.75
+                green   0.75
+                blue    0.1
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color2.tga
+                red     0.14
+                green   0.14
+                blue    0.14
+	}
+
+	bumpmap		  addnormals(models/characters/male_npc/marine/marine_local.tga, heightmap(models/characters/male_npc/marine/marine_h.tga, 10 ) )
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vhelmet_d3_yellow1
+{
+	noSelfShadow
+	unsmoothedTangents
+	metal
+	collision
+	clamp
+	forceoverlays
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/head_d3_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color1.tga
+                red     0.75
+                green   0.75
+                blue    0.1
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color2.tga
+                red     0.14
+                green   0.14
+                blue    0.14
+	}
+
+	bumpmap			models/characters/sarge2/helmet_local.tga
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vmarine_green1
+{
+	noSelfShadow
+	unsmoothedTangents
+	flesh
+	forceOverlays
+	clamp
+	collision
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/marine_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color1.tga
+                red     0.1
+                green   0.5
+                blue    0.1
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/marine_color2.tga
+                red     0.0
+                green   0.03
+                blue    0.0
+	}
+
+	bumpmap		  addnormals(models/characters/male_npc/marine/marine_local.tga, heightmap(models/characters/male_npc/marine/marine_h.tga, 10 ) )
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/male_npc/marine/marine_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}
+
+models/characters/marine/vhelmet_d3_green1
+{
+	noSelfShadow
+	unsmoothedTangents
+	metal
+	collision
+	clamp
+	forceoverlays
+
+	{	// burning corpse effect
+		if	parm7			// only when dead
+		// make a burned away alpha test for the normal skin
+		blend	gl_zero, gl_one			// don't draw anything
+		
+		map models/monsters/spectre/dis2.tga	// replace this with a monster-specific texture
+		alphaTest 0.05 + 1.7 * (time - parm7)
+	}
+
+        diffusemap	  models/characters/menu_mplayer/head_d3_color0.tga
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color1.tga
+                red     0.1
+                green   0.5
+                blue    0.1
+	}
+
+	{
+		blend	diffusemap
+		
+		map     models/characters/menu_mplayer/head_d3_color2.tga
+                red     0.0
+                green   0.03
+                blue    0.0
+	}
+
+	bumpmap			models/characters/sarge2/helmet_local.tga
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+	{
+		blend	specularmap
+		
+		map     models/characters/menu_mplayer/head_d3_s.tga
+                red     1
+                green   1
+                blue    1
+	}
+
+}

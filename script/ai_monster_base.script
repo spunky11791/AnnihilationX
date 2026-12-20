@@ -1,0 +1,2507 @@
+//ai_monster_base.script
+#define ATTACK_DODGE_LEFT	1
+#define ATTACK_DODGE_RIGHT	2
+#define ATTACK_COMBAT_NODE	4
+#define ATTACK_MELEE		8
+#define ATTACK_LEAP			16
+#define ATTACK_MISSILE		32
+#define ATTACK_SPECIAL1		64
+#define ATTACK_SPECIAL2		128
+#define ATTACK_SPECIAL3		256
+#define ATTACK_SPECIAL4		512
+#define AI_NOT_ACTIVATED	0
+#define AI_CHASING_ENEMY	1
+#define AI_LOST				2
+#define AI_PATH_FOLLOWING	3
+#define AI_ATTACK_NODE		4
+// Pet
+#define FOLLOW_DIST			100 + getFloatKey("follow_dist")
+
+// resurrect effect constant, added by Mausus Atlas
+#define MONSTER_BASE_RESURRECT_DELAY			15.0	// Delay time for Monster_Demons !
+#define MONSTER_BASE_RESURRECT_CHANCE			0.10	//0.15 Resurrect chance for Monster_Demons !
+#define MONSTER_BASE_HEALTH_CHANCE				0.10	// Random health chance !
+#define MONSTER_BASE_RESURRECT_HEALTH_CHANCE	0.05	// Random health chance !
+#define MONSTER_BASE_DODGE_RANGE				640		// Attack Dodge Range !
+
+object monster_base : ai {
+	// common state variables
+	float		run_distance;			// distance to trigger running when chasing enemy
+	float		walk_turn;				// max turn amount allowed when running
+	boolean		run;
+	boolean		ambush;
+	boolean		ignoreEnemies;			// used to disable enemy checks during attack_path
+	boolean		stay_on_attackpath;		// used to disable enemy checks during attack_path
+	boolean		idle_sight_fov;
+	float		customBlendOut;
+	entity		current_path;
+	entity		next_path;
+	boolean		resurrect;
+	boolean		ignore_lostcombat;
+	boolean		blocked;
+	boolean		ignore_sight;
+	boolean		can_run;				// dfm added
+	boolean		can_jump;				// dfm added
+	boolean		canleap;				// dfm added
+	string		g_strSkill;				// dfm added
+
+	// common animation functions
+	void		Torso_CustomCycle();
+	void		Torso_CustomAnim();
+	void		Torso_Sight();
+	void		Torso_Death();
+	void		Legs_Idle();
+	void		Legs_Death();
+
+	// attack checks
+	// these functions are meant to be implemented by subclasses.
+	// by default, they do nothing.
+	float		check_attacks();
+	void		do_attack( float attack_flags );
+	boolean		checkTurretAttack();				// tests if monster can still do a turret attack from current location
+
+	// common functions
+	void		init();
+	void		state_Begin();
+	void		monster_begin();
+	void		archvile_minion();
+	boolean		can_resurrect();
+	void		monster_resurrect( entity enemy );
+	void		wait_for_enemy();
+	void		state_Killed();
+	void		state_Dead();
+	void		wake_on_enemy();
+	void		wake_on_trigger();
+	void		walk_on_trigger();
+	void		wake_on_attackcone();
+	void		sight_enemy();
+	void		enemy_dead();
+	void		state_Combat();
+	void		state_LostCombat();
+	void		state_Spawner();
+	void		monster_base_lost_combat();
+	boolean		check_blocked();
+	boolean		combat_chase();
+	void		combat_turret_node( entity node );
+	void		combat_attack_cone( entity node );
+	void		combat_ainode( entity node );
+	void		combat_lost();
+	void		combat_wander();
+	void		playCustomCycle( string animname, float blendTime );
+	void		playCustomAnim( string animname, float blendIn, float blendOut );
+	void		checkNodeAnim( entity node, string prefix, string anim );
+	void		trigger_wakeup_targets();
+	boolean		checkForEnemy( float use_fov );
+	void 		state_FollowAlternatePath();
+	void 		follow_alternate_path1();
+	void 		follow_alternate_path2();
+	void 		follow_alternate_path3();
+	void		destroy();		// dfm
+	boolean		projectileHitPlayer();		// added by DFM
+
+	// path following
+	void 		idle_followPathEntities( entity pathnode );
+	void 		path_corner();
+	void 		path_anim();
+	void 		path_cycleanim();
+	void 		path_turn();
+	void 		path_wait();
+	void 		path_waitfortrigger();
+	void 		path_hide();
+	void 		path_show();
+	void		path_attack();
+
+	// Pet Mod
+	//boolean		isArchVile;
+//	float		petKills;
+	boolean		attack_monsters;
+	entity		leader; 		// Usually $player1
+	boolean		minion;			// Is a Pet?
+	boolean		follow_leader; 	// following? (leading...)
+	string 		lamp;
+	string 		PetName;
+	vector 		destination;
+	boolean	 	debug;
+	// RPG Pet
+	float		experience;
+	float		nextExpLvlUp;
+	float		level;
+	boolean		rpg;
+	//float		nextRegen;
+	// Archvile Respawn
+	boolean 	autoRespawn;
+	float		maxRespawn;
+	monster_base archMaster;
+
+	// Functions
+	void		debugMe();
+	void		follow_player();
+	void		check_leader();
+	void		initLamp();
+	void		initMinion();
+	string		getInfo();
+	boolean		getOutOfWay();
+	string		getPetName();
+	void		rpgCycle();
+	boolean		PrimaryAction(string args, boolean command);
+	boolean		SecondaryAction(string args, boolean command);
+	string		customInfo;
+	string		selectText;
+};
+void monster_base::Torso_CustomCycle() {
+	eachFrame {
+		;
+	}
+}
+void monster_base::Torso_CustomAnim() {
+	while( !animDone( ANIMCHANNEL_TORSO, customBlendOut ) ) {
+		waitFrame();
+	}
+
+	finishAction( "customAnim" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", customBlendOut );
+}
+
+void monster_base::Torso_Sight() {
+	string animname;
+	float blendFrames;
+
+	if ( !getIntKey( "walk_on_sight" ) ) {
+		overrideAnim( ANIMCHANNEL_LEGS );
+	}
+
+	animname = self.getKey( "on_activate" );
+	if ( self.getKey( "on_activate_blend" ) ) {
+		blendFrames = self.getIntKey( "on_activate_blend" );
+	} else {
+		blendFrames = 4;
+	}
+
+	if ( animname != "" ) {
+		if ( hasAnim( ANIMCHANNEL_TORSO, animname ) ) {
+			playAnim( ANIMCHANNEL_TORSO, animname );
+
+			while( !animDone( ANIMCHANNEL_TORSO, blendFrames ) ) {
+				kickObstacles( getObstacle(), 50 );	// dfm
+				waitFrame();
+			}
+		}
+	}
+
+	finishAction( "sight" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", blendFrames );
+}
+
+void monster_base::Torso_Death() {
+	// PET
+	//if(minion){
+	lamp = getKey( "lamp" );	// Lamp\Attachment initialization
+	if(lamp != "" && (sys.getcvar("pet_noLights")=="0")) {
+		float i;string num = "";
+		for(i=2;getKey("lamp"+num)!="";i++){
+			entity rem = sys.getEntity(getKey("lamp"+num));
+			rem.remove();
+			num=i;
+		}
+		setName("DEAD_"+getName()); // still need this?
+		if(autoRespawn && !archMaster.AI_DEAD){
+			sys.wait(3);
+			archMaster.PrimaryAction(getName(), true);
+		}
+	}
+	//}
+	finishAction( "dead" );
+}
+
+void monster_base::Legs_Idle(){}
+void monster_base::Legs_Death(){}
+
+// AI
+/*
+=====================
+monster_base::init
+=====================
+*/
+void monster_base::init() {
+	float health;		// dfm
+
+	ignoreEnemies		= false;
+	run_distance		= 0;
+	walk_turn			= 360;
+	ambush				= getIntKey( "ambush" );
+	ignore_lostcombat	= getIntKey( "ignore_lostcombat" );
+	stay_on_attackpath	= getIntKey( "stay_on_attackpath" );
+	idle_sight_fov		= true;
+	run					= false;
+	can_run				= hasAnim( ANIMCHANNEL_LEGS, "run" );
+	can_jump			= hasAnim( ANIMCHANNEL_TORSO, "jump_start" );
+	if ( !can_jump ) { can_jump = hasAnim( ANIMCHANNEL_TORSO, "berzerk_leap_start" ); }
+	//if ( sys.strLeft( getKey("classname"), 18 ) == "monster_hunter_ber" ) { can_jump = true; }
+	canleap				= false;		// Now can't Jump forward !!!
+	g_strSkill			= sys.getcvar( "g_skill" );		// dfm
+
+	//_D3XP: Allow AI to be invulnerable always
+	float nodamage;
+	nodamage = getIntKey("no_damage");
+	if( nodamage ) {
+		ignoreDamage();
+	} else { 						// dfm
+		allowDamage();				// dfm
+	}
+
+	if ( sys.strLeft( getKey("classname"), 12 ) == "monster_boss" || sys.strLeft( getKey("classname"), 13 ) == "monster_demon" || sys.strLeft( getKey("classname"), 14 ) == "monster_hunter" || sys.strLeft( getKey("classname"), 16 ) == "monster_shambler" ) {
+		if ( sys.strLeft( getKey("classname"), 19 ) != "monster_demon_trite" && sys.strRight( getKey("classname"), 4 ) != "tick" && sys.strRight( getKey("classname"), 6 ) != "cherub") {
+			health = getFloatKey( "health" );
+			if ( sys.random( 1 ) < MONSTER_BASE_HEALTH_CHANCE ) { 				// al neixer tenen més provabilitats d'incrementar el health !
+				health = health + sys.random( 125 );		// dfm
+			}		// dfm
+			if ( health < 50 ) { health = 50 + sys.random( 50 ); }
+			setHealth( health );
+		}			// dfm
+	}
+
+	/********** Pet CODE ***********/
+    float team = getFloatKey("team");
+	if (team != 1)attack_monsters = true;
+	// Pet Mod
+	float maptime = sys.getTime();
+    boolean mapMonster = getIntKey("cinematic");
+	if(mapMonster){
+		sys.warning("Tried to add a PET that was a not a valid Pet"+
+		"\n Name: "+getName()+" Location: "+getWorldOrigin() + " Time: "+maptime);
+	}
+
+	lamp = getKey( "lamp" );	// Lamp\Attachment initialization
+	if(lamp != "" && (sys.getcvar("pet_noLights")=="0"))initLamp();
+
+    //if ((team == 0 && !mapMonster) && maptime > 0.9)initMinion();
+    if (team == 0 && !mapMonster)initMinion();
+
+	// *** pbmax CODE START ***
+	// register imps and all zombies with player
+	if (sys.strLeft(self.getKey("classname"), 9) == "monster_z" || sys.strLeft(self.getKey("classname"), 14) == "idAI_monster_z" || sys.strLeft(self.getKey("classname"), 3) == "pet" || sys.strLeft(self.getKey("classname"), 8) == "idAI_pet") {
+		float entry_number = $player1.getFloatKey("entry_number") + 1;
+		$player1.setKey("monster_list" + entry_number, self.getName());
+		sys.println("monster: " + self.getName() + " added to list at #" + entry_number);
+		$player1.setKey("entry_number", entry_number);
+	}										//pbmax CODE END
+	//self.setKey( "bindConstraint name1", "fixed chest waist" );			//pbmax test (binding monster to hk hand)
+
+	// soulfoot bfg vortex: this bit was copied strait from MWoody's plasmaradar
+	//float nextMonster = $player1.getFloatKey("monsterNum") + 1;
+	//$player1.setKey("monsterList" + nextMonster, getName());
+	//sys.println("Monster Radar: " + getName() + " added to list at #" + nextMonster);
+	//$player1.setKey("monsterNum", nextMonster);
+}
+
+void monster_base::state_Begin(){}
+void monster_base::do_attack( float attack_flags ){}
+float monster_base::check_attacks(){return 0;}
+
+void monster_base::playCustomCycle( string animname, float blendTime ) {
+	animState( ANIMCHANNEL_TORSO, "Torso_CustomCycle", blendTime );
+	overrideAnim( ANIMCHANNEL_LEGS );
+	playCycle( ANIMCHANNEL_TORSO, animname );
+}
+void monster_base::playCustomAnim( string animname, float blendIn, float blendOut ) {
+	customBlendOut = blendOut;
+	animState( ANIMCHANNEL_TORSO, "Torso_CustomAnim", blendIn );
+	overrideAnim( ANIMCHANNEL_LEGS );
+	playAnim( ANIMCHANNEL_TORSO, animname );
+}
+void monster_base::trigger_wakeup_targets() {
+	string key;
+	string name;
+	entity ent;
+
+	key = getNextKey( "wakeup_target", "" );
+	while( key != "" ) {
+		name = getKey( key );
+		ent = sys.getEntity( name );
+		if ( !ent ) {
+			sys.warning( "Unknown wakeup_target '" + name + "' on entity '" + getName() + "'" );
+		} else {
+			sys.trigger( ent );
+		}
+		key = getNextKey( "wakeup_target", key );
+	}
+}
+boolean monster_base::checkForEnemy( float use_fov ) {
+    entity enemy;
+	vector size;
+	float dist;
+
+	// Check if it follows (the player) [PET]
+	if ( minion ) {
+		enemy = closestReachableEnemyOfEntity( leader );
+		if(!enemy){
+			enemy = leader.closestEnemyToPoint(getOrigin());
+			if(!enemy){
+				//enemy = findEnemyAI(true);
+				enemy = findEnemyAI(false);
+				if ( !enemy ) {
+					return false;
+				}
+			}
+		}
+		setEnemy( enemy );
+		if(enemy){
+			setTalkState(TALK_NEVER);
+			leader.setKey("enemy",enemy.getName());
+			return true;
+		}
+	}
+	// Other Stuff (Monster Attacks
+	if(attack_monsters && !minion){
+		enemy = findEnemyAI( false );
+		if ( !enemy ) {
+			if ( !attack_monsters ) {
+				return false;
+			}
+		enemy = findEnemyAI( false );
+			if ( !enemy ) {
+				return false;
+			}
+		}
+	} else {	//do other regular monster stuff
+			if ( sys.influenceActive() ) {
+			return false;
+			}
+			if ( AI_PAIN ) {
+				// get out of ambush mode when shot
+				ambush = false;
+			}
+			if ( ignoreEnemies ) {
+				// while we're following paths, we only respond to enemies on pain, or when close enough to them
+				if ( stay_on_attackpath ) {
+					// don't exit attack_path when close to enemy
+					return false;
+				}
+				enemy = getEnemy();
+				if ( !enemy ) {
+					enemy = findEnemyAI( false );
+					//havent found enemy AI so look for enemy players now
+					if ( !enemy ) {
+						enemy = findEnemy( use_fov );
+					}	//DFM
+				}
+				if ( !enemy ) {
+					return false;
+				}
+				size = getSize();
+				dist = ( size_x * 1.414 ) + 16;  // diagonal distance plus 16 units
+				if ( enemyRange() > dist ) {
+					return false;
+				}
+			} else {
+				if ( getEnemy() ) {
+					// we were probably triggered (which sets our enemy)
+					return true;
+				}
+				if ( !ignore_sight ) {
+					enemy = findEnemyAI( use_fov );
+					if(!enemy){
+						enemy = findEnemyAI( use_fov ); //PET: Added to make normal enemies attack pets
+					}
+				}
+				if ( !enemy ) {
+					if ( ambush ) {
+						return false;
+					   }
+					enemy = heardSound( true );
+					if ( !enemy ) {
+						return false;
+					}
+				}
+			}
+	}
+    ignoreEnemies = false;
+    // once we've woken up, get out of ambush mode
+    ambush = false;
+    // don't use the fov for sight anymore
+    idle_sight_fov = false;
+    setEnemy( enemy );
+    if(enemy){
+		return true;
+    }
+}
+void monster_base::state_Spawner() {
+    entity  ent;
+    float   triggerCount;
+    float   maxSpawn;
+    float   i;
+    string  name;
+    maxSpawn = getIntKey( "spawner" );
+    name = getName();
+    hide();
+    triggerCount = 0;
+    AI_ACTIVATED = false;
+    while( 1 ) {
+        if ( AI_ACTIVATED ) {
+            triggerCount++;
+            AI_ACTIVATED = false;
+        }
+        if ( triggerCount ) {
+            if ( canBecomeSolid() ) {
+                for( i = 0; i < maxSpawn; i++ ) {
+                    ent = sys.getEntity( name + i );
+                    if ( !ent ) {
+                        break;
+                    }
+                }
+                if ( i < maxSpawn ) {
+                    triggerCount--;
+                    sys.copySpawnArgs( self );
+                    sys.setSpawnArg( "spawner", "0" );
+                    sys.setSpawnArg( "name", name + i );
+                    if ( getKey( "spawn_target" ) != "" ) {
+                        sys.setSpawnArg( "target", getKey( "spawn_target" ) );
+                    }
+                    ent = sys.spawn( getKey( "classname" ) );
+                    sys.trigger( ent );
+                }
+            }
+        }
+        waitFrame();
+    }
+}
+void monster_base::monster_begin() {
+	float	teleportType;
+	string	triggerAnim;
+	float	waittime;
+	boolean start_active;
+	entity  path;
+	float	movetype;
+	entity	enemy;
+
+	run	= false;
+	ignore_sight = getIntKey( "no_sight" );
+
+	if ( !getIntKey( "ignore_flashlight" ) ) {
+		// allow waking up from the flashlight
+		wakeOnFlashlight( true );
+	}
+
+	start_active = false;
+
+	if ( resurrect ) { 		// si es resucitat te que despertarse per qualsevol cosa !
+		setNeverDormant( true );	// added by DFM
+		wakeOnFlashlight( true );
+		ignoreEnemies = false;		// added by DFM
+		ignore_sight = false;		// added by DFM
+		setAnimPrefix( "" );		// added by DFM
+		triggerAnim = "";
+		teleportType = 4;
+		AI_ACTIVATED = true;
+		start_active = true;
+	} else {
+		teleportType = getIntKey( "teleport" );
+		triggerAnim = getKey( "trigger_anim" );
+	}
+
+	if ( getIntKey( "spawner" ) ) {
+		setState( "state_Spawner" );
+	}
+
+	if ( triggerAnim != "" && !resurrect ) {
+		//
+		// hide until triggered and then play a special animation
+		//
+		checkAnim( ANIMCHANNEL_TORSO, triggerAnim );
+		hide();
+		waitUntil( AI_ACTIVATED );
+		waitUntil( canBecomeSolid() );
+
+		// don't go dormant during trigger_anim anims since they
+		// may end up floating in air during no gravity anims.
+		setNeverDormant( true );
+
+		show();
+		trigger_wakeup_targets();
+		playCustomAnim( triggerAnim, 0, 4 );
+		waitAction( "customAnim" );
+		setNeverDormant( getFloatKey( "neverdormant" ) );
+		locateEnemy();
+		start_active = true;
+	} else if ( teleportType > 0 ) {
+		//
+		// teleport in when triggered
+		//
+		hide();
+		waitUntil( AI_ACTIVATED );
+		waitUntil( canBecomeSolid() );
+		becomeSolid();
+		movetype = getMoveType();
+		if(!minion)		// PET
+			setMoveType( MOVETYPE_STATIC );
+
+		// don't go dormant during teleport anims since they
+		// may end up floating in air during no gravity anims.
+		setNeverDormant( true );
+
+		trigger_wakeup_targets();
+
+		if ( resurrect ) {
+			if ( (sys.strLeft(getKey("classname"),14) == "monster_zombie") && (sys.strLeft(getKey("classname"),23) != "monster_zombie_commando" && getKey("classname") != "monster_zombie_bernie" && getKey("classname") != "monster_zombie_boney" && getKey("classname") != "monster_zombie_morgue" && getKey("classname") != "monster_zombie_sawyer" && getKey("classname") != "monster_zombie_chainsaw") ) {
+				//if ( getKey("classname") != "monster_zombie_maint" || getKey("classname") != "monster_zombie_maint2" || getKey("classname") != "monster_zombie_maint_fast" || getKey("classname") != "monster_zombie_maint_xray" || getKey("classname") != "monster_zombie_maint_fast_xray" ) {
+				if ( (getKey("classname") != "monster_zombie_maint") || (sys.strLeft(getKey("classname"),21) != "monster_zombie_maint2" || sys.strLeft(getKey("classname"),25) != "monster_zombie_maint_fast" || sys.strLeft(getKey("classname"),25) != "monster_zombie_maint_xray" || sys.strLeft(getKey("classname"),30) != "monster_zombie_maint_fast_xray") ) {
+					teleportType = 0;
+				}
+			}
+		}		// dfm
+
+		if ( teleportType == 1 ) {
+			ignoreDamage();		//dfm
+			startFx( getKey( "fx_teleport1" ) );
+			wait( 1.6 );
+		} else if ( teleportType == 2 ) {
+			ignoreDamage();		//dfm
+			startFx( getKey( "fx_teleport2" ) );
+			wait( 2.6 );
+		} else if ( teleportType == 3 ) {
+			ignoreDamage();		//dfm
+			startFx( getKey( "fx_teleport3" ) );
+			wait( 3.6 );
+		} else if ( teleportType > 3 ) {
+			ignoreDamage();		//dfm
+			startFx( getKey( "fx_teleport" ) );
+			wait( 0.6 );
+		}
+		show();
+
+		if(!minion){ //PET
+			playCustomAnim( "teleport", 0, 4 );
+			waitAction( "customAnim" );
+		}else{
+			follow_leader = true;
+		}
+
+		setNeverDormant( getFloatKey( "neverdormant" ) );
+		locateEnemy();
+		setMoveType( movetype );
+		start_active = true;
+		if(minion){
+			getOutOfWay();
+		}
+	} else if ( getIntKey( "hide" ) ) {
+		//
+		// hide until triggered
+		//
+		hide();
+		waitUntil( AI_ACTIVATED );
+		if ( ( getIntKey( "hide" ) == 1 ) || ambush ) {
+			AI_ACTIVATED = false;
+			clearEnemy();
+		}
+		waitUntil( canBecomeSolid() );
+		show();
+	}
+
+	waittime = getFloatKey( "wait" );
+	if ( waittime > 0 ) {
+		sys.wait( waittime );
+	}
+
+	enemy = getEntityKey( "enemy" );
+	if ( enemy ) {
+		setEnemy( enemy );
+	}
+
+	if ( !start_active ) {
+		if ( getIntKey( "wake_on_attackcone" ) ) {
+			wake_on_attackcone();
+		} else if ( getIntKey( "walk_on_trigger" ) ) {
+			walk_on_trigger();
+		} else if ( getIntKey( "trigger" ) ) {
+			wake_on_trigger();
+		} else {
+			wake_on_enemy();
+		}
+	} else if ( getIntKey( "attack_path" ) ) {
+		// follow a path and fight player at end
+		path = randomPath();
+		if ( path ) {
+			run = true;
+			ignoreEnemies = true;
+			idle_followPathEntities( path );
+			ignoreEnemies = false;
+		}
+	}
+	// allow him to see after he's woken up
+	ignore_sight = false;
+
+	// ignore the flashlight from now on
+	wakeOnFlashlight( false );
+
+	allowDamage();		//dfm
+}
+
+void monster_base::archvile_minion() {
+	hide();
+	resurrect = true;
+	AI_DEAD = true;
+}
+
+boolean monster_base::can_resurrect() {
+	if ( !AI_DEAD ) {
+		return false;
+	}
+
+	if ( !isHidden() ) {
+		return false;
+	}
+
+    if ( !canBecomeSolid() ) {
+		return false;
+	}
+
+	return true;
+}
+
+/* void monster_base::state_Resurrect() {
+	float health;
+	vector ang;
+
+	AI_DEAD = false;
+
+	stopMove();
+	hide();
+	stopRagdoll();
+	restorePosition();
+
+	waitUntil( canBecomeSolid() );
+
+	health = getFloatKey( "health" );
+	setHealth( health );
+
+	ang_y = getFloatKey( "angle" );
+	setAngles( ang );
+	turnTo( ang_y );
+
+	clearBurn();
+	allowDamage();
+
+	setState( "state_Begin" );
+}
+void monster_base::monster_resurrect( entity enemy ) {
+	// mark them as not dead so we don't get resurrected twice this frame
+	AI_DEAD = false;
+	if ( enemy ) {
+		setEnemy( enemy );
+	} else {
+		setEnemy( $player1 );
+	}
+	setState( "state_Resurrect" );
+}
+void monster_base::wait_for_enemy() {
+	// prevent an infinite loop when in notarget
+	AI_PAIN = false;
+	stopMove();
+	while( !AI_PAIN && !getEnemy() ) {
+		if ( checkForEnemy( idle_sight_fov ) ) {
+			break;
+		}
+		if(minion){
+			check_leader();
+		}
+		waitFrame();
+	}
+}
+void monster_base::state_Killed() {
+	stopMove();
+	animState( ANIMCHANNEL_TORSO, "Torso_Death", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Death", 0 );
+	waitAction( "dead" );
+	setState( "state_Dead" );
+} */
+
+/* void monster_base::state_Dead() {
+	// PET
+	float globalBurn = sys.strToFloat(sys.getcvar("pet_globalBurnDelay"));
+
+	float burnDelay = (getFloatKey( "burnaway" ) + globalBurn);
+	if ( burnDelay != 0 ) {
+		preBurn();
+		sys.wait( burnDelay );
+		burn();
+		startSound( "snd_burn", SND_CHANNEL_BODY, false );
+	}
+
+	sys.wait( 3 );
+
+	if ( resurrect ) {
+		hide();
+		stopRagdoll();
+		restorePosition();
+
+		// wait until we're resurrected
+		waitUntil( 0 );
+	}
+	remove();
+} */
+
+/*
+=====================
+monster_base::state_Resurrect
+=====================
+*/
+void monster_base::state_Resurrect() {
+	monster_base monster;
+	float health;
+	vector ang;
+
+	AI_DEAD = false;
+
+	stopMove();
+	//hide();
+	stopRagdoll();
+	//restorePosition();
+
+	//sys.println("Monster Resurrect ");		// dfm
+	waitUntil( canBecomeSolid() || AI_ONGROUND );
+
+	if ( sys.strLeft( getKey("classname"), 12 ) == "monster_boss" || sys.strLeft( getKey("classname"), 13 ) == "monster_demon" || sys.strLeft( getKey("classname"), 14 ) == "monster_hunter" || sys.strLeft( getKey("classname"), 16 ) == "monster_shambler" ) {
+		if ( sys.strLeft( getKey("classname"), 19 ) != "monster_demon_trite" && sys.strRight( getKey("classname"), 4 ) != "tick" && sys.strRight( getKey("classname"), 6 ) != "cherub") {
+			health = getFloatKey( "health" );
+			if ( sys.random( 1 ) < (MONSTER_BASE_RESURRECT_HEALTH_CHANCE) ) { 				// al resucitar tenen menys provabilitats d'incrementar el health !
+				health = health + sys.random( 250 );			// dfm
+			} else {
+				health = health - sys.random( 125 );			// dfm
+			}		// dfm
+			if ( health < 50 ) { health = 50 + sys.random( 50 ); }
+			setHealth( health );
+		}			// dfm
+	}
+
+	ang_y = getFloatKey( "angle" );
+	setAngles( ang );
+	turnTo( ang_y );
+
+	clearBurn();
+	allowDamage();
+
+	monster = sys.spawn(getKey("classname"));
+	if ( monster ) {
+		string monsterskin = getKey( "skin" );		// dfm
+		if ( monsterskin != "" ) { monster.setSkin( monsterskin ); }	// dfm
+
+		monster.setWorldOrigin(getWorldOrigin());
+		monster.setEnemy( getEnemy() );
+		monster.locateEnemy();
+		monster.faceEnemy();
+		monster.turnToEntity( getEnemy() );
+		monster.moveToEnemy();
+		if ( !getEnemy() ) {
+			monster.moveToCover();
+			if ( AI_ENEMY_VISIBLE ) {
+				faceEnemy();
+			} else if ( AI_MOVE_DONE ) {
+				// turn around to face the way we came
+				//float yaw = getCurrentYaw();
+				turnTo( getCurrentYaw() + 180 );
+			}	//dfm
+		}
+
+		AI_ACTIVATED = true;
+		setNeverDormant( true ); 	// TinMan: Never go sleepy byes if away from player.
+		monster.resurrect = true;	// es necessari !!!
+		//resurrect = true;			// es necessari !!!
+		remove();					// dfm - don`t touch this line !!!
+
+		setState( "state_Begin" );				//KFC ready to go
+		wait( 1.5 );
+		setState( "state_Combat" );
+		wait ( 2.0 );
+		setState( "state_LostCombat" );			//KFC now whered that pesky marine go
+	}
+}
+
+/*
+=====================
+monster_base::monster_resurrect
+=====================
+*/
+void monster_base::monster_resurrect( entity enemy ) {
+	// mark them as not dead so we don't get resurrected twice this frame
+	AI_DEAD = false;
+	if ( enemy ) {
+		setEnemy( enemy );
+	} else {
+		enemy = getEnemy();
+		if ( enemy ) {
+			setEnemy( enemy );
+		} else {
+			setEnemy( $player1 );
+		}
+	}
+	setState( "state_Resurrect" );
+}
+
+/*
+=====================
+monster_base::wait_for_enemy
+=====================
+*/
+void monster_base::wait_for_enemy() {
+	// prevent an infinite loop when in notarget
+	AI_PAIN = false;
+
+	stopMove();
+
+	while( !getEnemy() && !AI_PAIN ) {
+		if ( checkForEnemy( idle_sight_fov ) ) {
+			break;
+		}
+		if(minion){
+			check_leader();
+		}
+		waitFrame();
+	}
+}
+
+/*
+=====================
+monster_base::destroy
+=====================
+*/
+void monster_base::destroy() {
+	run = false;			// dfm
+	//canleap = false;		// dfm
+	clearEnemy();			// dfm
+
+	//flashlight_off();
+
+	//if (light) {
+	//	light.remove();
+	//}
+}
+
+/*
+=====================
+monster_base::state_Killed
+=====================
+*/
+void monster_base::state_Killed() {
+	destroy();				// dfm
+	//run = false;			// dfm
+	//canleap = false;		// dfm
+	//clearEnemy();			// dfm
+
+	stopMove();
+	animState( ANIMCHANNEL_TORSO, "Torso_Death", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Death", 0 );
+	//if ( getHead() ) {
+	//	animState( ANIMCHANNEL_HEAD, "Head_Dead", 0 );
+	//}
+
+	//AI_DEAD = true;				// KFC
+	waitAction( "dead" );
+	setState( "state_Dead" );
+}
+
+/*
+=====================
+monster_base::state_Dead
+=====================
+*/
+void monster_base::state_Dead() {
+	float randomgetuptime;						// KFC random getuptime
+	float resurrect_chance;
+	// PET
+	float globalBurn = sys.strToFloat(sys.getcvar("pet_globalBurnDelay"));
+
+	float burnDelay = (getFloatKey( "burnaway" ) + globalBurn);
+
+	if ( $player1.getKey(self.getName()) != "" ) {						//pbmax CODE START	//if imp has barrel when killed, unbind barrel from hand
+		entity toss_moveable = sys.getEntity($player1.getKey(self.getName()));
+		toss_moveable.unbind();
+		$player1.setKey(self.getName(), "");
+	}											//pbmax CODE END
+
+	run = false;						// dfm
+	//canleap = false;					// dfm
+
+	if ( sys.strLeft( getKey("classname"), 3 ) == "pet" || sys.strLeft( getKey("classname"), 12 ) == "monster_boss" || sys.strLeft( getKey("classname"), 13 ) == "monster_demon" || sys.strLeft( getKey("classname"), 11 ) == "monster_fly" || sys.strLeft( getKey("classname"), 14 ) == "monster_hunter" || sys.strLeft( getKey("classname"), 16 ) == "monster_shambler" ) {
+		if ( sys.strLeft( getKey("classname"), 12 ) == "monster_boss" || sys.strLeft( getKey("classname"), 14 ) == "monster_hunter" || sys.strLeft( getKey("classname"), 16 ) == "monster_shambler" ) {
+			resurrect_chance = 0.010;		// si son Flying_forgottens o Lostsouls tenen menys chance !
+		} else if ( sys.strLeft( getKey("classname"), 11 ) == "monster_fly" ) {
+			resurrect_chance = 0.015;		// si son Flying_forgottens o Lostsouls tenen menys chance !
+		} else if ( sys.strLeft( getKey("classname"), 19 ) == "monster_demon_trite" || sys.strLeft( getKey("classname"), 18 ) == "monster_demon_tick" ) {
+			resurrect_chance = 0.020;		// si son Trites o Ticks tenen menys chance !
+		} else if ( sys.strLeft( getKey("classname"), 20 ) == "monster_demon_cherub" ) {
+			resurrect_chance = 0.025;		// si son Cherubs tenen menys chance !
+		} else {
+			if( g_strSkill == "0" ) {
+				resurrect_chance = 0.025;
+			} else if( g_strSkill == "1" ) {
+				resurrect_chance = 0.05;
+			} else if( g_strSkill == "2" ) {
+				resurrect_chance = MONSTER_BASE_RESURRECT_CHANCE;
+			} else {
+				resurrect_chance = 0.15;		// Are you crazy ???
+			}
+		}
+  	} else {
+		resurrect_chance = 0.005;		// si no son els anteriors monstres quasi segur que NO resuciten !!!
+	}
+
+	//AI_ACTIVATED = false;	// dfm
+	if ( sys.random( 1 ) < resurrect_chance ) {	// KFC chance for getting up again
+		randomgetuptime = 5 + sys.random( 5 ) + sys.random(MONSTER_BASE_RESURRECT_DELAY);
+		sys.wait(randomgetuptime);				// wait a little until resurrection !
+		monster_resurrect( $player1 );			// Double enemy resurrect !!!
+	} else {
+		sys.wait( 5 );
+	}
+
+	//burnDelay = getFloatKey( "burnaway" );
+	//if ( burnDelay < 0.5 ) {
+	//	burnDelay = 0.5;
+	//}
+
+	if ( sys.strLeft( getKey("classname"), 12 ) == "monster_boss" || sys.strLeft( getKey("classname"), 13 ) == "monster_demon" || sys.strLeft( getKey("classname"), 11 ) == "monster_fly" || sys.strLeft( getKey("classname"), 14 ) == "monster_hunter" || sys.strLeft( getKey("classname"), 16 ) == "monster_shambler" ) {
+		if ( burnDelay != 0 ) {
+			preBurn();
+			sys.wait( burnDelay );	// 0.5
+			burn();
+			startSound( "snd_burn", SND_CHANNEL_BODY, false );
+		}
+
+		sys.wait( 3 );			// 3
+
+		//if ( resurrect ) {
+		//	hide();
+		//	stopRagdoll();
+			//restorePosition();			// commented out by Dafama
+
+		//	wait until we're resurrected
+		//	waitUntil( 0 );
+		//}
+
+		remove();
+	}
+	stopThinking();
+}
+
+void monster_base::sight_enemy() {
+	string animname;
+
+	faceEnemy();
+	animname = self.getKey( "on_activate" );
+	if ( animname != "" ) {
+		// don't go dormant during on_activate anims since they
+		// may end up floating in air during no gravity anims.
+		setNeverDormant( true );
+		if ( getIntKey( "walk_on_sight" ) ) {
+			moveToEnemy();
+		}
+		animState( ANIMCHANNEL_TORSO, "Torso_Sight", 4 );
+		waitAction( "sight" );
+		setNeverDormant( getFloatKey( "neverdormant" ) );
+	}
+}
+void monster_base::enemy_dead() {
+	AI_ENEMY_DEAD = false;
+	checkForEnemy( false );
+	if ( !getEnemy() ) {
+		waitFrame();  // avoid infinite loops
+		if ( sys.random(1) < .25 ) { setState( "state_Idle" ); }
+	} else {
+		setState( "state_Combat" );
+	}
+}
+void monster_base::walk_on_trigger() {
+	string animname;
+	entity path;
+
+	allowMovement( false );
+
+	// sit in our idle anim till we're activated
+	animname = self.getKey( "anim" );
+	playCustomCycle( animname, 4 );
+	waitUntil( AI_ACTIVATED || AI_PAIN );
+
+	if ( AI_ACTIVATED ) {
+		clearEnemy();
+		AI_ACTIVATED = false;
+	}
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+	allowMovement( true );
+
+	// follow a path
+	path = randomPath();
+	if ( path ) {
+		idle_followPathEntities( path );
+	}
+
+	if ( !getEnemy() && !AI_ACTIVATED && !AI_PAIN ) {
+		// sit in our idle anim till we're activated
+		allowMovement( false );
+		playCustomCycle( animname, 4 );
+		while( !AI_PAIN && !AI_ACTIVATED ) {
+			if ( checkForEnemy( true ) ) {
+				break;
+			}
+			waitFrame();
+		}
+		allowMovement( true );
+		animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+	}
+
+	trigger_wakeup_targets();
+	sight_enemy();
+}
+void monster_base::wake_on_trigger() {
+	string	animname;
+	entity path;
+
+	if ( !getIntKey( "attack_path" ) ) {
+		path = randomPath();
+		if ( path ) {
+			idle_followPathEntities( path );
+		}
+	}
+
+	if ( !getEnemy() && !AI_ACTIVATED && !AI_PAIN ) {
+		// sit in our idle anim till we're activated
+		allowMovement( false );
+
+		animname = self.getKey( "anim" );
+		playCustomCycle( animname, 4 );
+
+		waitUntil( AI_ACTIVATED || AI_PAIN );
+
+		allowMovement( true );
+
+		animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+	}
+
+	trigger_wakeup_targets();
+	if ( getIntKey( "attack_path" ) ) {
+		// follow a path and fight player at end
+		path = randomPath();
+		if ( path ) {
+			ignoreEnemies = true;
+			run = true;
+			idle_followPathEntities( path );
+			ignoreEnemies = false;
+		}
+	} else {
+		sight_enemy();
+	}
+}
+void monster_base::wake_on_enemy() {
+	string animname;
+	entity path;
+
+	if ( !getIntKey( "attack_path" ) ) {
+		path = randomPath();
+		if ( path ) {
+			idle_followPathEntities( path );
+		}
+	}
+
+	if ( !getEnemy() && !AI_ACTIVATED && !AI_PAIN ) {
+		// sit in our idle anim till we're activated
+		allowMovement( false );
+		animname = self.getKey( "anim" );
+		playCustomCycle( animname, 4 );
+
+		while( !AI_PAIN && !AI_ACTIVATED ) {
+			if ( checkForEnemy( true ) ) {
+				break;
+			}
+			waitFrame();
+		}
+	}
+
+	allowMovement( true );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+
+	trigger_wakeup_targets();
+
+	if ( getIntKey( "attack_path" ) ) {
+		// follow a path and fight player at end
+		path = randomPath();
+		if ( path ) {
+			run = true;
+			ignoreEnemies = true;
+			idle_followPathEntities( path );
+			ignoreEnemies = false;
+		}
+	} else {
+		sight_enemy();
+	}
+}
+void monster_base::wake_on_attackcone() {
+	string animname;
+	entity path;
+	entity enemy;
+
+	if ( !getIntKey( "attack_path" ) ) {
+		path = randomPath();
+		if ( path ) {
+			idle_followPathEntities( path );
+			run = path.getIntKey( "run" );
+			while( !AI_MOVE_DONE && !AI_ACTIVATED && !AI_PAIN ) {
+				enemy = findEnemyInCombatNodes();
+				if ( enemy ) {
+					setEnemy( enemy );
+					break;
+				}
+				waitFrame();
+			}
+		}
+	}
+
+	if ( !getEnemy() && !AI_ACTIVATED && !AI_PAIN ) {
+		// sit in our idle anim till we're activated
+		allowMovement( false );
+
+		animname = self.getKey( "anim" );
+		playCustomCycle( animname, 4 );
+
+		while( !AI_ACTIVATED && !AI_PAIN ) {
+			enemy = findEnemyInCombatNodes();
+			if ( enemy ) {
+				setEnemy( enemy );
+				break;
+			}
+			waitFrame();
+		}
+
+		allowMovement( true );
+
+		animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+	}
+
+	trigger_wakeup_targets();
+
+	if ( getIntKey( "attack_path" ) ) {
+		// follow a path and fight player at end
+		path = randomPath();
+		if ( path ) {
+			run = true;
+			ignoreEnemies = true;
+			idle_followPathEntities( path );
+			ignoreEnemies = false;
+		}
+	} else {
+		sight_enemy();
+	}
+}
+void monster_base::idle_followPathEntities( entity pathnode ) {
+	string nodeaction;
+	string triggername;
+	entity triggerent;
+
+	current_path = pathnode;
+	do {
+		next_path = current_path.randomPath();
+		nodeaction = current_path.getKey( "classname" );
+		if ( hasFunction( nodeaction ) ) {
+			callFunction( nodeaction );
+		} else {
+			sys.warning( "'" + getName() + "' encountered an unsupported path entity '" + nodeaction + "' on entity '" + current_path.getName() + "'\n" );
+			return;
+		}
+
+		if ( checkForEnemy( true ) ) {
+			return;
+		}
+
+		// trigger any entities the path had targeted
+		triggername = current_path.getKey( "trigger" );
+		if ( triggername != "" ) {
+			triggerent = sys.getEntity( triggername );
+			if ( triggerent ) {
+				triggerent.activate( self );
+			}
+		}
+
+		current_path = next_path;
+	} while( !( !current_path ) );
+}
+void monster_base::path_corner() {
+	string customAnim;
+
+	if ( current_path.getKey( "run" ) != "" ) {
+		run = current_path.getIntKey( "run" );
+	}
+	customAnim = current_path.getKey( "anim" );
+
+	while( 1 ) {
+		if ( customAnim != "" ) {
+			playCustomCycle( customAnim, 4 );
+		}
+		moveToEntity( current_path );
+		waitFrame();
+		while( !AI_MOVE_DONE ) {
+			if ( sys.influenceActive() ) {
+				break;
+			}
+			if ( checkForEnemy( true ) ) {
+				break;
+			}
+			waitFrame();
+		}
+
+		if ( customAnim != "" ) {
+			animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+		}
+
+		if ( sys.influenceActive() ) {
+			stopMove();
+			while( sys.influenceActive() ) {
+				waitFrame();
+			}
+			continue;
+		}
+		break;
+	}
+
+	if ( AI_DEST_UNREACHABLE ) {
+		// Can't reach
+		sys.warning( "entity '" + getName() + "' couldn't reach path_corner '" + current_path.getName() + "'" );
+		waitFrame();
+	}
+}
+void monster_base::path_anim() {
+	string animname;
+	float  ang;
+	float  blend_in;
+	float  blend_out;
+
+	animname = current_path.getKey( "anim" );
+	blend_in = current_path.getIntKey( "blend_in" );
+	blend_out = current_path.getIntKey( "blend_out" );
+
+	if ( current_path.getKey( "angle" ) != "" ) {
+		ang = current_path.getFloatKey( "angle" );
+		turnTo( ang );
+		while( !facingIdeal() ) {
+			if ( checkForEnemy( true ) ) {
+				return;
+			}
+			waitFrame();
+		}
+	}
+
+	playCustomAnim( animname, blend_in, blend_out );
+	while( !animDone( ANIMCHANNEL_TORSO, blend_out ) ) {
+		if ( checkForEnemy( true ) ) {
+			break;
+		}
+		waitFrame();
+	}
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", blend_out );
+}
+
+void monster_base::path_cycleanim() {
+	string animname;
+	vector ang;
+	float  blend_in;
+	float  blend_out;
+	float  waittime;
+
+	animname = current_path.getKey( "anim" );
+	blend_in = current_path.getIntKey( "blend_in" );
+	blend_out = current_path.getIntKey( "blend_out" );
+	ang = current_path.getAngles();
+	turnTo( ang_y );
+	while( !facingIdeal() ) {
+		if ( checkForEnemy( true ) ) {
+			return;
+		}
+		waitFrame();
+	}
+	playCustomCycle( animname, blend_in );
+
+	waittime = current_path.getFloatKey( "wait" );
+	if ( waittime ) {
+		waittime += sys.getTime();
+		while( sys.getTime() < waittime ) {
+			if ( checkForEnemy( true ) ) {
+				return;
+			}
+			waitFrame();
+		}
+	} else {
+		AI_ACTIVATED = false;
+		while( !AI_ACTIVATED ) {
+			if ( checkForEnemy( true ) ) {
+				return;
+			}
+			waitFrame();
+		}
+	}
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", blend_out );
+}
+void monster_base::path_turn() {
+	vector ang;
+
+	ang = current_path.getAngles();
+	turnTo( ang_y );
+	while( !facingIdeal() ) {
+		if ( checkForEnemy( true ) ) {
+			return;
+		}
+		waitFrame();
+	}
+}
+void monster_base::path_wait() {
+	float waittime;
+
+	waittime = current_path.getFloatKey( "wait" );
+	waittime += sys.getTime();
+	while( sys.getTime() < waittime ) {
+		if ( checkForEnemy( true ) ) {
+			return;
+		}
+		waitFrame();
+	}
+}
+void monster_base::path_waitfortrigger() {
+	AI_ACTIVATED = false;
+	while( !AI_ACTIVATED ) {
+		if ( checkForEnemy( true ) ) {
+			return;
+		}
+		waitFrame();
+	}
+	AI_ACTIVATED = false;
+}
+void monster_base::path_hide() {
+	hide();
+}
+void monster_base::path_show() {
+	waitUntil( canBecomeSolid() );
+	show();
+}
+void monster_base::path_attack() {
+	entity	enemy;
+	float	delta;
+	boolean do_run;
+	float	range;
+	float	attack_flags;
+
+	enemy = current_path.getEntityKey( "enemy" );
+	if ( !enemy ) {
+		return;
+	}
+
+	setEnemy( enemy );
+	locateEnemy();
+
+	AI_ACTIVATED = false;
+	while( !AI_ACTIVATED && !( !enemy ) ) {
+		stopMove();
+		while( sys.influenceActive() ) {
+			waitFrame();
+		}
+		if ( enemyRange() > run_distance ) {
+			do_run = true;
+		} else {
+			do_run = false;
+		}
+
+		// set our enemy again in case we were shot by the player
+		setEnemy( enemy );
+		if ( AI_ENEMY_DEAD ) {
+			break;
+		}
+		moveToEnemy();
+		if ( AI_MOVE_DONE ) {
+			locateEnemy();
+			moveToEnemy();
+			if ( AI_MOVE_DONE ) {
+				// prevent runaway loops if monster can't reach enemy
+				waitFrame();
+			}
+		}
+		while( !AI_ACTIVATED && !AI_MOVE_DONE && !AI_DEST_UNREACHABLE && !( !enemy ) ) {
+			// set our enemy again in case we were shot by the player
+			setEnemy( enemy );
+			if ( AI_ENEMY_DEAD ) {
+				break;
+			}
+
+			moveToEnemy();
+
+			if ( AI_ENEMY_IN_FOV ) {
+				lookAtEnemy( 1 );
+			}
+
+			if ( sys.influenceActive() ) {
+				break;
+			}
+			attack_flags = check_attacks();
+			if ( attack_flags ) {
+				do_attack( attack_flags );
+			}
+
+			range = enemyRange();
+			if ( range > run_distance ) {
+				do_run = true;
+			}
+
+			delta = getTurnDelta();
+			if ( ( delta > walk_turn ) || ( delta < -walk_turn ) ) {
+				run = false;
+			} else {
+				run = do_run;
+			}
+
+			waitFrame();
+		}
+		stopMove();
+	}
+}
+void monster_base::state_Combat() {
+	float attack_flags;
+	eachFrame {
+	// PET
+	if(minion){
+		entity enemy = getEnemy();
+		monster_base pet = enemy;
+		if(enemy==leader || !enemy){
+			setEnemy($null_entity);
+			waitFrame();
+			setState("state_Idle");
+		}else if(pet.minion){
+			boolean infight = sys.strToFloat(sys.getcvar("pet_infight"));
+			if(!infight){
+				setEnemy($null_entity);
+				waitFrame();
+				setState("state_Idle");
+			}
+		}
+	}
+		faceEnemy();
+		if ( AI_ENEMY_IN_FOV ) {
+			lookAtEnemy( 1 );
+		}
+
+		if ( sys.influenceActive() ) {
+			waitFrame();
+			continue;
+		}
+
+		if ( AI_ENEMY_DEAD ) {
+			enemy_dead();
+		}
+
+		attack_flags = check_attacks();
+		if ( attack_flags ) {
+			do_attack( attack_flags );
+			continue;
+		}
+
+		if ( !combat_chase() || AI_DEST_UNREACHABLE ) {
+			locateEnemy();
+			if ( !combat_chase() || AI_DEST_UNREACHABLE ) {
+				if ( findEnemyAI( false ) != $player1 ) {
+					setEnemy( closestReachableEnemyOfEntity( self ) );
+					moveToEnemy();
+				} else {
+					combat_lost();
+				}
+			//} else {
+			//	moveToEnemy();		// dfm
+			}
+		}
+
+		waitFrame();
+	}
+}
+
+boolean monster_base::check_blocked() {
+	entity	obstacle;
+	float	attack_flags;
+	monster_base monster;
+	float	endTime;
+	boolean oldrun;
+
+	float force = getFloatKey( "kick_force" );
+	if ( !force || force < 100 ) {
+		force = 150;
+	}		// moved - dfm
+
+	oldrun = run;
+	if ( AI_BLOCKED ) {
+		sys.print( sys.getTime() + " : " + getName() + " is stuck in place\n" );
+		kickObstacles( getObstacle(), force );		// dfm
+
+		saveMove();
+		run = true;
+		wander();
+		endTime = sys.getTime() + 2;
+		while( sys.getTime() < endTime ) {
+			attack_flags = check_attacks();
+			if ( attack_flags ) {
+				restoreMove();
+				do_attack( attack_flags );
+				run = oldrun;
+				return true;
+			}
+			waitFrame();
+		}
+		restoreMove();
+	} else if ( moveStatus() == MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+		kickObstacles( getObstacle(), force );
+	} else if ( moveStatus() > MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+		// just wait for the path to be clear
+		kickObstacles( getObstacle(), force );		// dfm
+
+		obstacle = getObstacle();
+		monster = obstacle;
+		if ( monster ) {
+			if ( monster.blocked ) {
+				run = oldrun;
+				return false;
+			}
+		}
+		blocked = true;
+		saveMove();
+		while( moveStatus() > MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+			run = true;
+			wander();
+			endTime = sys.getTime() + 1;
+			while( sys.getTime() < endTime ) {
+				if ( AI_MOVE_DONE ) {
+					faceEnemy();
+				}
+				attack_flags = check_attacks();
+				if ( attack_flags ) {
+					blocked = false;
+					restoreMove();
+					do_attack( attack_flags );
+					run = oldrun;
+					return true;
+				}
+				waitFrame();
+			}
+			restoreMove();
+		}
+		blocked = false;
+	}
+
+	run = oldrun;
+	return false;
+}
+
+boolean monster_base::combat_chase() {
+	float	delta;
+	boolean do_run;
+	float	range;
+	float	attack_flags;
+
+
+	if ( !AI_ENEMY_VISIBLE || ( enemyRange() > run_distance ) ) {
+		do_run = true;
+	} else {
+		do_run = false;
+	}
+
+	moveToEnemy();
+	if ( AI_MOVE_DONE ) {
+		return false;
+	}
+
+	waitFrame();
+	if ( AI_MOVE_DONE ) {
+		attack_flags = check_attacks();
+		if ( attack_flags ) {
+			do_attack( attack_flags );
+			return true;
+		}
+		return false;
+	}
+	while( !AI_MOVE_DONE && !AI_DEST_UNREACHABLE ) {
+		if ( AI_ENEMY_DEAD ) {
+			enemy_dead();
+		}
+
+		if ( sys.influenceActive() ) {
+			return true;
+		}
+
+		if ( AI_ENEMY_IN_FOV ) {
+			lookAtEnemy( 1 );
+		}
+
+
+
+		attack_flags = check_attacks();
+		if ( attack_flags ) {
+			do_attack( attack_flags );
+			return true;
+		}
+
+		if ( check_blocked() ) {
+			return true;
+		}
+
+		range = enemyRange();
+		if ( !AI_ENEMY_VISIBLE || ( range > run_distance ) ) {
+			do_run = true;
+		}
+
+		delta = getTurnDelta();
+		if ( ( delta > walk_turn ) || ( delta < -walk_turn ) ) {
+			run = false;
+		} else {
+			run = do_run;
+		}
+
+		waitFrame();
+	}
+
+	return true;
+}
+boolean monster_base::checkTurretAttack() {return canHitEnemy();}
+
+void monster_base::combat_turret_node( entity node ) {
+	vector	pos;
+	float	min_wait;
+	float	max_wait;
+	float	num_shots;
+	float	wait_end;
+	float	current_time;
+	float	count;
+	boolean	exit;
+	boolean do_melee;
+
+	min_wait = node.getFloatKey( "min_wait" );
+	max_wait = node.getFloatKey( "max_wait" );
+	num_shots = node.getFloatKey( "num_shots" );
+
+	pos = node.getOrigin();
+
+	exit = false;
+	while( !AI_ENEMY_DEAD ) {
+		if ( !node ) {
+			// level designers sometimes remove the combat node, so check for it so the thread doesn't get killed
+			break;
+		}
+		// run to the combat node
+		allowMovement( true );
+		run = true;
+
+		moveToEntity( node );
+		while( !AI_MOVE_DONE ) {
+			if ( sys.influenceActive() ) {
+				stopMove();
+				while( sys.influenceActive() ) {
+                    waitFrame();
+				}
+				moveToEntity( node );
+			}
+
+			if ( !node ) {
+				// level designers sometimes remove the combat node, so check for it so the thread doesn't get killed
+				break;
+			}
+
+			if ( AI_ENEMY_IN_FOV ) {
+				lookAtEnemy( 1 );
+			}
+			// exit out if we can't get there or we can do a melee attack
+			do_melee = testMeleeAttack();
+			if ( AI_DEST_UNREACHABLE || do_melee ) {
+				animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+				return;
+			}
+			waitFrame();
+		}
+
+		if ( !AI_ENEMY_VISIBLE ) {
+			waitFrame();
+			continue;
+		}
+
+		if ( !checkTurretAttack() ) {
+			waitFrame();
+			continue;
+		}
+
+		if ( !node ) {
+			// level designers sometimes remove the combat node, so check for it so the thread doesn't get killed
+			break;
+		}
+
+		faceEnemy();
+		allowMovement( false );
+
+		// make sure he's precisely at the node
+		slideTo( pos, 0.25 );
+		waitUntil( AI_MOVE_DONE );
+		faceEnemy();
+
+		// do our attack
+		allowMovement( false );
+
+		count = int( sys.random( num_shots ) ) + 1;
+		while( count > 0 ) {
+			if ( sys.influenceActive() ) {
+				break;
+			}
+			if ( !node ) {
+				// level designers sometimes remove the combat node, so check for it so the thread doesn't get killed
+				exit = true;
+				break;
+			}
+			animState( ANIMCHANNEL_TORSO, "Torso_TurretAttack", 4 );
+			while( inAnimState( ANIMCHANNEL_TORSO, "Torso_TurretAttack" ) ) {
+				if ( AI_ENEMY_IN_FOV ) {
+					lookAtEnemy( 1 );
+				}
+				waitFrame();
+			}
+			if ( testMeleeAttack() || AI_ENEMY_DEAD ) {
+				exit = true;
+				break;
+			}
+			count--;
+		}
+
+		if ( exit ) {
+			break;
+		}
+
+		faceEnemy();
+		current_time = sys.getTime();
+		wait_end = current_time + min_wait + sys.random( max_wait - min_wait );
+		while( sys.influenceActive() || ( sys.getTime() < wait_end ) ) {
+			if ( AI_ENEMY_IN_FOV ) {
+				lookAtEnemy( 1 );
+			}
+			// exit out if we can do a melee attack or enemy is dead
+			// level designers sometimes remove the combat node, so check for it so the thread doesn't get killed
+			if ( testMeleeAttack() || AI_ENEMY_DEAD || !node ) {
+				exit = true;
+				break;
+			}
+			waitFrame();
+		}
+
+		if ( exit ) {
+			break;
+		}
+	}
+
+	if ( node ) {
+		// we're done with the node, so get rid of it so we don't use it again
+		node.remove();
+	}
+
+	allowMovement( true );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+void monster_base::checkNodeAnim( entity node, string prefix, string anim ) {
+	if ( !hasAnim( ANIMCHANNEL_TORSO, prefix + "_" + anim ) ) {
+		sys.error( "AI node '" + node.getName() + "' specifies missing anim '" + prefix + "_" + anim + "' on monster '" + getName() + "'" );
+	}
+}
+void monster_base::combat_attack_cone( entity node ) {
+	vector	ang;
+	vector	pos;
+	float	min_wait;
+	float	max_wait;
+	float	num_shots;
+	float	wait_end;
+	float	current_time;
+	float	count;
+	boolean	exit;
+	boolean	attack;
+	boolean do_melee;
+	boolean dont_wait;
+	string	prefix;
+
+	// run to the combat node
+	run = true;
+	moveToEntity( node );
+	while( !AI_MOVE_DONE ) {
+		if ( AI_ENEMY_IN_FOV ) {
+			lookAtEnemy( 1 );
+		}
+		// exit out if we can't get there or we can do a melee attack
+		do_melee = testMeleeAttack();
+		if ( AI_DEST_UNREACHABLE || do_melee || !enemyInCombatCone( node, false ) || AI_ENEMY_DEAD || !node ) {
+			animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+			return;
+		}
+		waitFrame();
+	}
+
+	if ( !node ) {
+		// level designers sometimes remove the combat node, so check for it so the thread doesn't get killed
+		animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+		return;
+	}
+
+	// set our anim prefix
+	prefix = node.getKey( "anim" );
+	if ( prefix == "" ) {
+		sys.error( "Missing 'anim' key on entity '" + node.getName() + "'" );
+	}
+	setAnimPrefix( prefix );
+	checkNodeAnim( node, prefix, "out" );
+	checkNodeAnim( node, prefix, "fire" );
+	checkNodeAnim( node, prefix, "in" );
+	checkNodeAnim( node, prefix, "wait" );
+
+	min_wait = node.getFloatKey( "min_wait" );
+	max_wait = node.getFloatKey( "max_wait" );
+	num_shots = node.getFloatKey( "num_shots" );
+	dont_wait = getIntKey( "wake_on_attackcone" );
+	if ( dont_wait ) {
+		setKey( "wake_on_attackcone", "0" );
+	}
+
+	// face the direction the node points
+	ang = node.getAngles();
+	turnTo( ang_y );
+
+	exit = false;
+	attack = false;
+	pos = node.getOrigin();
+	while( !( !node ) && enemyInCombatCone( node, true ) ) {
+		allowMovement( false );
+
+		// play the wait animation
+		playCustomCycle( "wait", 4 );
+
+		// make sure he's precisely at the node
+		slideTo( pos, 0.5 );
+		current_time = sys.getTime();
+		if ( dont_wait ) {
+			dont_wait = false;
+			wait_end = current_time + 0.5;
+		} else {
+			wait_end = current_time + min_wait + sys.random( max_wait - min_wait );
+		}
+		while( sys.influenceActive() || !AI_MOVE_DONE || !facingIdeal() || ( current_time < wait_end ) ) {
+			if ( AI_ENEMY_IN_FOV ) {
+				lookAtEnemy( 1 );
+			}
+			// exit out if we can do a melee attack or enemy has left the combat cone
+			if ( testMeleeAttack() ) {
+				exit = true;
+				break;
+			}
+			if ( !node || !enemyInCombatCone( node, false ) ) {
+				exit = true;
+				break;
+			}
+			waitFrame();
+			current_time = sys.getTime();
+		}
+
+		if ( exit ) {
+			break;
+		}
+
+		// do our attack
+		allowMovement( true );
+		playCustomAnim( "out", 4, 0 );
+		while( !animDone( ANIMCHANNEL_TORSO, 0 ) ) {
+			if ( AI_ENEMY_IN_FOV ) {
+				lookAtEnemy( 1 );
+			}
+			if ( testMeleeAttack() ) {
+				exit = true;
+				break;
+			}
+			if ( !node || !enemyInCombatCone( node, true ) ) {
+				exit = true;
+				break;
+			}
+			waitFrame();
+		}
+
+		if ( exit ) {
+			break;
+		}
+
+		AI_DAMAGE = false;
+		allowMovement( false );
+		count = int( sys.random( num_shots ) ) + 1;
+		while( !AI_DAMAGE && ( count > 0 ) ) {
+			if ( sys.influenceActive() ) {
+				break;
+			}
+			playCustomAnim( "fire", 0, 0 );
+			while( !animDone( ANIMCHANNEL_TORSO, 0 ) ) {
+				if ( sys.influenceActive() ) {
+					break;
+				}
+				if ( AI_ENEMY_IN_FOV ) {
+					lookAtEnemy( 1 );
+				}
+				if ( testMeleeAttack() ) {
+					exit = true;
+					break;
+				}
+				if ( !node || !enemyInCombatCone( node, true ) ) {
+					exit = true;
+					break;
+				}
+				waitFrame();
+			}
+			attack = true;
+
+			if ( testMeleeAttack() ) {
+				exit = true;
+				break;
+			}
+			if ( !node || !enemyInCombatCone( node, true ) ) {
+				exit = true;
+				break;
+			}
+			count--;
+		}
+		AI_DAMAGE = false;
+
+		if ( exit ) {
+			break;
+		}
+
+		allowMovement( true );
+		playCustomAnim( "in", 0, 4 );
+		while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+			if ( AI_ENEMY_IN_FOV ) {
+				lookAtEnemy( 1 );
+			}
+			if ( testMeleeAttack() ) {
+				exit = true;
+				break;
+			}
+			if ( !node || !enemyInCombatCone( node, true ) ) {
+				exit = true;
+				break;
+			}
+			waitFrame();
+		}
+
+		if ( exit ) {
+			break;
+		}
+	}
+
+	if ( !( !node ) && attack ) {
+		// mark the node as used in case it's single use
+		node.markUsed();
+	}
+
+	allowMovement( true );
+	setAnimPrefix( "" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 );
+}
+void monster_base::combat_ainode( entity node ) {
+	if ( node.getKey( "classname" ) == "ai_attackcone_turret" ) {
+		combat_turret_node( node );
+	} else {
+		combat_attack_cone( node );
+	}
+}
+
+void monster_base::combat_lost() {
+	if ( !ignore_lostcombat ) {
+		setState( "state_LostCombat" );
+	}
+}
+void monster_base::state_LostCombat(){monster_base_lost_combat();}
+
+void monster_base::monster_base_lost_combat() {
+	entity node;
+	vector ang;
+	float dist;
+	float yaw;
+	float attack_flags;
+	entity possibleEnemy;
+	float allow_attack;
+	float lost_time;
+
+	lost_time = sys.getTime() + sys.getFrameTime();
+	allow_attack = sys.getTime() + 4;
+
+	node = getClosestHiddenTarget( "ai_lostcombat" );
+	if ( node ) {
+		dist = distanceTo( node );
+		if ( dist < 40 ) {
+			// fixes infinite loops when close to lost combat node
+			waitFrame();
+		} else {
+			run = true;
+			moveToEntity( node );
+			while( !AI_MOVE_DONE ) {
+				if ( sys.influenceActive() ) {
+					break;
+				}
+				possibleEnemy = heardSound( true );
+				if ( possibleEnemy ) {
+					if ( canReachEntity( possibleEnemy ) ) {
+						setEnemy( possibleEnemy );
+						break;
+					}
+				}
+				if ( canReachEnemy() ) {
+					if ( AI_ENEMY_IN_FOV || AI_PAIN ) {
+						break;
+					}
+				}
+				if ( check_blocked() ) {
+					break;
+				}
+				waitFrame();
+
+				// allow attacks when enemy is outside of fov
+				if ( sys.getTime() > allow_attack ) {
+					AI_ENEMY_IN_FOV = AI_ENEMY_VISIBLE;
+				}
+				attack_flags = check_attacks();
+				if ( attack_flags ) {
+					do_attack( attack_flags );
+					setState( "state_Combat" );
+				}
+			}
+			ang = node.getAngles();
+			turnTo( ang_y );
+			while( !AI_MOVE_DONE ) {
+				if ( canReachEnemy() ) {
+					if ( heardSound( true ) ) {
+						break;
+					}
+					if ( AI_ENEMY_IN_FOV || AI_PAIN ) {
+						break;
+					}
+				}
+				waitFrame();
+			}
+		}
+	} else {
+		run = true;
+		moveToCover();
+		if ( AI_DEST_UNREACHABLE ) {
+			combat_wander();
+		}
+		if ( AI_ENEMY_VISIBLE ) {
+			faceEnemy();
+		} else if ( AI_MOVE_DONE ) {
+			// turn around to face the way we came
+			yaw = getCurrentYaw();
+			turnTo( yaw + 180 );
+		}	//dfm
+
+		// if we're not already in cover
+		if ( !AI_MOVE_DONE ) {
+			while( !AI_MOVE_DONE ) {
+				if ( sys.influenceActive() ) {
+					break;
+				}
+				// allow attacks when enemy is outside of fov
+				if ( sys.getTime() > allow_attack ) {
+					AI_ENEMY_IN_FOV = AI_ENEMY_VISIBLE;
+				}
+				attack_flags = check_attacks();
+				if ( attack_flags ) {
+					do_attack( attack_flags );
+					setState( "state_Combat" );
+				}
+
+				possibleEnemy = heardSound( true );
+				if ( possibleEnemy ) {
+					if ( canReachEntity( possibleEnemy ) ) {
+						setEnemy( possibleEnemy );
+						break;
+					}
+				}
+				if ( canReachEnemy() ) {
+					if ( AI_ENEMY_IN_FOV || AI_PAIN ) {
+						break;
+					}
+				}
+
+				if ( check_blocked() ) {
+					break;
+				}
+				waitFrame();
+			}
+
+
+			if ( !sys.influenceActive() ) {
+				if ( AI_ENEMY_VISIBLE ) {
+					faceEnemy();
+				} else if ( AI_MOVE_DONE ) {
+					// turn around to face the way we came
+					yaw = getCurrentYaw();
+					turnTo( yaw + 180 );
+				}
+			}
+		}
+	}
+
+	// wait at least 1 frame to avoid loops
+	waitFrame();
+
+	if ( lost_time >= sys.getTime() ) {
+		combat_wander();
+	}
+
+	if ( AI_ENEMY_VISIBLE || sys.influenceActive() ) {
+		setState( "state_Combat" );
+	} else {
+		clearEnemy();
+		setState( "state_Idle" );
+	}
+}
+
+void monster_base::combat_wander() {
+	float endtime;
+	float mintime;
+
+	mintime = sys.getTime() + 0.2;
+	endtime = sys.getTime() + 3;
+	wander();
+	while( sys.getTime() < endtime ) {
+		if ( sys.influenceActive() ) {
+			break;
+		}
+		if ( check_attacks() ) {
+			break;
+		}
+		if ( sys.getTime() > mintime ) {
+			if ( canReachEnemy() ) {
+				if ( heardSound( true ) ) {
+					break;
+				}
+				if ( AI_ENEMY_IN_FOV || AI_PAIN ) {
+					break;
+				}
+			}
+		}
+		waitFrame();
+	}
+	// wait at least 1 frame to avoid loops
+	waitFrame();
+	setState( "state_Combat" );
+}
+void monster_base::state_FollowAlternatePath() {
+	allowMovement( true );	//HUMANHEAD	for when triggered from wake_on_enemy state
+	if ( inAnimState( ANIMCHANNEL_TORSO, "Torso_CustomCycle" ) || inAnimState( ANIMCHANNEL_TORSO, "Torso_CustomAnim" ) ) {
+		animState( ANIMCHANNEL_TORSO, "Torso_Idle", 8 );
+	}
+	ignoreEnemies = true;
+	idle_followPathEntities( current_path );
+	ignoreEnemies = false;
+	setState( "state_Idle" );
+}
+void monster_base::follow_alternate_path1() {
+	current_path = getEntityKey( "alt_path1" );
+	setState( "state_FollowAlternatePath" );
+}
+void monster_base::follow_alternate_path2() {
+	current_path = getEntityKey( "alt_path2" );
+	setState( "state_FollowAlternatePath" );
+}
+void monster_base::follow_alternate_path3() {
+	current_path = getEntityKey( "alt_path2" );
+	setState( "state_FollowAlternatePath" );
+}
+
+/*
+========
+PET MOD
+========
+*/
+void monster_base::check_leader(){
+	setTalkState(TALK_OK);
+	if(AI_PUSHED){
+		lookAt( leader , 3.0 );
+		getOutOfWay();
+	}
+	if(AI_TALK){
+		lookAt( leader , 3.0 );
+		turnToEntity( leader );
+		startSound( "snd_chatter_combat", SND_CHANNEL_BODY, false );
+		follow_leader = !follow_leader;
+		setTalkTarget( $null_entity );
+	}
+	if(($player1.getCurrentWeapon()=="weapon_flashlight")){
+		vector pos = $player1.getWorldOrigin()+'0 0 64';
+		vector dir = sys.angToForward($player1.getViewAngles());
+		sys.tracePoint(pos, pos+dir*1000, MASK_SOLID, $player1);
+		turnToPos(sys.getTraceEndPos());
+	}
+	// Check if too far away (assumes they are on teams)
+	if(follow_leader){
+		if((distanceTo(leader) > FOLLOW_DIST) && follow_leader){
+			follow_player();
+		}
+		else if(moveStatus() == MOVE_STATUS_MOVING){
+			stopMove();
+		}
+	}else if(getWorldOrigin()!=destination && !AI_MOVE_DONE){
+		//check_blocked();
+		vector size = getSize();
+		if(testMoveToPosition(destination)){
+			moveToPosition(destination);
+		}else if(distanceToPoint(destination)<=(size_x+20)){
+			stopMove();
+			destination=getWorldOrigin();
+		}
+	}
+}
+void monster_base::follow_player(){
+	destination = leader.getWorldOrigin();
+	moveToPosition(destination);
+	turnToPos(destination);
+	run = false;
+	if(distanceToPoint(destination)>=(FOLLOW_DIST+100)){
+		run = true;
+	}
+}
+
+boolean monster_base::getOutOfWay() {
+	// COPY/PASTE HACK JOB :P
+	vector maxs = getMaxs();
+	vector org;
+	vector oldorigin;
+	vector pos;
+	vector ang;
+	vector dir;
+	// choose a point inside the aas
+	oldorigin = getOrigin();
+	org = pushPointIntoAAS( oldorigin );
+	// determine if there's a direction we can walk
+	setOrigin( org );
+	for( ang_y = 0; ang_y < 360; ang_y += 45 ) {
+		dir = sys.angToForward( ang );
+		//pos = pushPointIntoAAS( org + dir * 64);
+		pos = pushPointIntoAAS( org + dir * (maxs_x*3));
+		if ( testMoveToPosition( pos ) ) {
+			break;
+		}
+	}
+	setOrigin( oldorigin );
+	if ( ang_y >= 360 ) {
+		// no direction that we can move in, so don't do anything
+		return false;
+	}
+	// make sure we're inside the aas
+	moveToPosition( org );
+	// move out of the way
+	moveToPosition( pos );
+	while( !AI_MOVE_DONE ) {
+		if(checkForEnemy( idle_sight_fov )){
+			break;
+		}
+		waitFrame();
+	}
+	stopMove();
+	return true;
+}
+
+string monster_base::getInfo(){
+	float healthdisplay = sys.strToFloat(sys.getcvar("pet_infoHealth"));
+	boolean noColor = sys.strToFloat(sys.getcvar("pet_infoNoColor"));
+	// Status color
+	if(minion){
+		if(!noColor){
+			string color;
+			if(!follow_leader){
+				color="^0";	// Following
+			}
+			if(follow_leader){
+				color="^2";	// Following
+			}
+			if(leader.getKey("selected") == getName()){
+				color="^3"; // Is Selected: Yellow
+			}
+			if(getEnemy()){
+				color="^1"; // Combat: Red
+			}
+		}
+		string name;
+		if(PetName != "")
+			name = PetName;
+		else
+			name = "Pet";
+	}
+	// Health
+	string health;
+	float maxHealth = getFloatKey("health");
+	float currentHealth = getHealth();
+	if(healthdisplay == 1){
+		health= currentHealth+"/"+maxHealth; // ei: Fatty (150/700)
+	}else if(healthdisplay == 2){
+		health = int( ((currentHealth/maxHealth)*100) )+"%"; // ei: Fatty (76%)
+	}else if(healthdisplay == 3){
+		health=currentHealth; // ei: Fatty (150)
+	}
+	// Health Color
+	if(currentHealth>0){
+			if(currentHealth>=(maxHealth/2))
+				health = "^2"+health;		// health>50% = green
+			else if(currentHealth<=(maxHealth/2) && currentHealth>(maxHealth/4) )
+				health = "^3"+health;		// health<50% = yellow
+			else if(currentHealth<=(maxHealth/4))
+				health = "^1"+health;	;	// health>25% = red
+	}else{
+		health = "^8"+health;	// health>0% = grey/gray
+	}
+	string result = color+name;
+	if(healthdisplay != 0){
+		result=result+" ("+health+color+")";
+	}
+	if(rpg){
+		result=result+" L:"+level;
+	}
+	return result+customInfo;
+}
+
+// Initailizations
+void monster_base::initMinion(){
+		//lamp = getKey( "lamp" );	// Lamp\Attachment initialization
+		//if(lamp != "" && (sys.getcvar("pet_noLights")=="0"))initLamp();
+		leader			= $player1;	// Leader is always the player, but may change in the future
+		minion 			= true;
+		follow_leader 	= true;// Start out following the player
+		AI_ACTIVATED 	= true;		// Starts out ativated as soon as it is spawned
+		// Name initialization
+		PetName	= getPetName();
+		// Whole buncha essential junk
+		float pets = leader.getFloatKey("pets");
+		float totalPets = leader.getFloatKey("totalPets");
+		leader.setKey("totalPets", (totalPets+1));
+		setName("pet"+totalPets);
+		leader.setKey("pet"+pets, getName());
+		leader.setKey("pets", (pets+1));
+		selectText="^3"+PetName+" Selected...";
+		/*
+		// Archvile: Might Remove!
+		if(getIntKey("archvile") || getKey("scriptobject")=="monster_demon_archvile")
+			isArchVile=true;
+		*/
+		//TEMP
+		setKey("teleport", "4");
+		//RPG
+		rpg = sys.strToFloat(sys.getcvar("pet_rpg"));
+		if(rpg){
+			level = 1;
+			thread(rpgCycle());
+		}
+		//Debug
+		debug = getIntKey("debug");	// Debug
+		if(debug)thread(debugMe());
+}
+string monster_base::getPetName(){
+	float i;
+	string name = getKey("npc_name");
+	if(name != "")
+		return name;
+	else
+		name = "Pet";
+	setKey("npc_name", name);
+	return name;
+}
+void monster_base::initLamp(){
+	float noShadows = sys.strToFloat(sys.getcvar("pet_lightNoShadows"));
+//	Do lights here
+	string num = ""; float i;
+	// Loop
+	for(i = 2;(getKey("lamp"+num) != "");i++){
+		entity lightX;
+		string lampKey = getKey( "lamp"+num );
+		vector offsetX = getVectorKey("lamp"+num+"_offset");
+		vector angleX = getVectorKey("lamp"+num+"_angle");
+		if(!angleX) { angleX = getAngles(); }				// dfm
+		string jointX = getKey("lamp"+num+"_bone");
+		vector colorX = getVectorKey("lamp"+num+"_color");	// dfm
+		if(!colorX) { colorX = '1 1 1'; }					// dfm
+		boolean rotateWithX = true; // Temp
+		sys.setSpawnArg("name", getName() + "_lamp"+num);
+		sys.setSpawnArg("noshadows", noShadows);
+		lightX = sys.spawn(lampKey);
+		lightX.bindToJoint(self, jointX, rotateWithX);
+		lightX.setAngles(angleX);
+		lightX.setOrigin(offsetX);
+		lightX.setColor(colorX_x, colorX_y, colorX_z);		// dfm
+		setKey("lamp"+num,lightX.getName());
+		num = i;
+	}
+}
+boolean monster_base::PrimaryAction(string args, boolean command){return false;}
+boolean monster_base::SecondaryAction(string args, boolean command){return false;}
+// RPG
+void monster_base::rpgCycle(){
+	while(1){
+		if(!self || AI_DEAD || !rpg){
+			break;
+		}
+		if(AI_HIT_ENEMY){
+			entity ene = getEnemy();
+			experience=experience+(ene.getFloatKey("health")*.1);
+			// Level Up
+			if(experience>=( 2500*(level*level) ) ){
+				sys.println(getName()+"Leveled Up!");
+				level++;
+				experience=0;
+				float maxHealth = getFloatKey("health");
+				maxHealth=maxHealth*level;
+				setHealth(maxHealth);setKey("health", maxHealth);
+			}
+		}
+		waitFrame();
+	}
+}
+// DEBUG
+void monster_base::debugMe(){}
+
+/*
+=====================
+monster_base::projectileHitPlayer
+=====================
+*/
+boolean monster_base::projectileHitPlayer() {
+	entity		entityhit;
+
+	entityhit = sys.getTraceEntity();
+	if ( entityhit == $player1 ) {
+		startSound( "snd_talk_excuseme", SND_CHANNEL_VOICE, false );
+		float left;
+		float right;
+
+		left  = testAnimMove( "step_left" );
+		right =	testAnimMove( "step_right" );
+		if ( left && right ) {
+			if ( sys.random( 100 ) < 50 ) {
+				left = false;
+			} else {
+				right = false;
+			}
+		}
+
+		if ( left ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_StepLeft", 4 );
+			while( inAnimState( ANIMCHANNEL_LEGS, "Legs_StepLeft" ) ) {
+				lookAtEnemy( 1 );
+				waitFrame();
+			}
+		} else if ( right ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_StepRight", 4 );
+			while( inAnimState( ANIMCHANNEL_LEGS, "Legs_StepRight" ) ) {
+				lookAtEnemy( 1 );
+				waitFrame();
+			}
+		}
+		waitFrame();		// dfm
+		moveToEnemy();		// dfm
+		return true;
+	} else {
+		return false;
+	}
+}

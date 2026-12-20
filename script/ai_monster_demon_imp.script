@@ -1,0 +1,574 @@
+/***********************************************************************
+
+ai_monster_demon_imp.script							- d3 Alpha only -
+
+monster_demon_imp
+monster_demon_imp_crawler
+
+***********************************************************************/
+//Modified by UAC Weapons R&D team.
+#define IMP_RUNDISTANCE		125			// was 192
+#define IMP_WALKTURN		65
+#define IMP_ATTACK_RATE		0.5			// was 1
+#define IMP_LEAP_RATE		2			// was 7
+#define IMP_LEAP_SPEED		400			//700 was 650
+#define IMP_LEAP_MAXHEIGHT	256			//128 was 48
+#define IMP_DODGE_RATE		0.5			// was 2
+#define IMP_LEAP_RANGE_MIN	150			// was 200
+#define IMP_LEAP_RANGE_MAX	480			// was 480
+#define IMP_NOFOVTIME		2.0			// was 4
+#define IMP_PAIN_RATE		0.25
+
+#define IMP_MELEE_LEAP_PAUSE	0.25	// was 1.5 - added by DFM
+
+object monster_demon_imp : monster_base {
+	float		nextDodge;
+	float		nextAttack;
+	float		nextLeap;
+	float		nextMelee;				// DFM
+	float		nextNoFOVAttack;
+	vector		jumpVelocity;
+	entity		combat_node;
+
+	string		range_attack_anim;
+
+	// States
+	void		state_Begin();
+	void		state_Idle();
+
+	// attacks
+	float		check_attacks();
+	void		do_attack( float attack_flags );
+	void		combat_range();
+	void		combat_leap();
+	void		combat_melee();
+	void		combat_dodge_left();
+	void		combat_dodge_right();
+	void		path_jump();
+
+	void		init();
+
+	// torso anim states
+	void		Torso_Idle();
+	void		Torso_Pain();
+	void		Torso_MeleeAttack();
+	void		Torso_RangeAttack();
+	void		Torso_TurretAttack();
+	void		Torso_TurretAttackIdle();
+	void		Torso_LeapAttack();
+
+	//void		Spawn_Anim();													//pbmax
+
+	// legs anim states
+	void		Legs_Idle();
+	void		Legs_Walk();
+	void		Legs_Run();
+	void		Legs_DodgeLeft();
+	void		Legs_DodgeRight();
+};
+
+/*	void monster_demon_imp::Spawn_Anim() {									//pbmax start
+
+		playAnim( ANIMCHANNEL_TORSO, "teleport" );
+
+		while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+			waitFrame();
+		}
+
+		finishAction( "spawning" );
+		animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+} */																				//pbmax end
+
+/***********************************************************************
+
+	Torso animation control
+
+***********************************************************************/
+
+void monster_demon_imp::Torso_Idle() {
+	idleAnim( ANIMCHANNEL_TORSO, "stand" );
+
+	eachFrame {
+		if ( AI_PAIN || !AI_ONGROUND ) { stopMove(); animState( ANIMCHANNEL_TORSO, "Torso_Pain", 3 ); }
+	}
+}
+
+void monster_demon_imp::Torso_Pain() {
+	string animname;
+	float nextpain;
+	float currenttime;
+
+	animname = getPainAnim();
+	playAnim( ANIMCHANNEL_TORSO, animname );
+
+	nextpain = sys.getTime() + IMP_PAIN_RATE;  //Pain rate
+
+	while( !animDone( ANIMCHANNEL_TORSO, 6 ) ) {
+		if ( AI_PAIN ) {
+			currenttime = sys.getTime();
+			if ( currenttime > nextpain ) {
+				animState( ANIMCHANNEL_TORSO, "Torso_Pain", 3 );
+			}
+		}
+		waitFrame();
+	}
+	finishAction( "pain" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 6 );
+}
+
+void monster_demon_imp::Torso_MeleeAttack() {
+	playAnim( ANIMCHANNEL_TORSO, "melee_attack" );
+
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "melee_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void monster_demon_imp::Torso_RangeAttack() {
+	//disablePain();
+	faceEnemy();
+
+	playAnim( ANIMCHANNEL_TORSO, range_attack_anim );
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		lookAtEnemy( 1 );
+		waitFrame();
+	}
+
+	allowMovement( true );
+	finishAction( "range_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void monster_demon_imp::Torso_TurretAttack() {
+	allowMovement( false );
+	//disablePain();
+	faceEnemy();
+
+	playAnim( ANIMCHANNEL_TORSO, "turret_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, 2 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "turret_attack" );
+	allowMovement( true );
+	animState( ANIMCHANNEL_TORSO, "Torso_TurretAttackIdle", 0 );
+}
+
+void monster_demon_imp::Torso_TurretAttackIdle() {
+	faceEnemy();
+	idleAnim( ANIMCHANNEL_TORSO, "turret_idle" );
+	while( 1 ) {
+		waitFrame();
+	}
+}
+
+void monster_demon_imp::Torso_LeapAttack() {
+	overrideAnim( ANIMCHANNEL_LEGS );
+	//disablePain();
+	faceEnemy();
+	playAnim( ANIMCHANNEL_TORSO, "jump_start" );
+	while( !animDone( ANIMCHANNEL_TORSO, 2 ) ) {
+		waitFrame();
+	}
+
+	setBlendFrames( ANIMCHANNEL_TORSO, 2 );
+	attackBegin( "melee_impLeapAttack" );
+	setLinearVelocity( jumpVelocity );
+
+	playCycle( ANIMCHANNEL_TORSO, "jump_loop" );
+	do {
+		waitFrame();
+	} while( !AI_ONGROUND );
+
+	attackEnd();
+	faceEnemy();	// dfm
+	playAnim( ANIMCHANNEL_TORSO, "jump_end" );
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "leap_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+/***********************************************************************
+
+	Legs animation control
+
+***********************************************************************/
+
+void monster_demon_imp::Legs_Idle() {
+	idleAnim( ANIMCHANNEL_LEGS, "stand" );
+
+	eachFrame {
+		if ( getEnemy() ) {
+			if ( AI_FORWARD && AI_ONGROUND ) { run = true; } else { run = false; }	// dfm
+		} else {
+			run = false;
+		}
+
+		if ( run && AI_FORWARD && AI_ONGROUND )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 4 ); }
+		if ( AI_FORWARD && AI_ONGROUND && !run )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 4 ); }
+	}
+}
+
+void monster_demon_imp::Legs_Walk() {
+	playCycle( ANIMCHANNEL_LEGS, "walk" );
+
+	eachFrame {
+		if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 4 ); }
+		if ( !AI_FORWARD || !AI_ONGROUND )		{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 ); }
+	}
+}
+
+void monster_demon_imp::Legs_Run() {
+	playCycle( ANIMCHANNEL_LEGS, "run" );
+
+	eachFrame {
+		if ( !run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 4 ); }
+		if ( !AI_FORWARD || !AI_ONGROUND )		{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 ); }
+	}
+}
+
+void monster_demon_imp::Legs_DodgeLeft() {
+	playAnim( ANIMCHANNEL_LEGS, "evade_left" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 4 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "strafe" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 );
+}
+
+void monster_demon_imp::Legs_DodgeRight() {
+	playAnim( ANIMCHANNEL_LEGS, "evade_right" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 4 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "strafe" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 );
+}
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_imp::init
+=====================
+*/
+void monster_demon_imp::init() {
+	run_distance	= IMP_RUNDISTANCE;
+	walk_turn		= IMP_WALKTURN;
+
+	setState( "state_Begin" );
+}
+
+/***********************************************************************
+
+	States
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_imp::state_Begin
+=====================
+*/
+void monster_demon_imp::state_Begin() {
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 0 );
+
+	//animState( ANIMCHANNEL_TORSO, "Spawn_Anim", 4 );			//pbmax
+	//waitAction( "spawning" );									//pbmax
+
+	monster_begin();
+	setMoveType( MOVETYPE_ANIM );
+	setState( "state_Idle" );
+}
+
+/*
+=====================
+monster_demon_imp::state_Idle
+=====================
+*/
+void monster_demon_imp::state_Idle() {
+	wait_for_enemy();
+
+	nextLeap		= RandomTime( IMP_LEAP_RATE );
+	nextMelee		= RandomTime( IMP_MELEE_LEAP_PAUSE );		// DFM
+	nextAttack		= RandomTime( IMP_ATTACK_RATE );			// DFM
+	nextDodge		= RandomTime( IMP_DODGE_RATE );
+	nextNoFOVAttack = 0;
+
+	setState( "state_Combat" );
+}
+
+/***********************************************************************
+
+	attacks
+
+***********************************************************************/
+
+/*
+=====================
+monster_demon_imp::do_attack
+=====================
+*/
+void monster_demon_imp::do_attack( float attack_flags ) {
+	nextNoFOVAttack = sys.getTime() + IMP_NOFOVTIME;
+	if ( attack_flags & ATTACK_DODGE_LEFT ) {
+		combat_dodge_left();
+	} else if ( attack_flags & ATTACK_DODGE_RIGHT ) {
+		combat_dodge_right();
+	} else if ( (attack_flags & ATTACK_COMBAT_NODE) && !AI_DEAD && !AI_ENEMY_DEAD ) {
+		combat_ainode( combat_node );
+	} else if ( attack_flags & ATTACK_MELEE ) {
+		combat_melee();
+	} else if ( (attack_flags & ATTACK_LEAP) && !AI_DEAD && !AI_ENEMY_DEAD ) {
+		combat_leap();
+	} else if ( (attack_flags & ATTACK_MISSILE) && !AI_DEAD && !AI_ENEMY_DEAD ) {
+		combat_range();
+	}
+}
+
+/*
+=====================
+monster_demon_imp::check_attacks
+=====================
+*/
+float monster_demon_imp::check_attacks() {
+	float range;
+	float currentTime;
+	float canMelee;
+	float attack_flags;
+	float checkLeap;
+	float leap_height;		// dfm
+	float t;
+	vector vel;
+	string anim;
+	vector jumpTarget;
+
+	attack_flags = 0;
+	currentTime = sys.getTime();
+
+	// the next 'if' and his contents where modified/added to be like Vulgar by DFM
+	if ( currentTime >= nextMelee ) {
+		canMelee = testMeleeAttack();
+	} else {
+		canMelee = 0;
+	}
+
+	if ( !canMelee && !canleap ) {
+		if ( ( AI_ENEMY_IN_FOV || AI_PAIN ) && ( currentTime >= nextDodge ) ) {
+			if ( testAnimMove( "evade_left" ) ) {
+				if ( AI_PAIN ) {
+					attack_flags |= ATTACK_DODGE_LEFT;
+				} else if ( enemyRange() < MONSTER_BASE_DODGE_RANGE && sys.random(1) < .05 ) {
+					attack_flags |= ATTACK_DODGE_LEFT;
+				}
+			}
+			if ( testAnimMove( "evade_right" ) ) {
+				if ( AI_PAIN ) {
+					attack_flags |= ATTACK_DODGE_RIGHT;
+				} else if ( enemyRange() < MONSTER_BASE_DODGE_RANGE && sys.random(1) < .05 ) {
+					attack_flags |= ATTACK_DODGE_RIGHT;
+				}
+
+				// if we can dodge either direction, pick one
+				if ( AI_PAIN && attack_flags & ATTACK_DODGE_LEFT ) {
+					if ( sys.random( 100 ) < 50 ) {
+						attack_flags &= ~ATTACK_DODGE_RIGHT;
+					} else {
+						attack_flags &= ~ATTACK_DODGE_LEFT;
+					}
+				}
+			}
+		}
+
+		combat_node = getCombatNode();
+		if ( combat_node ) {
+			attack_flags |= ATTACK_COMBAT_NODE;
+		}
+	}
+
+	if ( ( ( sys.getTime() > nextNoFOVAttack ) && AI_ENEMY_VISIBLE ) || AI_ENEMY_IN_FOV || canleap ) {
+		if ( canMelee && !canleap ) {
+			attack_flags |= ATTACK_MELEE;
+			return attack_flags;	// dfm
+		}
+
+		range = enemyRange();
+		if ( ( range >= IMP_LEAP_RANGE_MIN ) && ( range < IMP_LEAP_RANGE_MAX ) && ( currentTime >= nextLeap ) ) {
+			if ( canHitEnemy() || canleap ) {
+				t = animLength( ANIMCHANNEL_TORSO, "jump_start" );
+				jumpTarget = predictEnemyPos( t );
+				leap_height = (range / 1.25);		// dfm
+				if ( leap_height > IMP_LEAP_MAXHEIGHT ) { leap_height = IMP_LEAP_MAXHEIGHT; }	// dfm
+				jumpVelocity = getJumpVelocity( jumpTarget, IMP_LEAP_SPEED + range, leap_height );
+				if ( jumpVelocity != '0 0 0' ) {
+					attack_flags |= ATTACK_LEAP;
+					return attack_flags;	// dfm
+				} else {
+					// check if we can leap again in 2 seconds
+					nextLeap = DelayTime( 2 );
+				}
+			}
+		}
+
+		if ( !canReachEnemy() || ( currentTime >= nextAttack ) ) {
+			range_attack_anim = chooseAnim( ANIMCHANNEL_LEGS, "turret_attack" );
+			if ( canHitEnemyFromAnim( range_attack_anim ) ) {
+				attack_flags |= ATTACK_MISSILE;
+			}
+
+			anim = chooseAnim( ANIMCHANNEL_LEGS, "range_attack" );
+			if ( testAnimMoveTowardEnemy( anim ) ) {
+				if ( canHitEnemyFromAnim( anim ) ) {
+					range_attack_anim = anim;
+					attack_flags |= ATTACK_MISSILE;
+				}
+			}
+		}
+	}
+
+	return attack_flags;
+}
+
+/*
+=====================
+monster_demon_imp::combat_range
+=====================
+*/
+void monster_demon_imp::combat_range() {
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_RangeAttack", 4 );
+	waitAction( "range_attack" );
+
+	// don't attack for a bit
+	nextAttack = DelayTime( IMP_ATTACK_RATE );
+	nextNoFOVAttack = sys.getTime() + IMP_NOFOVTIME;
+}
+
+/*
+=====================
+monster_demon_imp::combat_leap
+=====================
+*/
+void monster_demon_imp::combat_leap() {
+	stopMove();
+	turnToPos( getOrigin() + jumpVelocity );
+	animState( ANIMCHANNEL_TORSO, "Torso_LeapAttack", 4 );
+	waitAction( "leap_attack" );
+	nextLeap = DelayTime( IMP_LEAP_RATE );
+	moveToEnemy();								// DFM
+}
+
+/*
+=====================
+monster_demon_imp::combat_melee
+=====================
+*/
+void monster_demon_imp::combat_melee() {
+	lookAtEnemy( 100 );
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_MeleeAttack", 5 );
+	waitAction( "melee_attack" );
+	lookAtEnemy( 1 );
+	//stopMove();	// commented by DFM
+}
+
+/*
+=====================
+monster_demon_imp::combat_dodge_left
+=====================
+*/
+void monster_demon_imp::combat_dodge_left() {
+	faceEnemy();
+	turnTo(getCurrentYaw() - 90);		// dfm
+	//stopMove();	// commented by DFM
+	animState( ANIMCHANNEL_LEGS, "Legs_DodgeLeft", 2 );
+	waitAction( "strafe" );
+	nextDodge = DelayTime( IMP_DODGE_RATE );
+}
+
+/*
+=====================
+monster_demon_imp::combat_dodge_right
+=====================
+*/
+void monster_demon_imp::combat_dodge_right() {
+	faceEnemy();
+	turnTo(getCurrentYaw() + 90);		// dfm
+	//stopMove();	// commented by DFM
+	animState( ANIMCHANNEL_LEGS, "Legs_DodgeRight", 2 );
+	waitAction( "strafe" );
+	nextDodge = DelayTime( IMP_DODGE_RATE );
+}
+
+/*
+=====================
+monster_demon_imp::path_jump
+=====================
+*/
+void monster_demon_imp::path_jump() {
+	entity target;
+	vector dir;
+	vector jumpTarget;
+
+	// walk to the path entity first
+	path_corner();
+
+	if ( checkForEnemy( true ) ) {
+		return;
+	}
+
+	target = current_path.randomPath();
+	if ( !target ) {
+		sys.error( "missing target for '" + current_path.getName() + "'" );
+		wander();	// dfm
+	}
+	jumpTarget = target.getOrigin();
+	if ( !current_path.getKey( "up" ) ) {
+		jumpVelocity = getJumpVelocity( jumpTarget, IMP_LEAP_SPEED, 1024 );
+		if ( jumpVelocity == '0 0 0' ) {
+			sys.error( "Monster '" + getName() + "' couldn't make jump from '" + current_path.getName() + "' to '" + target.getName() + "'" );
+		}
+	} else {
+		float forward = current_path.getFloatKey( "forward" );
+		if ( forward <= 0 ) {
+			sys.error( "Invalid forward velocity on path_jump entity '" + current_path.getName() + "'\n" );
+			sys.error( "Forward: '" + forward + "'\n" );	// dfm
+			forward = 50;	// dfm
+		}
+		dir = jumpTarget - getOrigin();
+		dir_z = 0;
+		dir = sys.vecNormalize( dir );
+		dir = dir * forward;
+		dir_z = current_path.getFloatKey( "up" );
+		jumpVelocity = dir;
+	}
+
+	stopMove();
+	turnToPos( jumpTarget );
+	while( !facingIdeal() ) {
+		if ( checkForEnemy( true ) ) {
+			return;
+		}
+		waitFrame();
+	}
+
+	animState( ANIMCHANNEL_TORSO, "Torso_LeapAttack", 4 );
+	waitAction( "leap_attack" );
+
+	stopMove();
+}

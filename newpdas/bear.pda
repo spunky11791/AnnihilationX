@@ -1,0 +1,48 @@
+// NO audio files in the personal pda and subsequently no video files in other pdas
+// all vidoes are downloaded to your personal pda and individual pdas can contain
+// audio logs
+
+pda bear {
+	name		"Bear"
+	fullname	"Bear"
+	icon		"guis/generic/spheredirty.gui"
+	id		"x286-67"
+	post		"House?"				// for the personal pda this is ignored and current location is used instead
+	title		"Noob"					// this is used for title or rank ( for the player )
+	security	""			// only set this if it contains a new security clearance.. as far as the pda and hud goes this is informational only
+	pda_email	"bear1"
+	pda_email	"bear2"
+}
+
+
+email bear1
+{
+	date		"10-22-06"
+	to			"Players"
+	from		"^4B^9ear"
+	subject		"CHEATERS!!!"
+	text 
+	{
+	"Hahaha, you had to noclip to get my pda, hahaha.\n\n"
+	"-Bear"
+
+	}
+}
+
+email bear2
+{
+	date		"10-22-06"
+	to			"^5Spunky"
+	from		"^4B^9ear"
+	subject		"PDA"
+	text 
+	{
+	"So yeah, you know now that you have found this pda you will most likely die just cause you picked it up.\n"
+	"I hate you guys so much for making me do a custom pda. What happens ^5Spunky if i didn't want to do this whole pda thing?\n"
+	"So now that you are making me do this i will have to kill you also.\n\n"
+	"Have a nice day,\n"
+	"^4B^9ear"
+
+	}
+}
+

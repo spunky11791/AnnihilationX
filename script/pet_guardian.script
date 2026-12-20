@@ -1,0 +1,573 @@
+/***********************************************************************
+ 
+ai_pet_guardian.script
+
+pet_guardian
+
+***********************************************************************/
+#define PETGUARDIAN_RANGE_ATTACK_RANGE		1024
+#define PETGUARDIAN_RANGE_ATTACK_DELAY		2	// 7
+#define PETGUARDIAN_CHARGE_ATTACK_RANGE		680 // 680
+#define PETGUARDIAN_NUM_PROJECTILES			14 // 12
+object pet_guardian : monster_base {
+	float			nextAttack;
+	float			sightEnemyTime;
+	boolean			in_melee;
+	boolean			rightfoot;
+	boolean			charge;
+	void 			Legs_Sight();
+	void 			Legs_Death();
+	void 			Legs_Pain();
+	void			Legs_RangeAttack();
+	void 			Legs_MeleeAttack();
+	void 			Legs_Walk_Melee_Left();
+	void 			Legs_Walk_Melee_Right();
+	void 			Legs_Walk();
+	void 			Legs_Run_Melee_Left();
+	void 			Legs_Run_Melee_Right();
+	void 			Legs_Charge();
+	void 			Legs_Lost();
+	void 			Legs_Idle();
+	void 			Legs_SpawnSeeker();
+	
+	void 			init();
+	void 			sightEnemy();
+	void 			state_Idle();
+	void 			state_Killed();
+	void 			state_Combat();
+	void 			combat_melee();
+	void			combat_range();
+	void			combat_charge();
+	
+	void 			state_Begin();
+};
+
+/***********************************************************************
+
+	animation control
+
+***********************************************************************/
+
+void pet_guardian::Legs_Sight() {
+	rightfoot = true;
+	playAnim( ANIMCHANNEL_LEGS, "sight" );
+	while( !animDone( ANIMCHANNEL_LEGS, GUARDIAN_SIGHT_TO_IDLE ) ) {
+		waitFrame();
+	}
+	
+	finishAction( "sight" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", GUARDIAN_SIGHT_TO_IDLE );
+}
+
+void pet_guardian::Legs_Death() {
+	playAnim( ANIMCHANNEL_LEGS, "death" );
+	// never exit
+	waitUntil( 0 );
+}
+
+void pet_guardian::Legs_Pain() {
+	float nextpain;
+	float currenttime;
+
+	rightfoot = true;
+	playAnim( ANIMCHANNEL_LEGS, "pain" );
+
+	nextpain = sys.getTime() + GUARDIAN_PAIN_DELAY;
+	
+	while( !animDone( ANIMCHANNEL_LEGS, GUARDIAN_PAIN_TO_IDLE ) ) {
+		if ( AI_PAIN ) {
+			currenttime = sys.getTime();
+			if ( currenttime > nextpain ) {
+				animState( ANIMCHANNEL_LEGS, "Legs_Pain", GUARDIAN_PAIN_TO_PAIN );
+			}
+		}
+		waitFrame();
+	}
+	
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", GUARDIAN_PAIN_TO_IDLE );
+}
+
+void pet_guardian::Legs_RangeAttack() {
+	rightfoot = true;
+	playAnim( ANIMCHANNEL_LEGS, "range_attack" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, GUARDIAN_RANGEATTACK_TO_IDLE ) ) {
+		preventPain( 1 );
+		waitFrame();
+	}
+	
+	preventPain( 1 );
+	waitFrame();
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", GUARDIAN_RANGEATTACK_TO_IDLE );
+}
+
+void pet_guardian::Legs_MeleeAttack() {
+	rightfoot = true;
+	playAnim( ANIMCHANNEL_LEGS, "melee_attack" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, GUARDIAN_MELEE_TO_IDLE ) ) {
+		preventPain( 1 );
+		waitFrame();
+	}
+	
+	preventPain( 1 );
+	waitFrame();
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", GUARDIAN_MELEE_TO_IDLE );
+}
+
+void pet_guardian::Legs_Walk_Melee_Left() {
+	in_melee = true;
+	rightfoot = false;
+	playAnim( ANIMCHANNEL_LEGS, "walk_attack_left" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 0 ) ) {
+		preventPain( 1 );
+		waitFrame();
+	}
+	
+	preventPain( 1 );
+	in_melee = false;
+
+	if ( testMeleeAttack() && AI_ENEMY_IN_FOV ) {
+		animState( ANIMCHANNEL_LEGS, "Legs_Walk_Melee_Left", 0 );
+	} else {
+		animState( ANIMCHANNEL_LEGS, "Legs_Walk", 0 );
+	}
+}
+
+void pet_guardian::Legs_Walk_Melee_Right() {
+	in_melee = true;
+	rightfoot = true;
+	playAnim( ANIMCHANNEL_LEGS, "walk_attack_right" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 0 ) ) {
+		preventPain( 1 );
+		waitFrame();
+	}
+	
+	in_melee = false;
+	preventPain( 1 );
+
+	if ( testMeleeAttack() && AI_ENEMY_IN_FOV ) {
+		animState( ANIMCHANNEL_LEGS, "Legs_Walk_Melee_Right", 0 );
+	} else {
+		animState( ANIMCHANNEL_LEGS, "Legs_Walk", 0 );
+	}
+}
+
+void pet_guardian::Legs_Walk() {
+	if ( rightfoot ) {
+		if ( testMeleeAttack() && AI_ENEMY_IN_FOV ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Walk_Melee_Right", 0 );
+		}
+		playAnim( ANIMCHANNEL_LEGS, "walk_right" );
+	} else {
+		if ( testMeleeAttack() && AI_ENEMY_IN_FOV ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Walk_Melee_Left", 0 );
+		}
+		playAnim( ANIMCHANNEL_LEGS, "walk_left" );
+	}
+	eachFrame {
+		if ( AI_PAIN ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Pain", GUARDIAN_WALK_TO_PAIN );
+		}
+		if ( !AI_FORWARD ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Idle", GUARDIAN_WALK_TO_IDLE );
+		}
+
+		if ( animDone( ANIMCHANNEL_LEGS, 0 ) ) {
+			if ( charge ) {
+				animState( ANIMCHANNEL_LEGS, "Legs_Charge", GUARDIAN_WALK_TO_CHARGE );
+			}
+			rightfoot = !rightfoot;
+			if ( rightfoot ) {
+				if ( testMeleeAttack() && AI_ENEMY_IN_FOV ) {
+					animState( ANIMCHANNEL_LEGS, "Legs_Walk_Melee_Right", 0 );
+				}
+				playAnim( ANIMCHANNEL_LEGS, "walk_right" );
+			} else {
+				if ( testMeleeAttack() && AI_ENEMY_IN_FOV ) {
+					animState( ANIMCHANNEL_LEGS, "Legs_Walk_Melee_Left", 0 );
+				}
+				playAnim( ANIMCHANNEL_LEGS, "walk_left" );
+			}
+
+		}
+	}
+}
+
+void pet_guardian::Legs_Run_Melee_Left() {
+	in_melee = true;
+	rightfoot = false;
+	attackBegin( "damage_guardianCharge" );
+	playAnim( ANIMCHANNEL_LEGS, "run_attack_left" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 0 ) ) {
+		preventPain( 1 );
+		waitFrame();
+	}
+	
+	attackEnd();
+	preventPain( 1 );
+	in_melee = false;
+
+	boolean canMelee = testMeleeAttack() && AI_ENEMY_IN_FOV;
+	if ( canMelee || testAnimAttack( "run_attack_left" ) ) {
+		animState( ANIMCHANNEL_LEGS, "Legs_Run_Melee_Left", 0 );
+	} else {
+		animState( ANIMCHANNEL_LEGS, "Legs_Charge", 0 );
+	}
+}
+
+void pet_guardian::Legs_Run_Melee_Right() {
+	in_melee = true;
+	rightfoot = true;
+	attackBegin( "damage_guardianCharge" );
+	playAnim( ANIMCHANNEL_LEGS, "run_attack_right" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 0 ) ) {
+		preventPain( 1 );
+		waitFrame();
+	}
+	
+	attackEnd();
+	in_melee = false;
+	preventPain( 1 );
+
+	boolean canMelee = testMeleeAttack() && AI_ENEMY_IN_FOV;
+	if ( canMelee || testAnimAttack( "run_attack_right" ) ) {
+		animState( ANIMCHANNEL_LEGS, "Legs_Run_Melee_Right", 0 );
+	} else {
+		animState( ANIMCHANNEL_LEGS, "Legs_Charge", 0 );
+	}
+}
+
+void pet_guardian::Legs_Charge() {
+	boolean canMelee = testMeleeAttack() && AI_ENEMY_IN_FOV;
+
+	if ( rightfoot ) {
+		if ( canMelee || testAnimAttack( "run_attack_right" ) ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Run_Melee_Right", 0 );
+		}
+		playAnim( ANIMCHANNEL_LEGS, "run_right" );
+	} else {
+		if ( canMelee || testAnimAttack( "run_attack_left" ) ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Run_Melee_Left", 0 );
+		}
+		playAnim( ANIMCHANNEL_LEGS, "run_left" );
+	}
+
+	eachFrame {
+		if ( AI_PAIN ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Pain", GUARDIAN_CHARGE_TO_PAIN );
+		}
+		if ( animDone( ANIMCHANNEL_LEGS, 0 ) ) {
+				charge = false;
+				animState( ANIMCHANNEL_LEGS, "Legs_Walk", 0 );
+			}
+		
+	}
+}
+
+void pet_guardian::Legs_Lost() {
+	rightfoot = true;
+	idleAnim( ANIMCHANNEL_LEGS, "lost_enemy" );
+
+	eachFrame {
+		if ( AI_PAIN ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Pain", GUARDIAN_LOST_TO_PAIN );
+		}
+		if ( AI_FORWARD ) {
+			if ( charge ) {
+				animState( ANIMCHANNEL_LEGS, "Legs_Charge", GUARDIAN_LOST_TO_CHARGE );
+			} else {
+				animState( ANIMCHANNEL_LEGS, "Legs_Walk", GUARDIAN_LOST_TO_WALK );
+			}
+		}
+		if ( sightEnemyTime >= sys.getTime() ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Idle", GUARDIAN_LOST_TO_IDLE );
+		}
+	}
+}
+
+void pet_guardian::Legs_Idle() {
+	idleAnim( ANIMCHANNEL_LEGS, "idle" );
+
+	eachFrame {
+		if ( AI_PAIN ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_Pain", GUARDIAN_IDLE_TO_PAIN );
+		}
+		if ( AI_FORWARD ) {
+			if ( charge ) {
+				animState( ANIMCHANNEL_LEGS, "Legs_Charge", GUARDIAN_IDLE_TO_CHARGE );
+			} else {
+				animState( ANIMCHANNEL_LEGS, "Legs_Walk", GUARDIAN_IDLE_TO_WALK );
+			}
+		}
+		if ( getEnemy() ) {
+			if ( sightEnemyTime < sys.getTime() ) {
+				animState( ANIMCHANNEL_LEGS, "Legs_Lost", GUARDIAN_IDLE_TO_LOST );
+			}
+		}
+	}
+}
+
+void pet_guardian::Legs_SpawnSeeker() {
+	rightfoot = true;
+	playAnim( ANIMCHANNEL_LEGS, "spawn_seeker" );
+	while( !animDone( ANIMCHANNEL_LEGS, GUARDIAN_SPAWN_TO_IDLE ) ) {
+		preventPain( 1 );
+		waitFrame();
+	}
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", GUARDIAN_SPAWN_TO_IDLE );
+}
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+pet_guardian::init
+=====================
+*/
+void pet_guardian::init() {
+	rightfoot = true;
+	charge = false;
+	setMoveType( MOVETYPE_ANIM );
+	//ignoreDamage();
+	sightEnemyTime = -1;
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 0 );
+	setState( "state_Begin" );
+}
+// State Begin
+void pet_guardian::state_Begin() {
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 0 );
+	monster_begin();
+	setMoveType( MOVETYPE_ANIM );
+	setState( "state_Idle" );
+}
+
+/*
+=====================
+pet_guardian::sightEnemy
+=====================
+*/
+void pet_guardian::sightEnemy() {
+	sightEnemyTime = sys.getTime() + 0.5;
+	locateEnemy();
+}
+
+/*
+=====================
+pet_guardian::state_Idle
+=====================
+*/
+void pet_guardian::state_Idle() {
+	wait_for_enemy();	
+	faceEnemy();
+	// don't go into lost anim for a bit
+	//sightEnemyTime = sys.getTime() + 20;
+	//animState( ANIMCHANNEL_LEGS, "Legs_Sight", GUARDIAN_IDLE_TO_SIGHT );
+	//waitAction( "sight" );
+	nextAttack = RandomTime( PETGUARDIAN_RANGE_ATTACK_DELAY );
+	setState( "state_Combat" );
+}
+
+/*
+=====================
+pet_guardian::state_Killed
+=====================
+*/
+void pet_guardian::state_Killed() {
+	AI_DEAD = true;
+	stopMove();
+	animState( ANIMCHANNEL_LEGS, "Legs_Death", 0 );
+	animState( ANIMCHANNEL_TORSO, "Torso_Death", 0 );
+	//waitAction( "dead" );	
+	//stopThinking();
+	setState( "state_Dead" );
+}
+
+/*
+=====================
+pet_guardian::state_Combat
+=====================
+*/
+
+void pet_guardian::state_Combat() {
+	while( 1 ) {
+		if ( AI_ENEMY_DEAD ) {
+			enemy_dead();
+			continue;
+		}
+		if ( in_melee ) {
+			waitFrame();
+			continue;
+		}
+		moveToEnemy();
+		if ( !inAnimState( ANIMCHANNEL_TORSO, "Legs_Pain" ) ) {
+			if ( AI_DEST_UNREACHABLE || ( sys.getTime() >= nextAttack ) ) {
+				if ( enemyRange() < PETGUARDIAN_RANGE_ATTACK_RANGE ) {
+					if ( canHitEnemy() ) {
+						combat_range();
+						waitFrame();
+						continue;
+					}
+				}
+			} else if ( enemyRange() > PETGUARDIAN_CHARGE_ATTACK_RANGE ) {
+				if ( canHitEnemy() ) {
+					combat_charge();
+					waitFrame();
+					continue;
+				}
+			}
+		}
+		if ( testMeleeAttack() && AI_ENEMY_IN_FOV ) {
+			combat_melee();
+		} 
+		waitFrame();
+	}
+}
+
+
+/*
+=====================
+pet_guardian::combat_melee
+=====================
+*/
+void pet_guardian::combat_melee() {
+	stopMove();
+	//turnToEnemy();
+	animState( ANIMCHANNEL_LEGS, "Legs_MeleeAttack", GUARDIAN_IDLE_TO_MELEE );
+	while( inAnimState( ANIMCHANNEL_LEGS, "Legs_MeleeAttack" ) ) {
+		waitFrame();
+	}
+}
+
+/*
+=====================
+pet_guardian::combat_range
+=====================
+*/
+void pet_guardian::combat_range() {
+	sys.println("^5RANGE");
+	faceEnemy();
+	stopMove();
+	animState( ANIMCHANNEL_LEGS, "Legs_RangeAttack", GUARDIAN_IDLE_TO_RANGE );
+	while( inAnimState( ANIMCHANNEL_LEGS, "Legs_RangeAttack" ) ) {
+		waitFrame();
+	}
+	nextAttack = DelayTime( PETGUARDIAN_RANGE_ATTACK_DELAY );
+}
+
+/*
+=====================
+pet_guardian::combat_charge
+=====================
+*/
+void pet_guardian::combat_charge() {
+	charge = true;
+	moveToEnemy();
+	while( charge ) {
+		waitFrame();
+	}
+	stopMove();
+	charge = false;
+}
+
+/*
+=====================
+pet_guardian::pound_impact
+=====================
+*/
+void pet_guardian::pound_impact( string joint ) {
+	string	entname;
+	entity	explosion;
+	float	handJoint;
+	vector	org;
+
+	handJoint = getJointHandle( joint );
+	org = getJointPos( handJoint );
+
+	sys.radiusDamage( org, self, self, $player1, "damage_guardianPoundGround", 5.0 ); // Changed from 1.0
+
+	entname = getKey( "def_poundground" );
+	explosion = sys.spawn( entname );
+	explosion.setOrigin( org - '0 0 32');
+	explosion.setShaderParm( 4, -sys.getTime() );	
+	sys.wait( 0.75 );
+	explosion.remove();
+}
+
+/*
+=====================
+pet_guardian::pound_attack
+=====================
+*/
+void pet_guardian::pound_attack( string joint ) {
+	float	handJoint;
+	vector	org;
+	vector	ang;
+	float	i;
+
+	handJoint = getJointHandle( joint );
+	org = getJointPos( handJoint );
+
+	sys.radiusDamage( org, self, self, $player1, "damage_guardianPoundGround", 4.0 );
+
+	ang = getAngles();
+	for( i = 0; i < PETGUARDIAN_NUM_PROJECTILES; i++ ) {
+		ang_y += 360 / PETGUARDIAN_NUM_PROJECTILES;
+		launchMissile( org, ang );
+	}
+
+	thread pound_impact( joint );
+}
+
+/*
+=====================
+pet_guardian::pound_attack_left
+=====================
+*/
+void pet_guardian::pound_attack_left() {
+	pound_attack( "lhand" );
+}
+
+/*
+=====================
+pet_guardian::pound_attack_right
+=====================
+*/
+void pet_guardian::pound_attack_right() {
+	pound_attack( "rhand" );
+}
+
+/*
+=====================
+pet_guardian::smash_ground
+=====================
+*/
+void pet_guardian::smash_ground() {
+	float	handJoint;
+	vector	org1, org2, org;
+	vector	ang;
+	float	i;
+	
+	thread pound_impact( "lhand" );
+	thread pound_impact( "rhand" );
+
+	handJoint = getJointHandle( "lhand" );
+	org1 = getJointPos( handJoint );
+	handJoint = getJointHandle( "rhand" );
+	org2 = getJointPos( handJoint );
+	org = ( org1 + org2 ) * 0.5;
+
+	ang = getAngles();
+	for( i = 0; i < PETGUARDIAN_NUM_PROJECTILES; i++ ) {
+		ang_y += 360 / PETGUARDIAN_NUM_PROJECTILES;
+		launchMissile( org, ang );
+	}
+}

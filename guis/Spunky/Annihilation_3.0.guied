@@ -1,0 +1,14 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	windowDef unnamed
+	{
+		rect	-18,67,443,63
+		visible	1
+		forecolor	0,1,1,1
+		text	"Annihilation 3.0"
+		textscale	1
+		textalign	1
+		font	"fonts/english"
+	}
+}

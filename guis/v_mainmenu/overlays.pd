@@ -1,0 +1,2015 @@
+//********************************************************************************************************************************//
+
+//--TOP OVERLAYS--//
+
+//********************************************************************************************************************************//
+
+// DEFAULT BACKGROUND
+	windowDef DefaultBackground {
+		rect		0, 0, 640, 0
+		backcolor 	0, 0, 0, 0
+//		noevents        1
+
+		//background part 1
+		windowDef DefBgMain1 {
+			rect		160, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 2
+		windowDef DefBgMain2a {
+			rect		192, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain2b {
+			rect		224, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain2c {
+			rect		256, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain2d {
+			rect		288, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain2e {
+			rect		320, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain2f {
+			rect		352, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain2g {
+			rect		384, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain2h {
+			rect		416, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 3
+		windowDef DefBgMain3 {
+			rect		448, 128, -32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 4
+		windowDef DefBgMain4a {
+			rect		160, 160, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+		windowDef DefBgMain4b {
+			rect		160, 192, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 5
+		windowDef DefBgMain5 {
+			rect		192, 160, 256, 64
+			backcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 6
+		windowDef DefBgMain6a {
+			rect		448, 160, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+ 			noevents	1
+		}
+		windowDef DefBgMain6b {
+			rect		448, 192, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 7
+		windowDef DefBgMain7 {
+			rect		160, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 8
+		windowDef DefBgMain8a {
+			rect		192, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain8b {
+			rect		224, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain8c {
+			rect		256, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain8d {
+			rect		288, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain8e {
+			rect		320, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain8f {
+			rect		352, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain8g {
+			rect		384, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		windowDef DefBgMain8h {
+			rect		416, 224, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+		//background part 9
+		windowDef DefBgMain9 {
+			rect		448, 224, -32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,0
+			noevents	1
+		}
+
+	//TEXTs
+		windowDef DefBg {
+			rect		160, 140, 320, 96
+			visible		0
+
+			windowDef DefBgTitleText {
+				rect		18, 8, 320, 20
+				text		""
+				textscale	0.23
+				textaligny	-3
+				forecolor	1, 1, 1, 1
+			        noevents	1
+			}
+			windowDef DefBgTitleBar {
+				rect		16, 20, 288, 1
+				backcolor	0.6 ,0.8 ,1 ,0.2
+				noevents	1
+			}
+
+			windowDef DefBgText {
+				rect		22, 22, 276, 48
+				text		""
+				forecolor	1, 1, 1, 1
+				textscale	0.22
+				font "fonts/bank"
+			        noevents	1
+			}
+			windowDef DefBgText2 {
+				rect		22, 54, 276, 48
+				text		""
+				forecolor	1, 1, 1, 1
+				textscale	0.22
+				font "fonts/bank"
+			        noevents	1
+			}
+		}
+	}
+
+
+// OVERWRITE SAVEGAME
+	windowDef OverwriteSaveGame {
+		rect		0, 0, 640, 0
+		backcolor 	0, 0, 0, 0
+		modal		1
+
+	        windowDef OverwriteSaveGameWindows {
+	        	rect		160, 140, 320, 96
+	         	visible         1
+
+         //OK BUTTON
+			//select button 2
+			windowDef OSGBtn1 {
+				rect		60, 68, 133, 32
+
+				windowDef OSGBtn1L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef OSGBtn1M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef OSGBtn1R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef OSGBtn1LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef OSGBtn1MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef OSGBtn1RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef OSGBtn1LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef OSGBtn1MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef OSGBtn1RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //OK TEXT
+			windowDef OSGOkBtnText {
+				rect		66, 74, 82, 19
+				text		"#str_02013"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, .75
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "OSGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "OSGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "OSGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "OSGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "OSGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "OSGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02309" ;
+					set "ToolTip2::text" "#str_02309" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "OSGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "OSGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "OSGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_chirpconnect ; saveGame 1" ;
+					resetTime "AnimOverwriteSaveGameDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "OSGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "OSGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "OSGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02310" ;
+					set "ToolTip2::text" "#str_02310" ;
+				}
+			}
+
+         //CANCEL BUTTON
+			//select button 2
+			windowDef OSGBtn2 {
+				rect		166, 68, 133, 32
+
+				windowDef OSGBtn2L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef OSGBtn2M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef OSGBtn2R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef OSGBtn2LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef OSGBtn2MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef OSGBtn2RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef OSGBtn2LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef OSGBtn2MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef OSGBtn2RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //CANCEL TEXT
+			windowDef OSGCancelBtnText {
+				rect		172, 74, 82, 19
+				text		"#str_00124"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, 1
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "OSGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "OSGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "OSGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "OSGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "OSGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "OSGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02311" ;
+					set "ToolTip2::text" "#str_02311" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "OSGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "OSGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "OSGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "OSGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+					set "exitanim" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuerror" ;
+					resetTime "AnimOverwriteSaveGameDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "OSGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "OSGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "OSGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "OSGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "OSGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "OSGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02312" ;
+					set "ToolTip2::text" "#str_02312" ;
+				}
+	         	}
+		}
+	}
+
+// DELETE SAVEGAME
+	windowDef DeleteSavedGame {
+		rect		0, 0, 640, 0
+		backcolor 	0, 0, 0, 0
+		modal		1
+
+	        windowDef DeleteSavedGameWindows {
+	        	rect		160, 140, 320, 96
+	         	visible         1
+
+         //OK BUTTON
+			//select button 2
+			windowDef DSGBtn1 {
+				rect		60, 68, 133, 32
+
+				windowDef DSGBtn1L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef DSGBtn1M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef DSGBtn1R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef DSGBtn1LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef DSGBtn1MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef DSGBtn1RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef DSGBtn1LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef DSGBtn1MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef DSGBtn1RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //OK TEXT
+			windowDef DSGOkBtnText {
+				rect		66, 74, 82, 19
+				text		"#str_02315"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, .75
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "DSGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "DSGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "DSGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "DSGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "DSGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "DSGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02316" ;
+					set "ToolTip2::text" "#str_02316" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "DSGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "DSGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "DSGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"deleteGame ; play guisounds_chirpconnect" ;
+					resetTime "AnimDeleteSavedGameDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "DSGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "DSGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "DSGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "LGCBtn1" "-1" ;
+					resetTime "LGCBtn2" "-1" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02317" ;
+					set "ToolTip2::text" "#str_02317" ;
+				}
+			}
+
+         //CANCEL BUTTON
+			//select button 2
+			windowDef DSGBtn2 {
+				rect		166, 68, 133, 32
+
+				windowDef DSGBtn2L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef DSGBtn2M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef DSGBtn2R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef DSGBtn2LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef DSGBtn2MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef DSGBtn2RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef DSGBtn2LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef DSGBtn2MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef DSGBtn2RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //CANCEL TEXT
+			windowDef DSGCancelBtnText {
+				rect		172, 74, 82, 19
+				text		"#str_00124"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, 1
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "DSGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "DSGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "DSGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "DSGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "DSGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "DSGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02318" ;
+					set "ToolTip2::text" "#str_02318" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "DSGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "DSGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "DSGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "DSGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+					set "exitanim" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuerror" ;
+					resetTime "AnimDeleteSavedGameDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "DSGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "DSGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "DSGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "DSGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "DSGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "DSGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02319" ;
+					set "ToolTip2::text" "#str_02319" ;
+				}
+	         	}
+		}
+	}
+
+//RESET ALL SETTINGS
+	windowDef ResetDefaultGame {
+		rect		0, 0, 640, 0
+		backcolor 	0, 0, 0, 0
+		modal		1
+
+	        windowDef ResetDefaultGameWindows {
+	        	rect		160, 140, 320, 96
+	         	visible         1
+
+         //OK BUTTON
+			//select button 2
+			windowDef RDGBtn1 {
+				rect		60, 68, 133, 32
+
+				windowDef RDGBtn1L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef RDGBtn1M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef RDGBtn1R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef RDGBtn1LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef RDGBtn1MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef RDGBtn1RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef RDGBtn1LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef RDGBtn1MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef RDGBtn1RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //OK TEXT
+			windowDef RDGOkBtnText {
+				rect		66, 74, 82, 19
+				text		"#str_02322"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, .75
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "RDGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "RDGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "RDGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "RDGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "RDGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "RDGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_04132" ;
+					set "ToolTip2::text" "#str_04132" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "RDGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "RDGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "RDGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"exec cvar_restart ; play guisounds_chirpconnect" ;
+					resetTime "AnimResetDefaultGameDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "RDGBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "RDGBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "RDGBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_04133" ;
+					set "ToolTip2::text" "#str_04133" ;
+				}
+			}
+
+         //CANCEL BUTTON
+			//select button 2
+			windowDef RDGBtn2 {
+				rect		166, 68, 133, 32
+
+				windowDef RDGBtn2L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef RDGBtn2M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef RDGBtn2R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef RDGBtn2LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef RDGBtn2MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef RDGBtn2RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef RDGBtn2LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef RDGBtn2MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef RDGBtn2RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //CANCEL TEXT
+			windowDef RDGCancelBtnText {
+				rect		172, 74, 82, 19
+				text		"#str_00124"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, 1
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "RDGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "RDGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "RDGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "RDGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "RDGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "RDGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_04134" ;
+					set "ToolTip2::text" "#str_04134" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "RDGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "RDGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "RDGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "RDGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+					set "exitanim" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuerror" ;
+					resetTime "AnimResetDefaultGameDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "RDGBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "RDGBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "RDGBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "RDGBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "RDGBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "RDGBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_04135" ;
+					set "ToolTip2::text" "#str_04135" ;
+				}
+	         	}
+		}
+	}
+
+// RELOAD ENGINE
+	windowDef ReloadEngine {
+		rect		0, 0, 640, 0
+		backcolor 	0, 0, 0, 0
+		modal		1
+
+	        windowDef ReloadEnginewindows {
+	        	rect		160, 140, 320, 96
+	         	visible         1
+
+         //OK BUTTON
+			//select button 2
+			windowDef REBtn1 {
+				rect		60, 68, 133, 32
+
+				windowDef REBtn1L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef REBtn1M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef REBtn1R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef REBtn1LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef REBtn1MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef REBtn1RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef REBtn1LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef REBtn1MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef REBtn1RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //OK TEXT
+			windowDef REOkBtnText {
+				rect		66, 74, 82, 19
+				text		"#str_02013"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, .75
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "REBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "REBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "REBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "REBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "REBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "REBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_3666037" ;
+					set "ToolTip2::text" "#str_3666037" ;
+					set "exitanim" "1" ;
+				}
+				onMouseExit {
+					if ("exitanim" == 1) { 
+						transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				                transition "REBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "REBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "REBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "REBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					        transition "REBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					        transition "REBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+						resetTime "ToolTip2" "0" ;
+						set "exitanim" "0" ;					
+					}
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuclickup" ; 
+ 				        set	"cmd"	"exec reloadengine" ;
+				}
+			}
+
+         //CANCEL BUTTON
+			//select button 2
+			windowDef REBtn2 {
+				rect		166, 68, 133, 32
+
+				windowDef REBtn2L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef REBtn2M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef REBtn2R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef REBtn2LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef REBtn2MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef REBtn2RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef REBtn2LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef REBtn2MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef REBtn2RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //CANCEL TEXT
+			windowDef RECancelBtnText {
+				rect		172, 74, 82, 19
+				text		"#str_00124"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, 1
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "REBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "REBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "REBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "REBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "REBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "REBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_3666038" ;
+					set "ToolTip2::text" "#str_3666038" ;
+					set "exitanim" "1" ;
+				}
+				onMouseExit {
+					if ("exitanim" == 1) { 
+						transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				                transition "REBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "REBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "REBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "REBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					        transition "REBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					        transition "REBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+						resetTime "ToolTip2" "0" ;
+						set "exitanim" "0" ;					
+					}
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuerror" ;
+
+					resetTime "AnimOptionsToMain" "0" ;
+
+					resetTime "AnimReloadEngineDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "REBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "REBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "REBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "REBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "REBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "REBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					set "exitanim" "0" ;
+					
+					resetTime "ToolTip1" "0" ;
+				}
+	         	}
+		}
+	}
+
+// Video RESTART
+	windowDef VideoRestart {
+		rect		0, 0, 640, 0
+		backcolor 	0, 0, 0, 0
+		modal		1
+
+	        windowDef VideoRestartWindows {
+	        	rect		160, 140, 320, 96
+	         	visible         1
+
+         //OK BUTTON
+			//select button 2
+			windowDef VRBtn1 {
+				rect		60, 68, 133, 32
+
+				windowDef VRBtn1L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef VRBtn1M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef VRBtn1R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef VRBtn1LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef VRBtn1MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef VRBtn1RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef VRBtn1LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef VRBtn1MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef VRBtn1RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //OK TEXT
+			windowDef VROkBtnText {
+				rect		66, 74, 82, 19
+				text		"#str_02013"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, .75
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "VRBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "VRBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "VRBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "VRBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "VRBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "VRBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_3666037" ;
+					set "ToolTip2::text" "#str_3666037" ;
+					set "exitanim" "1" ;
+				}
+				onMouseExit {
+					if ("exitanim" == 1) { 
+						transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				                transition "VRBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "VRBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "VRBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "VRBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					        transition "VRBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					        transition "VRBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+						resetTime "ToolTip2" "0" ;
+						set "exitanim" "0" ;					
+					}
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_chirpconnect ; video restart" ;
+					resetTime "AnimVideoRestartDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "VRBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "VRBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "VRBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "VRBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "VRBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "VRBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+				}
+			}
+
+         //CANCEL BUTTON
+			//select button 2
+			windowDef VRBtn2 {
+				rect		166, 68, 133, 32
+
+				windowDef VRBtn2L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef VRBtn2M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef VRBtn2R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef VRBtn2LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef VRBtn2MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef VRBtn2RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef VRBtn2LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef VRBtn2MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef VRBtn2RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //CANCEL TEXT
+			windowDef VRCancelBtnText {
+				rect		172, 74, 82, 19
+				text		"#str_00124"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, 1
+				visible 	1
+				wantenter	1
+				float "exitanim" 0
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "VRBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "VRBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "VRBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "VRBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "VRBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "VRBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_3666038" ;
+					set "ToolTip2::text" "#str_3666038" ;
+					set "exitanim" "1" ;
+				}
+				onMouseExit {
+					if ("exitanim" == 1) { 
+						transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				                transition "VRBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "VRBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "VRBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					        transition "VRBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					        transition "VRBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					        transition "VRBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+						resetTime "ToolTip2" "0" ;
+						set "exitanim" "0" ;					
+					}
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuerror" ;
+
+					resetTime "AnimVideoRestartDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "VRBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "VRBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "VRBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "VRBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "VRBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "VRBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					set "exitanim" "0" ;
+					
+					resetTime "ToolTip1" "0" ;
+				}
+	         	}
+		}
+	}
+
+//QUIT DOOM 3
+	windowDef QuitDoom {
+		rect		0, 0, 640, 0
+		backcolor 	0, 0, 0, 0
+		modal		1
+
+	        windowDef QuitDoomwindows {
+	        	rect		160, 140, 320, 96
+	         	visible         1
+
+         //YES BUTTON
+			//select button 1
+			windowDef QDBtn1 {
+				rect		60, 68, 133, 32
+
+				windowDef QDBtn1L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef QDBtn1M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef QDBtn1R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef QDBtn1LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QDBtn1MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QDBtn1RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QDBtn1LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef QDBtn1MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef QDBtn1RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //YES TEXT
+			windowDef QDOkBtnText {
+				rect		66, 74, 82, 19
+				text		"#str_02308"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, .75
+				visible 	1
+				wantenter	1
+				float quitclick 0
+				notime 1
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "QDBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_01994" ;
+					set "ToolTip1::text" "#str_01994" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "QDBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuclickup" ;
+					resetTime "0" ;
+				}
+				onTime 400 {
+					set	"cmd"	"quit" ; 
+				}
+			}
+
+         //NO BUTTON
+			//select button 2
+			windowDef QDBtn2 {
+				rect		166, 68, 133, 32
+
+				windowDef QDBtn2L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef QDBtn2M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef QDBtn2R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef QDBtn2LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QDBtn2MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QDBtn2RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QDBtn2LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef QDBtn2MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef QDBtn2RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //NO TEXT
+			windowDef QDCancelBtnText {
+				rect		172, 74, 82, 19
+				text		"#str_04144"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, 1
+				visible 	1
+				wantenter	1
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "QDBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_01995" ;
+					set "ToolTip1::text" "#str_01995" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "QDBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "QDBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "QDBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "QDBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "QDBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "QDBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuerror" ;
+
+//					resetTime "AnimOptionsToMain" "0" ;
+
+					resetTime "AnimQuitDoomDown" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "QDBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QDBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QDBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					set "exitanim" "0" ;
+					
+					resetTime "ToolTip1" "0" ;
+				}
+	         	}
+		}
+	}
+
+// QUIT GAME TO MENU
+	windowDef QuitToMenu {
+		rect		0, 0, 640, 0
+		backcolor 	0, 0, 0, 0
+		modal		1
+
+	        windowDef QuitToMenuWindows {
+	        	rect		160, 140, 320, 96
+	         	visible         1
+
+         //YES BUTTON
+			//select button 1
+			windowDef QTMBtn1 {
+				rect		60, 68, 133, 32
+
+				windowDef QTMBtn1L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef QTMBtn1M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef QTMBtn1R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef QTMBtn1LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QTMBtn1MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QTMBtn1RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QTMBtn1LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef QTMBtn1MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef QTMBtn1RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //YES TEXT
+			windowDef QTMOkBtnText {
+				rect		66, 74, 82, 19
+				text		"#str_02308"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, .75
+				visible 	1
+				wantenter	1
+				float quitclick 0
+				notime 1
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "QTMBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_02217" ;
+					set "ToolTip2::text" "#str_02217" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "QTMBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn1LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn1MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn1RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+				}
+
+				onAction {
+					set       "cmd"	"play guisounds_chirpconnect" ;
+					set       "cmd"	"exec disconnect" ;
+					resetTime "AnimQuitToMenuDown" "0" ;
+					resetTime "ToolTip2" "0" ;
+					set       "desktop::selected" "0" ;
+				}
+			}
+
+         //NO BUTTON
+			//select button 2
+			windowDef QTMBtn2 {
+				rect		166, 68, 133, 32
+
+				windowDef QTMBtn2L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef QTMBtn2M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef QTMBtn2R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef QTMBtn2LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QTMBtn2MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QTMBtn2RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef QTMBtn2LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef QTMBtn2MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef QTMBtn2RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+          //NO TEXT
+			windowDef QTMCancelBtnText {
+				rect		172, 74, 82, 19
+				text		"#str_04144"
+				textscale	0.25
+				textalign	1
+				textaligny	0
+				forecolor	0.6, 1, 1, 1
+				visible 	1
+				wantenter	1
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 .75" "1 1 1 1" "250" ;
+					transition "QTMBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_01995" ;
+					set "ToolTip1::text" "#str_01995" ;
+				}
+				onMouseExit {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+			                transition "QTMBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "QTMBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "QTMBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+				        transition "QTMBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "QTMBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+				        transition "QTMBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					resetTime "ToolTip2" "0" ;
+				}
+
+				onAction {
+					set	"cmd"	"play guisounds_menuerror" ;
+
+					resetTime "AnimQuitToMenuDown" "0" ;
+					set "desktop::selected" "0" ;
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 .75" "250" ;
+				        transition "QTMBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 1" "250" ;
+					transition "QTMBtn2LH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn2MH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+					transition "QTMBtn2RH::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0" "250" ;
+
+					set "exitanim" "0" ;
+					
+					resetTime "ToolTip1" "0" ;
+				}
+	         	}
+		}
+	}
+
+	windowDef ToolTip1 {
+		rect		17, 0, 0, 12
+		text		"#str_01997"
+		font		"fonts/bank"
+		textscale 	0.20
+		forecolor	1, 1, 1, 0
+		notime		1
+		noevents	1
+		textaligny	-4
+		visible		0
+
+		onTime 0 {
+			set "ToolTip2::tipoff" "0" ;
+			transition "rect" "17 0 0 12" "17 0 370 12" "150" ;
+			transition "Tooltip2::rect" "17 470 0 10" "17 470 370 10" "150" ;
+			transition "forecolor" "1 1 1 0.5" "1 1 1 0.2" "250" ;
+			transition "Tooltip2::forecolor" "1 1 1 0.5" "1 1 1 0.2" "250" ;
+		}
+	}
+
+	windowDef ToolTip2 {
+		rect		17, 470, 0, 10
+		text		"#str_01998"
+		font		"fonts/bank"
+		textscale 	0.20
+		forecolor	1, 1, 1, 0
+		notime		1
+		noevents	1
+		float tipoff	1
+		textaligny	-6
+
+		onTime 0 {
+			set "tipoff" "1" ;
+			transition "Tooltip1::rect" "17 0 370 12" "17 0 0 12" "50" ;
+			transition "rect" "17 470 370 10" "17 470 0 10" "50" ;
+			transition "forecolor" "1 1 1 0.3" "1 1 1 0" "50" ;
+			transition "Tooltip1::forecolor" "1 1 1 0.3" "1 1 1 0" "50" ;
+		}
+		onTime 250 {
+			if ("tipoff" == 1) {
+				set "rect" "17 -7 0 19" ;
+				set "Tooltip1::rect" "17 461 0 19" ;
+				set "forecolor" "1 1 1 0" ;
+				set "Tooltip1::forecolor" "1 1 1 0" ;
+			}
+		}
+	}
+
+	windowDef CreditsTip {
+		rect		8, 414, 480, 80
+		text		"#str_3666049"
+		font		"fonts/bank"
+		textscale 	0.2
+		forecolor	1, 1, 1, 0
+		notime		1
+		noevents	1
+		textaligny	-4
+		visible		0
+
+		onTime 0 {
+			set "forecolor" "1 1 1 0" ;
+		}
+		onTime 50 {
+			set "visible" "1" ;
+		}
+
+		onTime 1700 {
+			transition "forecolor" "1 1 1 0" "1 1 1 0.2" "800" ;
+		}
+	}
+
+	windowDef BlackFade {
+		rect		0, 0, 640, 480
+		backcolor 	0, 0, 0, 1
+		modal		1
+	}

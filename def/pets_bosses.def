@@ -1,0 +1,61 @@
+/**************************************************
+	PETS: BOSSES
+**************************************************/
+
+entityDef pet_cyberdemon {
+	"inherit"					"monster_boss_cyberdemon_new" // From my Cyberdemon Ragdoll File
+	"team"						"0"
+	"npc_name"					"Cyberdemon"
+	"follow_dist"				"50"
+	"rank"						"0"
+	"def_projectile"			"projectile_rocket"
+}
+entityDef pet_vagary {
+	"inherit"					"monster_boss_vagary"
+	"team"						"0"
+	"npc_name"					"Vagary"
+	"follow_dist"				"35"
+	"rank"						"0"
+}
+entityDef pet_guardian {
+	"inherit"					"monster_boss_guardian"
+	"team"						"0"
+	"npc_name"					"Guardian"
+	"health"					"3200"
+	//"scriptobject"				"pet_guardian"
+	"ragdoll"					"monster_boss_guardian"
+	"follow_dist"				"100"
+	"model"						"pet_guardian"
+//	"def_projectile"			"projectile_petguardian_smash"
+	"rank"						"0"
+}
+entityDef pet_sabaoth {
+	"inherit"					"monster_boss_sabaoth"
+	"team"						"0"
+	"npc_name"					"Sabaoth"
+	//"scriptobject"				"pet_sabaoth"
+	"rank"						"0"
+}
+
+// Custom
+/**		Guardian	**/
+model pet_guardian {
+	inherit							monster_boss_guardian
+	anim melee_attack				models/md5/monsters/guardian/attack3.md5anim {
+		frame 15						sound_voice snd_chatter_combat
+		frame 16						melee damage_petguardianHeadButt
+	}
+}
+entityDef damage_petguardianHeadButt {
+	"inherit"			"damage_guardianHeadButt"
+	"damage"			"120"
+}
+entityDef damage_petguardian_smash_direct {
+	"inherit"			"damage_guardian_smash_direct"
+	"damage"			""
+}
+entityDef projectile_petguardian_smash {
+	"inherit"			"projectile_guardian_smash"
+	"def_damage"		"damage_petguardian_smash_direct"
+}
+

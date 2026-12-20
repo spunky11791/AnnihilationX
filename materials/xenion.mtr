@@ -1,0 +1,30 @@
+textures/xenion/xenion.tga
+{
+               qer_editorimage textures/xenion/xenion.tga
+               diffusemap textures/xenion/xenion.tga
+}
+
+textures/xenion/xeniondoom  
+{
+qer_editorimage textures/xenion/xeniondoom
+diffusemap textures/xenion/xeniondoom_d.tga  
+specularmap textures/xenion/xeniondoom_s.tga 
+bumpmap textures/xenion/xeniondoom_n.tga 
+}
+
+textures/xenion/xenionglas.tga
+{
+	translucent
+	twoSided
+	noshadows
+	sort close	
+	glass
+	qer_editorimage	textures/xenion/xenionglas.tga
+	
+	{
+	 	 blend	diffuseMap
+		map textures/xenion/xenionglas.tga
+		scale	 1 , 1
+	}
+
+}

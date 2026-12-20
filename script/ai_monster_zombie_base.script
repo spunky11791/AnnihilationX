@@ -1,0 +1,339 @@
+/***********************************************************************
+
+ai_monster_zombie_base.script
+
+base class for all zombies.  implements common behaviour.
+
+***********************************************************************/
+
+// resurrect effect constant, added by Mausus Atlas
+#define ZOMBIE_RESURRECT_DELAY				10.0	// This is the resurrect delay for normal Zombies !
+#define ZOMBIE_RESURRECT_CHANCE				0.75	// This is the resurrect chance for normal Zombies !
+#define ZSEC_RESURRECT_CHANCE				0.25	// This is the resurrect chance for HEAVY Zombies !
+//#define ZOMBIE_FLASHLIGHT_CHANCE			0.0		//0.05 Chance for a Zombie to have a flashlight !
+#define ZOMBIE_HEALTH_CHANCE				0.10	// Random health for the Zombies !
+#define ZOMBIE_RESURRECT_HEALTH_CHANCE		0.05	// Random health for the Zombies !
+#define ZOMBIE_CARREGAMENT_ATZAR			0.005	// dfm
+
+/***********************************************************************/
+
+object monster_zombie_base : monster_base {
+	boolean		can_run;
+	float		canHaveFL;
+//	float		has_flashlight;
+//	entity 		light;
+//	entity		fl;
+	entity		backpack_model;
+
+//	void		spawn_flashlight();		// dfm
+	void		carregament();			// DFM
+	void		archvile_minion();
+	boolean		can_resurrect();
+	void		state_Killed();
+	void		state_trulydead();
+};
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+monster_zombie_base::archvile_minion
+=====================
+*/
+void monster_zombie_base::archvile_minion() {
+	hide();
+	resurrect = true;
+	AI_DEAD = true;
+	//sys.error( "'" + getName() + "': Zombies cannot be minions for archviles\n" );
+}
+
+/*
+=====================
+monster_zombie_base::can_resurrect
+=====================
+*/
+boolean monster_zombie_base::can_resurrect() {
+	return false;
+}
+
+/*
+=====================
+monster_zombie_base::state_Killed
+=====================
+*/
+
+void monster_zombie_base::state_Killed() {
+  float health;
+  vector ang;
+  entity flare;
+  monster_base monster;
+  float resurrect_chance;
+
+
+  if ( sys.strLeft(getKey("classname"),14) == "monster_zombie" ) {
+	resurrect_chance = ZOMBIE_RESURRECT_CHANCE;
+  } else {
+	resurrect_chance = ZSEC_RESURRECT_CHANCE;
+  }
+
+  if ( sys.random( 1 ) < resurrect_chance ) {			// KFC chance for getting up again
+
+	stopMove();
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Death", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Death", 0 );
+
+	waitAction( "dead" );
+
+	float randomgetuptime;			// KFC random getuptime
+	randomgetuptime = (5 + sys.random(ZOMBIE_RESURRECT_DELAY));
+
+	sys.wait(randomgetuptime);
+
+	AI_DEAD = false;
+
+	stopMove();
+	hide();
+	stopRagdoll();
+
+	waitUntil( canBecomeSolid() || AI_ONGROUND );
+
+	if ( sys.strLeft(getKey("classname"),14) == "monster_zombie" && sys.strLeft(getKey("classname"),23) != "monster_zombie_commando" && getKey("classname") != "monster_zombie_bernie" && getKey("classname") != "monster_zombie_boney" && getKey("classname") != "monster_zombie_morgue" && getKey("classname") != "monster_zombie_sawyer" && getKey("classname") != "monster_zombie_chainsaw" ) {
+		ang = getAngles();
+		setAngles( ang );
+		turnTo( ang_y );
+		show();								// KFC zombie solidifies
+		if ( getKey( "skin" ) != "" ) { setSkin( getKey( "skin" ) ); }	// dfm
+		setWorldOrigin(getWorldOrigin());		// added by DFM
+		setEnemy(getEnemy());
+		locateEnemy();
+		turnToEntity(getEnemy());
+		faceEnemy();							// added by DFM
+		moveToEnemy();
+		if ( !getEnemy() ) { moveToCover(); }
+	} else {
+		ang_y = getFloatKey( "angle" );
+		setAngles( ang );
+		turnTo( ang_y );
+		clearBurn();
+		monster = sys.spawn(getKey("classname"));
+		if ( monster ) {
+			if ( getKey( "skin" ) != "" ) { setSkin( getKey( "skin" ) ); }	// dfm
+			monster.setWorldOrigin(getWorldOrigin());
+			monster.setEnemy( getEnemy() );
+			monster.locateEnemy();
+			monster.faceEnemy();
+			monster.turnToEntity( getEnemy() );
+			monster.moveToEnemy();
+			if ( !getEnemy() ) { monster.moveToCover(); }
+		}
+	}
+
+/*  if ( has_flashlight > 0 && sys.random(1) < 0.76 ) {
+	sys.setSpawnArg( "origin", getOrigin() );
+	flare = sys.spawn( "moveable_item_flashlight" );
+	//flare.bind( self );
+	//flare.setOrigin ( '0 0 5' );
+	//flare.unbind();
+	flare.show();
+	flare = $null_entity;
+  }
+
+  if ( fl ) { fl.remove(); }
+  if ( light ) { light.remove(); }
+*/
+	AI_ACTIVATED = true;
+	setNeverDormant( true ); 				// TinMan: Never go sleepy byes if away from player.
+	setAnimPrefix( "" );
+	if ( sys.strLeft(getKey("classname"),14) == "monster_zombie" && sys.strLeft(getKey("classname"),23) != "monster_zombie_commando" && getKey("classname") != "monster_zombie_bernie" && getKey("classname") != "monster_zombie_boney" && getKey("classname") != "monster_zombie_morgue" && getKey("classname") != "monster_zombie_sawyer" && getKey("classname") != "monster_zombie_chainsaw" ) {
+		resurrect = true;					// es necessari !!!
+		//can_run = false;					// all normal zombies except zfat's & some maint's can't run !
+		//if (sys.strLeft(getKey("classname"),18) != "monster_zombie_fat" && getKey("classname") != "monster_zombie_maint" && getKey("classname") != "monster_zombie_maint2" && getKey("classname") != "monster_zombie_maint_fast" && getKey("classname") != "monster_zombie_maint_xray" && getKey("classname") != "monster_zombie_maint_fast_xray") {
+		if (getKey( "ragdoll" ) != "" && sys.strLeft(getKey("classname"),18) != "monster_zombie_fat" && getKey("classname") != "monster_zombie_maint" && sys.strLeft(getKey("classname"),21) != "monster_zombie_maint2" && sys.strLeft(getKey("classname"),25) != "monster_zombie_maint_fast" && sys.strLeft(getKey("classname"),25) != "monster_zombie_maint_xray" && sys.strLeft(getKey("classname"),30) != "monster_zombie_maint_fast_xray") {
+			if ( sys.random(1) < 0.60 ) {	// KFC choose either type of getup
+				if ( sys.random(1) < 0.50 ) {
+					playCustomAnim( "getup1pose", 0, 1 );
+					wait( 1.5 );
+					playCustomAnim( "getup1", 0, 1 );
+					wait( 2.5 );
+				} else {
+					playCustomAnim( "getup2pose", 0, 1 );
+					wait( 1.5 );
+					playCustomAnim( "getup2", 0, 1 );
+					wait( 2.5 );
+				}
+			} else {
+				playCustomAnim( "crawl_n_getup_idle", 0, 1 );
+				wait( 1.5 );
+ 				playCustomAnim( "crawl_n_getup", 0, 1 );
+				wait( 2.7 );
+			}
+		} else if ( getKey( "ragdoll" ) != "" && sys.strLeft(getKey("classname"),18) == "monster_zombie_fat" ) {
+			//can_run = true;				// zfat's can run !
+			playCustomAnim( "death1pose", 0, 1 );
+			wait( 1.5 );
+		 	playCustomAnim( "zjump_eats_zfat_getup", 0, 1 );
+			wait( 3.8 );
+		} else {
+			//if ( sys.strLeft(getKey("classname"),20) == "monster_zombie_maint" ) { can_run = true; }	// maint, maint2, maint_fast, maint_xray & maint_fast_xray only also can run !!!
+			playCustomAnim( "idle", 0, 1 );
+			wait( 2.0 );
+			playCustomAnim( "sight", 0, 1 );
+			wait( 2.0 );
+		}
+	} else {
+		monster.resurrect = true;				// es necessari !!!
+		remove();		// comm
+		stopThinking();
+	}
+
+	if ( sys.strLeft( getKey("classname"), 9) == "monster_z" || sys.strLeft( getKey("classname"), 12) == "monster_ally" ) {
+		health = getFloatKey( "health" );
+		if ( sys.random( 1 ) < ZOMBIE_RESURRECT_HEALTH_CHANCE ) { 				// al resucitar tenen menys provabilitats d'incrementar el health !
+			health = health + sys.random( 125 );		// dfm
+		} else {
+			health = health - sys.random( 50 );			// dfm
+		}		// dfm
+		if ( health < 50 ) { health = 50 + sys.random( 50 ); }
+		setHealth( health );
+	}
+	//health = getFloatKey( "health" );
+	//setHealth( health );
+	allowDamage();
+
+	setState( "state_Begin" );			//KFC ready to go
+
+	wait( 1.5 );
+
+	setState( "state_Combat" );
+
+	wait ( 2.0);
+
+	setState( "state_LostCombat" );		//KFC now whered that pesky marine go
+  } else {
+	setState( "state_trulydead" );		//KFC Choose to not getup anymore
+  }
+}
+
+/*
+=====================
+monster_zombie_base::state_trulydead
+=====================
+*/
+void monster_zombie_base::state_trulydead() {
+	stopMove();
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Death", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Death", 0 );
+
+	waitAction( "dead" );
+	stopThinking();
+}
+
+/*
+=====================
+monster_zombie_base::spawn_flashlight
+=====================
+*/
+/* void monster_zombie_base::spawn_flashlight() {
+	//string texture;
+	float distance;
+
+	has_flashlight = 1;
+	distance = getFloatKey( "flashlight_distance" );
+	if ( !distance ) {
+		distance = 640;
+	}
+
+	sys.setSpawnArg( "noshadows", "0" );
+	sys.setSpawnArg( "light_target", "1 0 0" );
+	sys.setSpawnArg( "light_up", "0 0 1" );
+	sys.setSpawnArg( "light_right", "0 1 0" );
+	sys.setSpawnArg( "light_end", distance + " 0 0" );
+
+	sys.setSpawnArg( "name", getName() + "_light" );
+	light = sys.spawn( "light" );
+	light.setShader( "lights/lanternglow" );
+	if ( canHaveFL == 1.2 ) {
+		light.setAngles( '0 -80 5' );//1+up       2+left      3+forward
+	} else if ( canHaveFL <= 3 ) {	// this includes 1.5
+		light.setAngles( getAngles() );
+	} else if ( canHaveFL >= 4 ) {
+		light.setAngles( '0 -15 5' );//1+up       2+left      3+forward
+	}
+
+	light.bindToJoint( self, "Head", true );
+	light.setOrigin( '0 0 -8' );
+	light.On();
+
+	sys.setSpawnArg( "model", "models/weapons/flashlight/mworld_flashlight.ase" );
+	//sys.setSpawnArg( "model", "models/items/flashlight/flashlight2_world.lwo" );
+	sys.setSpawnArg( "solid", "0" );
+	//fl = sys.spawn( "prop_lftdfmlight" );
+	fl = sys.spawn( "func_static" );
+	if ( canHaveFL == 1.2 || canHaveFL == 1.5 ) {
+		fl.bindToJoint ( self, "Lfings2", true );
+		fl.setAngles( '0 0 160' );
+		fl.setOrigin( '-1 -2 4' );	//1+left       2+up      3+forward
+		//fl.setOrigin( '-1 1 4' );	//1+left       2+up      3+forward
+		//fl.setOrigin( '0 6 -3' );
+	} else {
+		fl.bindToJoint ( self, "Lfings2", true );
+		fl.setAngles( '0 0 160' );
+		//fl.setOrigin( '-2 -3 4' );	//1+left       2+up      3+forward
+		//fl.setOrigin( '-1 1 4' );	//1+left       2+up      3+forward
+		fl.setOrigin( '0 6 -3' );
+	}
+	fl.On();
+} */
+
+/*
+=====================
+monster_zombie_base:carregament
+=====================
+*/
+void monster_zombie_base::carregament() {
+	float randomnum;
+
+	//lampmodel = sys.spawn( "prop_shoulderlight" );
+	//lampmodel.bindToJoint( self, "lshldrpad", true );
+	//lampmodel.setOrigin( '-4 4 -4' );		// left up forward (shoulderlight)
+	//lampmodel.setAngles( '35 0 0' );		// (shoulderlight)
+	//lampmodel.hide();
+
+	if ( !getIntKey( "hide" ) && !resurrect && sys.random(1) < ZOMBIE_CARREGAMENT_ATZAR ) {
+		sys.setSpawnArg( "noclipmodel", "1" );
+		//backpack_model = sys.spawn( "item_backpack" );
+		//backpack_model.becomeNonSolid();
+		//backpack_model.bindToJoint( self, "chest", true );
+		//backpack_model.setOrigin( '0 -18 -8' );	// left up forward (item_backpack)
+		//backpack_model.setAngles( '180 180 90' );	// (item_backpack)
+
+		// backpack_model.setOrigin( '-10 -3 -6.5' );	//left up forward (plasmagun)
+		// backpack_model.setAngles( '-90 225 0' );		// (plasmagun)
+
+		randomnum = sys.random(1);
+		//if ( randomnum < .50 ) {
+		backpack_model = sys.spawn( "moveable_fireext" );
+		/*	backpack_model = sys.spawn( "moveable_explodingtank" );
+		} else {
+			backpack_model = sys.spawn( "moveable_burningtank" );
+		} */
+
+		backpack_model.becomeNonSolid();
+		backpack_model.bindToJoint( self, "chest", true );
+		backpack_model.setOrigin( '0 0 -8' );		//left up forward (moveable_fireext)
+		backpack_model.setAngles( '180 180 90' );	// (moveable_fireext)
+
+		sys.setSpawnArg( "def_dropItem", "moveable_fireext" );
+		/* if ( randomnum < .50 ) {
+			sys.setSpawnArg( "def_dropItem", "moveable_explodingtank" );
+		} else {
+			sys.setSpawnArg( "def_dropItem", "moveable_burningtank" );
+		} */
+	}
+}

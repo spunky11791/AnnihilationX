@@ -1,0 +1,18 @@
+/***********************************************************************
+
+	monster_demon_trite_jump.def
+
+***********************************************************************/
+
+entityDef monster_demon_trite_jump {
+	"inherit"						"monster_demon_trite"
+	//"scriptobject"					"monster_demon_trite_jump"
+
+	"health"						"35"		// added by DFM
+	"mass"							"175"		// added by DFM
+	"no_explode"					"1"			// added by DFM
+	"radius"						"150"		// was 100
+	"gib"							"0"			//1 added by DFM
+	"burnaway"						"5"			// was 2.50
+	"smoke_burnParticleSystem"		"trite_burst.prt-mouth"
+}

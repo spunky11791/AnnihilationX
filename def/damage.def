@@ -1,0 +1,608 @@
+/***********************************************************************
+
+	damage.def
+
+	Generic and global damage defs.  Should not contain any monster specific defs.
+
+***********************************************************************/
+
+entityDef damage_moveable_tiny {
+	"damage"						"5"
+	"mtr_wound_flesh"				"textures/decals/hurt02"
+	"mtr_splat_flesh"				""
+	"snd_flesh"						"bullet_impact_flesh"
+	"gib"							"0"			// dfm
+
+	"kickDir"						"1 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+	"knockback"						"20"		// 10
+	"kick_time"						"400"
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+}
+
+entityDef damage_moveable_carton {
+	"damage"						"15"
+	"mtr_wound_flesh"				"textures/decals/hurt02"
+	"mtr_splat_flesh"				""
+	"snd_flesh"						"bullet_impact_flesh"
+	"gib"							"0"			// dfm
+
+	"kickDir"						"1 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+	"knockback"						"25"		// 15
+	"kick_time"						"450"		// 400
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+}
+
+entityDef damage_moveable_small {
+	"damage"						"25"
+	"mtr_wound_flesh"				"textures/decals/hurt02"
+	"mtr_splat_flesh"				""
+	"snd_flesh"						"bullet_impact_flesh"
+	"gib"							"0"			// dfm
+
+	"kickDir"						"1 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+	"knockback"						"50"		// 25
+	"kick_time"						"500"		// 400
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+}
+
+entityDef damage_moveable_medium {
+	"damage"						"100"		// "120"
+	"mtr_wound_flesh"				"textures/decals/hurt02"
+	"mtr_splat_flesh"				""
+	"snd_flesh"						"bullet_impact_flesh"
+	"gib"							"0"			// was 1
+
+	"kickDir"						"1 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+	"knockback"						"75"		// 50
+	"kick_time"						"550"		// 400
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+}
+
+entityDef damage_moveable_large {
+	"damage"						"150"
+	"mtr_wound_flesh"				"textures/decals/hurt02"
+	"mtr_splat_flesh"				""
+	"snd_flesh"						"bullet_impact_flesh"
+	"gib"							"0"			// was 1
+
+	"kickDir"						"1 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+	"knockback"						"125"		// 100
+	"kick_time"						"600"		// 400
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+}
+
+entityDef damage_moveable_xlarge {
+	"damage"						"300"
+	"mtr_wound_flesh"				"textures/decals/hurt02"
+	"mtr_splat_flesh"				""
+	"snd_flesh"						"bullet_impact_flesh"
+	"gib"							"1"
+
+	"kickDir"						"1 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+	"knockback"						"175"		// 150
+	"kick_time"						"650"		// 400
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+}
+
+entityDef damage_moveable_player {
+	"damage"						"10"		// "8"
+	"kickDir"						"1 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+	"knockback"						"20"		// 10
+	"kick_time"						"450"		// 400
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+	"snd_bounce"					"large_plastic"
+}
+
+entityDef damage_toss_moveable {
+	"damage"						"15"		//pbmax
+	"radius"						"55"
+	"push"							"500"
+	"knockback"						"2"
+}
+
+entityDef damage_toss_enemy {
+	"damage"						"15"		//pbmax
+	"radius"						"45"
+	"push"							"500"
+	"knockback"						"2"
+}
+
+entityDef damage_gg_object_monster {
+	"damage"						"100"		//pbmax
+	"radius"						"35"
+	"push"							"500"
+	"knockback"						"2"
+	"attackerDamageScale"			"0"
+}
+
+entityDef damage_gg_object_moveable {
+	"damage"						"10"		//pbmax
+	"radius"						"70"
+	"push"							"300"
+	"knockback"						"2"
+	"attackerDamageScale"			"0"
+}
+
+entityDef damage_gg_object_push {
+	"damage"						"10"		//pbmax
+	"radius"						"80"
+	"push"							"300"
+	"knockback"						"10"
+}
+
+// Player Kick.
+entityDef player_damage_ai_object_push {
+	"damage"						"0.000000000001"	//1 def. "0"
+	"radius"						"15"				// def. "40"
+	"push"							"500"				//5000 def. "400"
+	"knockback"						"125"				//250 def. "30"
+	"attackerDamageScale"			"0.000000000001"	// dfm
+	"attackerPushScale"				"0.000000000001"	// dfm
+}
+
+// Player Kick.
+/*entityDef player_damage_ai_object_push {
+	"damage"						"0.000000000001"	//1 def. "0"
+	"radius"						"15"				// def. "40"
+	"push"							"5000"				//5000 def. "400"
+	"knockback"						"500"				//250 def. "30"
+	"attackerDamageScale"			"0.000000000001"	// dfm
+	"attackerPushScale"				"0.000000000001"	// dfm
+}*/
+
+// BFG Kick.
+entityDef bfg_damage_ai_object_push {
+	"damage"						"200"		//250 def. "200"
+	"radius"						"1000"		//250 def. "250"
+	"push"							"25000"		//5000 def. "400"
+	"knockback"						"2500"		//250 def. "30"
+
+	"attackerDamageScale"			"0"			// dfm
+	"attackerPushScale"				"0"			// dfm
+	"noTeam"						"1"			// from Human_Marine
+	"ignoreplayer"					"1"			// from Human_Marine
+}
+
+// Base Monsters Kick.
+entityDef damage_ai_object_push
+{
+	"damage"						"0.1"			//1 def. "0"
+	"radius"						"40"		// def. "40"
+	"push"							"20000"		//5000 def. "400"
+	"knockback"						"1000"		//250 def. "30"
+}
+
+//Use for Big monsters....Like the HK
+entityDef damage_Bigai_object_push {
+	"damage"						"25"		//Cody64
+	"radius"						"40"
+	"push"							"725"
+	"knockback"						"30"
+}
+
+//Use for Strong monsters....Like the Pinky
+entityDef damage_Strongai_object_push {
+	"damage"						"50"		//Cody64
+	"radius"						"40"
+	"push"							"600"
+	"knockback"						"30"
+}
+
+//use for marines
+entityDef damage_marines_object_push {
+	"damage"						"1"		//Cody64
+	"radius"						"40"
+	"push"							"600" // Nivelxe: 1300
+	"knockback"						"30" // Nivelxe: 45
+}
+
+/***********************************************************************
+
+	damage.def
+
+	Generic and global damage defs.  Should not contain any monster specific defs.
+
+***********************************************************************/
+
+entityDef damage_triggerhurt_toxin {
+	"damage"						"5"			// was 5
+	"noArmor"						"1"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"toxinDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_triggerhurt_toxin_1 {
+	"damage"						"2.5"		// was 1
+	"noArmor"						"1"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"toxinDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+
+entityDef damage_triggerhurt_5 {
+	"damage"						"5"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_triggerhurt_10 {
+	"damage"						"10"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_triggerhurt_15 {
+	"damage"						"15"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_triggerhurt_25 {
+	"damage"						"25"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_triggerhurt_50 {
+	"damage"						"50"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_triggerhurt_75 {
+	"damage"						"75"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_triggerhurt_100 {
+	"damage"						"100"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_triggerhurt_1000 {
+	"damage"						"1000"
+	"kickDir"						"0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"0"
+	"kick_time"						"0"
+	"kick_amplitude"				"0"
+	"dv_time"						"100"
+}
+
+entityDef damage_co_electric_trac {
+	"damage"						"50"		// was 50
+	"kickDir"						"1 0 0"		// was 0 0 0
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"150"
+	"push"							"250"
+	"kick_time"						"10"
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+	"burn"							"1"			// play sizzle sound on player
+	"gib"							"1"
+}
+
+entityDef damage_generic {
+	"damage"						"5"			// was 20
+	"kickDir"						"1 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+	"knockback"						"50"		// was 10
+	"kick_time"						"400"
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+}
+
+entityDef damage_telefrag {
+	"damage"						"9999"
+	"noArmor"						"1"
+	"noGod"							"1"
+	"noTeam"						"1"			// no subject to team damage rules
+	"telefrag"						"1"			// use telefrag messages in MP
+
+	"snd_flesh"					"shotgun_impact_flesh"
+}
+
+entityDef damage_suicide {
+	"damage"						"9999"
+	"noArmor"						"1"
+	"noGod"							"1"
+}
+
+entityDef damage_crush {
+	"damage"						"9999"
+	"gib"							"1"
+	"gibNonSolid"					"1"
+	"noArmor"						"1"
+	"noGod"							"1"
+
+	"snd_flesh"					"shotgun_impact_flesh"
+}
+
+entityDef damage_gib {
+	"damage"						"9999"
+	"gib"							"1"
+	"noArmor"						"1"
+	"noGod"							"1"
+	"burn"							"1"			// dfm
+
+	"snd_burn"				"sizzle"
+	"snd_flesh"				"shotgun_impact_flesh"		// dfm
+}
+
+entityDef damage_explodingbarrel {
+	"damage"						"250"
+	"radius"						"250"		// was 140
+	"push"							"25000"		// was 2000
+	"knockback"						"250"		// was 100
+	"gib"							"1"
+	"no_sound"						"1"			// don't play default damage sound
+	"burn"							"1"			// dfm
+
+	"snd_burn"				"sizzle"
+	"snd_flesh"				"shotgun_impact_flesh"		// dfm
+}
+
+entityDef damage_burningbarrel {
+	"damage"						"250"
+	"radius"						"250"		// was 140
+	"push"							"25000"		// was 2000
+	"knockback"						"250"		// was 100
+	"gib"							"1"
+	"burn"							"1"
+
+	"snd_burn"				"sizzle"
+	"snd_flesh"				"monster_demon_tick_burn"
+}	// Added by Dafama
+
+entityDef damage_Smallexplosion {
+	"damage"						"75"		// was 50
+	"radius"						"100"		// was 50
+	"push"							"10000"		// was 5000
+	"knockback"						"100"		// was 50
+	"gib"							"1"			// added by DFM
+	"burn"							"1"			// dfm
+
+	"snd_burn"				"sizzle"
+	"snd_flesh"				"shotgun_impact_flesh"		// dfm
+}
+
+entityDef damage_explosion {
+	"damage"						"150"		// was 70
+	"radius"						"200"		// was 200
+	"push"							"20000"
+	"knockback"						"200"		// added by DFM
+	"gib"							"1"			// added by DFM
+	"no_sound"						"1"			// don't play default damage sound
+	"burn"							"1"			// dfm
+
+	"snd_burn"				"sizzle"
+	"snd_flesh"				"shotgun_impact_flesh"		// dfm
+}
+
+entityDef damage_HugeExplosion {
+	"damage"						"500"		// was 450
+	"radius"						"500"		// was 250
+	"push"							"50000"		// was 25000
+	"knockback"						"500"		// was 200
+	"gib"							"1"			// added by DFM
+	"no_sound"						"1"			// don't play default damage sound
+	"burn"							"1"			// dfm
+
+	"snd_burn"				"sizzle"
+	"snd_flesh"				"shotgun_impact_flesh"		// dfm
+}
+
+entityDef damage_moverCrush {
+	"damage"						"5"			// was 1
+	"gib"							"1"
+	"gibNonSolid"					"1"
+	"knockback"						"200"		// was 200
+
+	"snd_flesh"				"shotgun_impact_flesh"
+}
+
+entityDef damage_painTrigger {
+	"damage"						"5"			// was 10
+}
+
+entityDef damage_noair {
+	"damage"						"5"			// was 10
+	"delay"							"3.0"
+	"kickDir"						"0 0 -1"	// was "0 0 0"
+	"noArmor"						"1"
+	"knockback"						"0"
+	"kick_time"						"10"		// was 0
+	"kick_amplitude"				"1"			// was 0
+	"no_air"						"1"
+}
+
+entityDef damage_softfall {
+	"damage"						"5"			// was 10
+	"kickDir"						"0 0 -1"
+	"noArmor"						"1"
+	"knockback"						"5"			// was 0
+	"kick_time"						"100"
+	"kick_amplitude"				"1"
+	"no_sound"						"1"			// don't play default damage sound
+}
+
+entityDef damage_hardfall {
+	"damage"						"10"		// was 30
+	"kickDir"						"0 0 -1"
+	"noArmor"						"1"
+	"knockback"						"10"		// was 0
+	"kick_time"						"200"		// was 300
+	"kick_amplitude"				"1"
+	"no_sound"						"1"			// don't play default damage sound
+}
+
+entityDef damage_fatalfall {
+	"damage"						"100"		// was 300
+	"kickDir"						"0 0 -1"
+	"noArmor"						"1"
+	"knockback"						"15"		// was 0
+	"kick_time"						"300"
+	"kick_amplitude"				"1"
+	"no_sound"						"1"			// don't play default damage sound
+}
+
+entityDef damage_lightBreak {
+	"damage"						"2.5"		//1 def. 5
+	"radius"						"15"		// was 5
+	"push"							"20000"		// was 20000
+	"knockback"						"40"		// was 20
+}
+
+entityDef damage_VagaryObject {
+	"damage"						"10"		// was 10
+	"radius"						"5"			// was 5
+	"kickDir"						"0 0 -1"
+
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"300"
+	"blob_size"						"400"
+	"blob_offset_x"					"400"
+
+	"knockback"						"10"		// was 10
+	"push"							"4000"		// was 4000
+
+	"kick_time"						"300"		// was 300
+	"kick_amplitude"				"1"
+
+	"dv_time"						"100"
+	"smoke_wound_flesh"				"bloodwound.prt"
+	//"smoke_wound_flesh"				"gibwound.prt"
+
+	"attackerDamageScale"			"0.5"		// added by DFM
+	"attackerPushScale"				"0.5"		// added by DFM
+	"gib"							"0"			// added by DFM
+}
+
+entityDef damage_lava {
+	"damage"						"25"		// was 15
+	"radius"						"100"		// dfm
+	"kickDir"						"0 0 0.3"	// was "0 0 0"
+	"mtr_blob"						"genericDamage"
+	"blob_time"						"0"
+	"blob_size"						"0"
+	"blob_offset_x"					"0"
+	"knockback"						"25"		// was 0
+	"kick_time"						"10"
+	"kick_amplitude"				"1"
+	"dv_time"						"100"
+	"burn"							"1"			// play sizzle sound on player
+	"gib"							"1"			// added by DFM
+
+	"snd_burn"				"sizzle"
+	"snd_flesh"				"monster_demon_tick_burn"
+}
+

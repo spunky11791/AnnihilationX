@@ -1,0 +1,917 @@
+/***********************************************************************
+
+ai_monster_zombie_commando_cgun.script
+
+monster_zombie_commando_cgun			// muzzleflash fixed in .def
+
+***********************************************************************/
+//Modified by UAC Weapons R&D team.
+#define ZOMBIE_CGUN_RUNDISTANCE					175			// was 192
+#define ZOMBIE_CGUN_WALKTURN					65			// was 65
+#define ZOMBIE_CGUN_DODGE_RATE					1.0			// was 2
+#define ZOMBIE_CGUN_ATTACK_DELAY_MIN			0.5			// was 0.5
+#define ZOMBIE_CGUN_ATTACK_DELAY_MAX			2.0			// was 2.0
+#define ZOMBIE_CGUN_ATTACK_MAX_LENGTH			2.5			// was 2.5
+#define ZOMBIE_CGUN_ATTACK_MIN_LENGTH			1.0			// was 1.0
+#define ZOMBIE_CGUN_WAIT_MIN_LENGTH				0.3			// was 0.3
+#define ZOMBIE_CGUN_WAIT_MAX_LENGTH				1.5			// was 1.5
+#define ZOMBIE_CGUN_CROUCH_ATTACK_MAX_LENGTH	15			// was 15
+#define ZOMBIE_CGUN_CROUCH_ATTACK_MIN_LENGTH	6			// was 3
+#define ZOMBIE_CGUN_STAND_ATTACK_MAX_LENGTH		15			// was 15
+#define ZOMBIE_CGUN_STAND_ATTACK_MIN_LENGTH		3			// was 3
+#define ZOMBIE_CGUN_MIN_SHOT_TIME				3.0			// was 1.5
+#define ZOMBIE_CGUN_NOFOVTIME					2.0			// was 4
+#define ZOMBIE_CGUN_PREPAIN						0.3			// was 0.6
+
+#define ATTACK_ZCC_CROUCHFIRE					ATTACK_SPECIAL1
+
+// start out with a 50/50 chance of stand vs. crouch attacks.
+float zombie_cgun_num_stand_attacks 	= 2;				// was 1
+float zombie_cgun_num_crouch_attacks 	= 8;				// was 1
+
+object monster_zombie_commando_cgun : monster_zombie_base {
+	boolean		reload;
+	boolean		fire;
+	boolean		crouch_fire;
+	boolean		step_left;
+	boolean		step_right;
+	float		nextDodge;
+	float		nextAttack;
+	float		nextNoFOVAttack;
+	entity		combat_node;
+
+	//entity		llum;
+	//float		canHaveFL;
+	float		fire_rate;
+
+	void		state_Begin();
+	void		state_Idle();
+
+	// attacks
+	float		check_attacks();
+	void		do_attack( float attack_flags );
+	void		crouch_attack();
+	void		stand_attack();
+	void		combat_dodge_left();
+	void		combat_dodge_right();
+
+	void		init();
+	void		light_my_fire();		// added by DFM
+	void		turnoff_my_fire();		// added by DFM
+	void		destroy();				// added by DFM
+
+	// torso anim states
+	void		Torso_Idle();
+	void		Torso_Pain();
+	void		Torso_RangeAttack();
+	void		Torso_CrouchAttack();
+	void		Torso_Death();			// added by DFM
+
+	// legs anim states
+	void		Legs_Idle();
+	void		Legs_Walk();
+	void		Legs_Run();
+	void		Legs_DodgeLeft();
+	void		Legs_DodgeRight();
+	void		Legs_StepLeft();
+	void		Legs_StepRight();
+	void		Legs_Death();			// added by DFM
+};
+
+/***********************************************************************
+
+	Torso animation control
+
+***********************************************************************/
+
+void monster_zombie_commando_cgun::Torso_Idle() {
+	idleAnim( ANIMCHANNEL_TORSO, "range_attack_aim" );
+
+	eachFrame {
+		if ( AI_PAIN || !AI_ONGROUND ) {
+			stopMove();		// dfm
+			Torso_Pain();
+			idleAnim( ANIMCHANNEL_TORSO, "range_attack_aim" );
+		}
+		if ( fire && !AI_DEAD ) {
+			animState( ANIMCHANNEL_TORSO, "Torso_RangeAttack", 8 );
+		}
+		if ( crouch_fire && !AI_DEAD ) {
+			animState( ANIMCHANNEL_TORSO, "Torso_CrouchAttack", 8 );
+		}
+		if ( reload && !AI_DEAD ) {
+			animState( ANIMCHANNEL_TORSO, "Torso_Reload", 8 );
+		}
+	}
+}
+
+void monster_zombie_commando_cgun::Torso_Reload() {
+	setBlendFrames( ANIMCHANNEL_TORSO, 3 );
+
+	playAnim( ANIMCHANNEL_TORSO, "reload" );
+
+	while( !animDone( ANIMCHANNEL_TORSO, 54 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+
+	finishAction( "reload" );
+	setBlendFrames( ANIMCHANNEL_TORSO, 54 );
+
+	reload = false;
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 3 );
+}
+
+void monster_zombie_commando_cgun::Torso_Pain() {
+	string animname;
+
+	fire = false;
+	crouch_fire = false;
+
+	animname = getPainAnim();
+	setBlendFrames( ANIMCHANNEL_TORSO, 3 );
+	playAnim( ANIMCHANNEL_TORSO, animname );
+
+	while( !animDone( ANIMCHANNEL_TORSO, 12 ) ) {
+		waitFrame();
+	}
+
+	preventPain( ZOMBIE_CGUN_PREPAIN );  //Was 0.6
+
+	finishAction( "pain" );
+	setBlendFrames( ANIMCHANNEL_TORSO, 12 );
+}
+
+void monster_zombie_commando_cgun::Torso_RangeAttack() {
+	//float endtime;
+	float mintime;
+
+	setAnimPrefix( "" );
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	light_my_fire();	// added by DFM
+	while( !animDone( ANIMCHANNEL_TORSO, 12 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+	turnoff_my_fire();	// added by DFM
+
+	mintime = sys.getTime() + fire_rate;	// was ZOMBIE_CGUN_MIN_SHOT_TIME
+	while( fire || ( sys.getTime() < mintime ) ) {
+		playAnim( ANIMCHANNEL_TORSO, "range_attack_loop" );
+		light_my_fire();	// added by DFM
+		while( ( fire || ( sys.getTime() < mintime ) ) && !animDone( ANIMCHANNEL_TORSO, 12 ) ) {
+			if ( sys.influenceActive() ) {
+				fire = false;
+				mintime = 0;
+				break;
+			}
+			if ( AI_PAIN ) {
+				Torso_Pain();
+			}
+			waitFrame();
+		}
+		turnoff_my_fire();	// added by DFM
+		waitFrame();		//dfm
+	}
+
+	if ( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+		setBlendFrames( ANIMCHANNEL_TORSO, 8 );
+	}
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack_end" );
+	while( !animDone( ANIMCHANNEL_TORSO, 12 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+
+	finishAction( "range_attack" );
+	reload = true;
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 12 );
+}
+
+void monster_zombie_commando_cgun::Torso_TurretAttack() {
+	float endtime;
+
+	if(getIntKey("turret_crouch")) {
+		setAnimPrefix( "crouch" );
+	} else {
+		setAnimPrefix( "" );
+	}
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	light_my_fire();	// added by DFM
+	while( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+	turnoff_my_fire();	// added by DFM
+
+	endtime = RandomDelay( ZOMBIE_CGUN_ATTACK_MIN_LENGTH, ZOMBIE_CGUN_ATTACK_MAX_LENGTH );
+	while( ( sys.getTime() < endtime ) && canHitEnemyFromAnim( "range_attack_loop" ) ) {
+		playAnim( ANIMCHANNEL_TORSO, "range_attack_loop" );
+		light_my_fire();	// added by DFM
+		while( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+			if ( sys.influenceActive() ) {
+				endtime = 0;
+				break;
+			}
+			if ( AI_PAIN ) {
+				Torso_Pain();
+			}
+			waitFrame();
+		}
+		turnoff_my_fire();	// added by DFM
+		waitFrame();		//dfm
+	}
+
+	if ( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+		setBlendFrames( ANIMCHANNEL_TORSO, 8 );
+	}
+
+/*	playAnim( ANIMCHANNEL_TORSO, "range_attack_end" );
+	while( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+*/
+
+	finishAction( "turret_attack" );
+	reload = true;
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 8 );
+}
+
+void monster_zombie_commando_cgun::Torso_CrouchAttack() {
+	float endtime;
+	float mintime;
+
+	overrideAnim( ANIMCHANNEL_LEGS );
+
+	setAnimPrefix( "crouch" );
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	light_my_fire();	// added by DFM
+	while( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+	turnoff_my_fire();	// added by DFM
+
+	mintime = sys.getTime() + fire_rate;	// was ZOMBIE_CGUN_MIN_SHOT_TIME
+	while( crouch_fire || ( sys.getTime() < mintime ) ) {
+		endtime = RandomDelay( ZOMBIE_CGUN_ATTACK_MIN_LENGTH, ZOMBIE_CGUN_ATTACK_MAX_LENGTH );
+		while( ( crouch_fire || ( sys.getTime() < mintime ) ) && ( sys.getTime() < endtime ) ) {
+			playAnim( ANIMCHANNEL_TORSO, "range_attack_loop" );
+			light_my_fire();	// added by DFM
+			while( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+				if ( sys.influenceActive() ) {
+					crouch_fire = false;
+					endtime = 0;
+					break;
+				}
+
+				if ( AI_PAIN ) {
+					Torso_Pain();
+				}
+				waitFrame();
+			}
+			turnoff_my_fire();	// added by DFM
+			waitFrame();		//dfm
+		}
+
+		if ( !crouch_fire ) {
+			break;
+		}
+
+		playCycle( ANIMCHANNEL_TORSO, "range_attack_aim" );
+		endtime = RandomDelay( ZOMBIE_CGUN_WAIT_MIN_LENGTH, ZOMBIE_CGUN_WAIT_MAX_LENGTH );
+		while( crouch_fire && ( sys.getTime() < endtime ) ) {
+			if ( sys.influenceActive() ) {
+				crouch_fire = false;
+				endtime = 0;
+				break;
+			}
+			if ( AI_PAIN ) {
+				Torso_Pain();
+			}
+			waitFrame();
+		}
+		waitFrame();		//dfm
+	}
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack_end" );
+	while( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+
+	finishAction( "crouch_attack" );
+	reload = true;
+	setAnimPrefix( "" );
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 8 );
+}
+
+void monster_zombie_commando_cgun::Torso_Death() {
+	clearEnemy();			// dfm
+	destroy();				// dfm
+
+	finishAction( "dead" );
+}
+
+/***********************************************************************
+
+	Legs animation control
+
+***********************************************************************/
+
+void monster_zombie_commando_cgun::Legs_Death() {
+	// do nothing here !
+}
+
+void monster_zombie_commando_cgun::Legs_Idle() {
+	idleAnim( ANIMCHANNEL_LEGS, "range_attack_aim" );
+
+	eachFrame {
+		if ( getEnemy() ) {
+			if ( AI_FORWARD && AI_ONGROUND ) { run = true; } else { run = false; }	// dfm
+		} else {
+			run = false;
+		}
+
+		if ( run && AI_FORWARD && AI_ONGROUND )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 8 ); }
+		if ( AI_FORWARD && AI_ONGROUND && !run )			{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 8 ); }
+		if ( step_left )			{ animState( ANIMCHANNEL_LEGS, "Legs_StepLeft", 8 ); }
+		if ( step_right )			{ animState( ANIMCHANNEL_LEGS, "Legs_StepRight", 8 ); }
+	}
+}
+
+void monster_zombie_commando_cgun::Legs_Walk() {
+	playCycle( ANIMCHANNEL_LEGS, "walk" );
+
+	eachFrame {
+		if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 8 ); }
+		if ( !AI_FORWARD || !AI_ONGROUND )			{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 ); }
+	}
+}
+
+void monster_zombie_commando_cgun::Legs_Run() {
+	playCycle( ANIMCHANNEL_LEGS, "run" );
+
+	eachFrame {
+		kickObstacles( getObstacle(), 100 );	// dfm
+		if ( !run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 8 ); }
+		if ( !AI_FORWARD || !AI_ONGROUND )			{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 ); }
+	}
+}
+
+void monster_zombie_commando_cgun::Legs_DodgeLeft() {
+	playAnim( ANIMCHANNEL_LEGS, "evade_left" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 8 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "strafe" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 );
+}
+
+void monster_zombie_commando_cgun::Legs_DodgeRight() {
+	playAnim( ANIMCHANNEL_LEGS, "evade_right" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 8 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "strafe" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 );
+}
+
+void monster_zombie_commando_cgun::Legs_StepLeft() {
+	playAnim( ANIMCHANNEL_LEGS, "step_left" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 8 ) ) {
+		waitFrame();
+	}
+
+	step_left = false;
+	finishAction( "sidestep" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 );
+}
+
+void monster_zombie_commando_cgun::Legs_StepRight() {
+	playAnim( ANIMCHANNEL_LEGS, "step_right" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 8 ) ) {
+		waitFrame();
+	}
+
+	step_right = false;
+	finishAction( "sidestep" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 );
+}
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+monster_zombie_commando_cgun::init
+=====================
+*/
+void monster_zombie_commando_cgun::init() {
+	//canHaveFL = getIntKey( "mw_flash" );
+
+  	if ( sys.strRight(getKey("classname"),13) == "commando_cgun" ) {
+		fire_rate = ZOMBIE_CGUN_MIN_SHOT_TIME;		// 3.0
+		run_distance = ZOMBIE_CGUN_RUNDISTANCE;		// 175
+		zombie_cgun_num_stand_attacks 	= 2;				// was 1
+		zombie_cgun_num_crouch_attacks 	= 8;				// was 1
+	} else if ( sys.strRight(getKey("classname"),12) == "commando_bfg" ) {
+		fire_rate = 4.0;		// 4.0
+		run_distance = 275;
+		zombie_cgun_num_stand_attacks 	= 2;				// was 1
+		zombie_cgun_num_crouch_attacks 	= 4;				// was 1
+	} else {		// commando_plasmagun
+		fire_rate = 0.35;		// 0.35
+		run_distance = 200;
+		zombie_cgun_num_stand_attacks 	= 2;				// was 1
+		zombie_cgun_num_crouch_attacks 	= 8;				// was 1
+	}
+
+	walk_turn = ZOMBIE_CGUN_WALKTURN;
+
+	/* if(getIntKey("forgotten_light")) {
+
+		sys.setSpawnArg( "name", getName() + "_llum" );
+
+		llum = sys.spawn( "light" );
+
+		//How big is the light
+		llum.setRadius( getFloatKey("forgotten_light_radius") );
+
+		//Move it to the correct place and bind it
+		vector offset;
+		vector dir;
+		offset = getVectorKey("forgotten_light_offset");
+		dir = getWorldOrigin()+(offset-getWorldOrigin());		// DFM
+		//	dir = sys.rotateVector(offset, getAngles());			// D3XP only !
+		llum.rotateTo(dir);										// DFM
+		llum.setOrigin(getOrigin() + dir);
+		llum.bind( self );
+
+		string texture;
+		texture = getKey( "mtr_forgotten_light" );
+		llum.setShader( texture );
+
+		vector color;
+		color = getVectorKey("forgotten_light_color");
+		llum.setColor( color_x, color_y, color_z);
+
+		if(llum) {
+			llum.Off();
+		}
+	} */
+
+	setState( "state_Begin" );
+}
+
+/*
+=====================
+monster_zombie_commando_cgun::destroy
+TinMan: Clean up stuff for when thread is killed.
+=====================
+*/
+
+void monster_zombie_commando_cgun::destroy() {
+	reload = false;
+	fire = false;
+	crouch_fire = false;
+	step_left = false;
+	step_right = false;
+
+	turnoff_my_fire();	// added by DFM
+
+	//if(llum) {
+	//	llum.remove();
+	//}
+
+	//flashlight_off();
+	//light.Off();
+	//light.remove();
+	//fl.Off();
+	//fl.remove();
+	//lookTarget.remove();
+
+	//if ( leaderPositionThread ) {
+	//	sys.terminate( leaderPositionThread );
+	//	leaderPositionThread = 0;
+	//}
+}
+
+/***********************************************************************
+
+	States
+
+***********************************************************************/
+
+/*
+=====================
+monster_zombie_commando_cgun::state_Begin
+=====================
+*/
+void monster_zombie_commando_cgun::state_Begin() {
+	//sys.print( "FL:'" + canHaveFL + "'\n");
+	/* if ( (canHaveFL > 0 ) && getIntKey( "hide" ) == 0 && !ambush ) {
+		//sys.print( "ALLOWED! FL:'TRUE'\n");
+		if ( sys.random( 1 ) < 0.5 ) {
+			spawn_flashlight();
+			canHaveFL = 0;
+		}
+	} */		// masses 'light'
+
+	reload = false;
+	fire = false;
+	crouch_fire = false;
+	step_left = false;
+	step_right = false;
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 8 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 );
+
+	monster_begin();
+	setMoveType( MOVETYPE_ANIM );
+	setState( "state_Idle" );
+}
+
+/*
+=====================
+monster_zombie_commando_cgun::state_Idle
+=====================
+*/
+void monster_zombie_commando_cgun::state_Idle() {
+	wait_for_enemy();
+
+	nextAttack		= 0;
+	nextNoFOVAttack = 0;
+	nextDodge		= RandomTime( ZOMBIE_CGUN_DODGE_RATE );
+
+	setState( "state_Combat" );
+}
+
+/***********************************************************************
+
+	attacks
+
+***********************************************************************/
+
+/*
+=====================
+monster_zombie_commando_cgun::do_attack
+=====================
+*/
+void monster_zombie_commando_cgun::do_attack( float attack_flags ) {
+	nextNoFOVAttack = sys.getTime() + ZOMBIE_CGUN_NOFOVTIME;
+	if ( attack_flags & ATTACK_DODGE_LEFT ) {
+		combat_dodge_left();
+	} else if ( attack_flags & ATTACK_DODGE_RIGHT ) {
+		combat_dodge_right();
+	} else if ( attack_flags & ATTACK_COMBAT_NODE ) {
+		combat_ainode( combat_node );
+	} else if ( (attack_flags & ATTACK_MISSILE) && !AI_DEAD && !AI_ENEMY_DEAD ) {
+		stand_attack();
+	} else if ( (attack_flags & ATTACK_ZCC_CROUCHFIRE) && !AI_DEAD && !AI_ENEMY_DEAD ) {
+		crouch_attack();
+	}
+}
+
+/*
+=====================
+monster_zombie_commando_cgun::check_attacks
+=====================
+*/
+float monster_zombie_commando_cgun::check_attacks() {
+	float currentTime;
+	float attack_flags;
+	boolean try_attack;
+	boolean reachable;
+
+	attack_flags = 0;
+
+	currentTime = sys.getTime();
+	if ( ( AI_ENEMY_IN_FOV || AI_PAIN ) && ( currentTime >= nextDodge ) ) {
+			if ( testAnimMove( "evade_left" ) ) {
+				if ( AI_PAIN ) {
+					attack_flags |= ATTACK_DODGE_LEFT;
+				} else if ( enemyRange() < MONSTER_BASE_DODGE_RANGE && sys.random(1) < .25 ) {
+					attack_flags |= ATTACK_DODGE_LEFT;
+				}
+			}
+			if ( testAnimMove( "evade_right" ) ) {
+				if ( AI_PAIN ) {
+					attack_flags |= ATTACK_DODGE_RIGHT;
+				} else if ( enemyRange() < MONSTER_BASE_DODGE_RANGE && sys.random(1) < .25 ) {
+					attack_flags |= ATTACK_DODGE_RIGHT;
+				}
+
+			// if we can dodge either direction, pick one
+			if ( AI_PAIN && attack_flags & ATTACK_DODGE_LEFT ) {
+				if ( sys.random( 100 ) < 50 ) {
+					attack_flags &= ~ATTACK_DODGE_RIGHT;
+				} else {
+					attack_flags &= ~ATTACK_DODGE_LEFT;
+				}
+			} else if ( enemyRange() < MONSTER_BASE_DODGE_RANGE && sys.random(1) < .25 ) {
+				if ( sys.random( 100 ) < 50 ) {
+					attack_flags &= ~ATTACK_DODGE_RIGHT;
+				} else {
+					attack_flags &= ~ATTACK_DODGE_LEFT;
+				}
+			}
+		}
+	}
+
+	combat_node = getCombatNode();
+	if ( combat_node ) {
+		attack_flags |= ATTACK_COMBAT_NODE;
+	}
+
+    reachable = canReachEnemy();
+	if ( AI_ENEMY_IN_FOV && ( !reachable || ( currentTime >= nextAttack ) ) ) {
+		try_attack = true;
+	} else if ( ( sys.getTime() > nextNoFOVAttack ) && AI_ENEMY_VISIBLE && ( !reachable || ( currentTime >= nextAttack ) ) ) {
+		try_attack = true;
+	} else if ( touches( getEnemy() ) ) {
+		try_attack = true;
+	} else {
+		try_attack = false;
+	}
+
+	if ( try_attack ) {
+		// adjust the likelyhood of a crouch vs. stand attack based on the # of each.
+		if ( sys.random( zombie_cgun_num_stand_attacks + zombie_cgun_num_crouch_attacks ) < zombie_cgun_num_stand_attacks ) {
+			if ( canHitEnemyFromAnim( "crouch_range_attack_loop" ) ) {
+				attack_flags |= ATTACK_ZCC_CROUCHFIRE;
+			} else if ( canHitEnemyFromAnim( "range_attack_loop" ) ) {
+				attack_flags |= ATTACK_MISSILE;
+			}
+		} else if ( canHitEnemyFromAnim( "range_attack_loop" ) ) {
+			attack_flags |= ATTACK_MISSILE;
+		}
+	}
+
+	return attack_flags;
+}
+
+/*
+=====================
+monster_zombie_commando_cgun::stand_attack
+=====================
+*/
+void monster_zombie_commando_cgun::stand_attack() {
+	float attackTime;
+	float endtime;
+	float attack_flags;
+	entity enemy;		// dfm
+
+	faceEnemy();
+
+	zombie_cgun_num_stand_attacks++;
+
+	fire = true;
+	attackTime = RandomDelay( ZOMBIE_CGUN_STAND_ATTACK_MIN_LENGTH, ZOMBIE_CGUN_STAND_ATTACK_MAX_LENGTH );
+	while( AI_ENEMY_VISIBLE && !sys.influenceActive() ) {
+		endtime = RandomDelay( ZOMBIE_CGUN_ATTACK_MIN_LENGTH, ZOMBIE_CGUN_ATTACK_MAX_LENGTH );
+		while( sys.getTime() < endtime ) {
+			enemy = getEnemy();
+
+			if ( AI_ENEMY_DEAD ) {
+				fire = false;
+				break;
+			}
+
+			if ( sys.influenceActive() ) {
+				break;
+			}
+
+			lookAtEnemy( 25 );	// 1
+			//if ( !do_run_attack || ( enemyRange() < 90 ) ) {
+			if ( enemyRange() < ZOMBIE_CGUN_RUNDISTANCE ) {	// dfm
+				faceEnemy();
+			} else if ( !entityInAttackCone( enemy ) ) {
+				attackTime = 0;
+				break;
+			} else {
+				moveToEnemy();	// Height();
+			}
+
+			if ( !canHitEnemyFromAnim( "range_attack_loop" ) ) {
+				break;
+			}
+			if ( AI_PAIN || enemyRange() < MONSTER_BASE_DODGE_RANGE ) {
+				attack_flags = check_attacks();
+				if ( attack_flags & ( ATTACK_DODGE_LEFT | ATTACK_DODGE_RIGHT ) ) {
+					fire = false;
+					do_attack( attack_flags );
+					return;
+				}
+			}
+
+			waitFrame();
+		}
+
+		fire = false;
+		while( !inAnimState( ANIMCHANNEL_TORSO, "Torso_Idle" ) ) {
+			lookAtEnemy( 1 );
+			waitFrame();
+		}
+
+		if ( !fire ) {		// dfm
+			break;
+		}
+
+		if ( sys.influenceActive() ) {
+			break;
+		}
+
+		if ( sys.getTime() > attackTime ) {
+			break;
+		}
+
+		if ( !AI_ENEMY_VISIBLE || !canHitEnemyFromAnim( "range_attack_loop" ) ) {
+			break;
+		}
+
+		step_left = testAnimMove( "step_left" );
+		step_right = testAnimMove( "step_right" );
+		if ( step_left && step_right ) {
+			if ( sys.random( 100 ) < 50 ) {
+				step_left = false;
+			} else {
+				step_right = false;
+			}
+		}
+
+		while( step_left || step_right ) {
+			lookAtEnemy( 1 );
+			waitFrame();
+		}
+	}
+
+	fire = false;
+	while( !inAnimState( ANIMCHANNEL_TORSO, "Torso_Idle" ) ) {
+		waitFrame();
+	}
+
+	// don't attack for a bit
+  	if ( sys.strRight(getKey("classname"),12) != "commando_bfg" ) {
+		// animation will set the next attack time, so just delay it for a long time for now
+	  	if ( sys.strRight(getKey("classname"),13) == "commando_cgun" ) {
+			nextAttack = RandomDelay( ZOMBIE_CGUN_ATTACK_DELAY_MIN, ZOMBIE_CGUN_ATTACK_DELAY_MAX );
+		} else {
+			nextAttack = RandomDelay( 0.025, 0.05 );
+		}
+	} else {
+		nextAttack = sys.getTime() + 10000;
+	}
+}
+
+/*
+=====================
+monster_zombie_commando_cgun::crouch_attack
+=====================
+*/
+void monster_zombie_commando_cgun::crouch_attack() {
+	float attackTime;
+	float attack_flags;
+	entity enemy;		// dfm
+
+	zombie_cgun_num_crouch_attacks++;
+
+	faceEnemy();
+	crouch_fire = true;
+
+	attackTime = RandomDelay( ZOMBIE_CGUN_CROUCH_ATTACK_MIN_LENGTH, ZOMBIE_CGUN_CROUCH_ATTACK_MAX_LENGTH );
+	while( AI_ENEMY_VISIBLE ) {
+		enemy = getEnemy();
+
+		if ( AI_ENEMY_DEAD ) {
+			crouch_fire = false;
+			break;
+		}
+
+		if ( sys.influenceActive() ) {
+			break;
+		}
+		if ( sys.getTime() > attackTime ) {
+			break;
+		}
+		if ( AI_PAIN || enemyRange() < MONSTER_BASE_DODGE_RANGE ) {
+			attack_flags = check_attacks();
+			if ( attack_flags & ( ATTACK_DODGE_LEFT | ATTACK_DODGE_RIGHT ) ) {
+				crouch_fire = false;
+				setAnimPrefix( "" );
+				do_attack( attack_flags );
+				return;
+			}
+		}
+
+		lookAtEnemy( 1 );
+		if ( !canHitEnemyFromAnim( "range_attack_loop" ) ) {
+			break;
+		}
+		waitFrame();
+	}
+
+	crouch_fire = false;
+	while( inAnimState( ANIMCHANNEL_TORSO, "Torso_CrouchAttack" ) ) {
+		waitFrame();
+	}
+
+	// don't attack for a bit
+  	if ( sys.strRight(getKey("classname"),12) != "commando_bfg" ) {
+		// animation will set the next attack time, so just delay it for a long time for now
+	  	if ( sys.strRight(getKey("classname"),13) == "commando_cgun" ) {
+			nextAttack = RandomDelay( ZOMBIE_CGUN_ATTACK_DELAY_MIN, ZOMBIE_CGUN_ATTACK_DELAY_MAX );
+		} else {
+			nextAttack = RandomDelay( 0.025, 0.05 );
+		}
+	} else {
+		nextAttack = sys.getTime() + 10000;
+	}
+}
+
+/*
+=====================
+monster_zombie_commando_cgun::combat_dodge_left
+=====================
+*/
+void monster_zombie_commando_cgun::combat_dodge_left() {
+	//stopMove();	// commented by DFM
+	faceEnemy();
+	turnTo(getCurrentYaw() - 45);		// dfm
+	stopMove();	// commented by DFM
+	animState( ANIMCHANNEL_LEGS, "Legs_DodgeLeft", 8 );
+	waitAction( "strafe" );
+	faceEnemy();
+	nextDodge = DelayTime( ZOMBIE_CGUN_DODGE_RATE );
+}
+
+/*
+=====================
+monster_zombie_commando_cgun::combat_dodge_right
+=====================
+*/
+void monster_zombie_commando_cgun::combat_dodge_right() {
+	//stopMove();	// commented by DFM
+	faceEnemy();
+	turnTo(getCurrentYaw() + 45);		// dfm
+	stopMove();	// commented by DFM
+	animState( ANIMCHANNEL_LEGS, "Legs_DodgeRight", 8 );
+	waitAction( "strafe" );
+	faceEnemy();
+	nextDodge = DelayTime( ZOMBIE_CGUN_DODGE_RATE );
+}
+
+void monster_zombie_commando_cgun::light_my_fire() {
+  	if ( sys.strRight(getKey("classname"),13) == "commando_cgun" ) {
+		startSound( "snd_spin", SND_CHANNEL_BODY, false );
+		wait( 0.17 );	// ¿ o sys.wait( 0.17 ); ?
+		startSound( "snd_loop", SND_CHANNEL_BODY2, false );
+		wait( 0.17 );	// ¿ o sys.wait( 0.17 ); ?
+	}
+	if ( sys.random( 1 ) < .25 ) { startSound( "snd_reload", SND_CHANNEL_BODY, false ); }
+
+	//if(llum) {
+	//	llum.On();
+	//}
+}
+
+void monster_zombie_commando_cgun::turnoff_my_fire() {
+  	if ( sys.strRight(getKey("classname"),13) == "commando_cgun" ) {
+		stopSound( SND_CHANNEL_BODY2, false );
+	}
+
+	//if(llum) {
+	//	llum.Off();
+	//}
+}

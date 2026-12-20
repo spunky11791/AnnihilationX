@@ -1,0 +1,318 @@
+//BUMPMAP**************************
+
+textures/Doomcastle/marmor01
+{
+qer_editorimage textures/Doomcastle/marmor01.tga
+diffusemap textures/Doomcastle/marmor01_d.tga 
+specularmap textures/Doomcastle/marmor01_s.tga
+bumpmap textures/Doomcastle/marmor01_n.tga 
+}
+
+textures/Doomcastle/marmor02
+{
+qer_editorimage textures/Doomcastle/marmor02.tga
+diffusemap textures/Doomcastle/marmor02_d.tga 
+specularmap textures/Doomcastle/marmor02_s.tga
+bumpmap textures/Doomcastle/marmor02_n.tga 
+}
+
+textures/Doomcastle/mauer
+{
+qer_editorimage textures/Doomcastle/mauer.tga
+diffusemap textures/Doomcastle/mauer_d.tga 
+specularmap textures/Doomcastle/mauer_s.tga
+bumpmap textures/Doomcastle/mauer_n.tga 
+}
+
+textures/Doomcastle/mauer01
+{
+qer_editorimage textures/Doomcastle/mauer01.tga
+diffusemap textures/Doomcastle/mauer01_d.tga 
+specularmap textures/Doomcastle/mauer01_s.tga
+bumpmap textures/Doomcastle/mauer01_n.tga 
+}
+
+textures/Doomcastle/mauer02
+{
+qer_editorimage textures/Doomcastle/mauer02.tga
+diffusemap textures/Doomcastle/mauer02_d.tga 
+specularmap textures/Doomcastle/mauer02_s.tga
+bumpmap textures/Doomcastle/mauer02_n.tga 
+}
+
+textures/Doomcastle/mauer03
+{
+qer_editorimage textures/Doomcastle/mauer03.tga
+diffusemap textures/Doomcastle/mauer03_d.tga 
+specularmap textures/Doomcastle/mauer03_s.tga
+bumpmap textures/Doomcastle/mauer03_n.tga 
+}
+
+textures/Doomcastle/mauer04
+{
+qer_editorimage textures/Doomcastle/mauer04.tga
+diffusemap textures/Doomcastle/mauer04_d.tga 
+specularmap textures/Doomcastle/mauer04_s.tga
+bumpmap textures/Doomcastle/mauer04_n.tga 
+}
+
+textures/Doomcastle/mauer05
+{
+qer_editorimage textures/Doomcastle/mauer05.tga
+diffusemap textures/Doomcastle/mauer05_d.tga 
+specularmap textures/Doomcastle/mauer05_s.tga
+bumpmap textures/Doomcastle/mauer05_n.tga 
+}
+
+textures/Doomcastle/mauer06
+{
+qer_editorimage textures/Doomcastle/mauer06.tga
+diffusemap textures/Doomcastle/mauer06_d.tga 
+specularmap textures/Doomcastle/mauer06_s.tga
+bumpmap textures/Doomcastle/mauer06_n.tga 
+}
+
+textures/Doomcastle/mauer07
+{
+qer_editorimage textures/Doomcastle/mauer07.tga
+diffusemap textures/Doomcastle/mauer07_d.tga 
+specularmap textures/Doomcastle/mauer07_s.tga
+bumpmap textures/Doomcastle/mauer07_n.tga 
+}
+
+textures/Doomcastle/mauer08
+{
+qer_editorimage textures/Doomcastle/mauer08.tga
+diffusemap textures/Doomcastle/mauer08_d.tga 
+specularmap textures/Doomcastle/mauer08_s.tga
+bumpmap textures/Doomcastle/mauer08_n.tga 
+}
+
+textures/Doomcastle/mauer09
+{
+qer_editorimage textures/Doomcastle/mauer09.tga
+diffusemap textures/Doomcastle/mauer09_d.tga 
+specularmap textures/Doomcastle/mauer09_s.tga
+bumpmap textures/Doomcastle/mauer09_n.tga 
+}
+
+textures/Doomcastle/holz01
+{
+qer_editorimage textures/Doomcastle/holz01.tga
+diffusemap textures/Doomcastle/holz01_d.tga 
+specularmap textures/Doomcastle/holz01_s.tga
+bumpmap textures/Doomcastle/holz01_n.tga 
+}
+
+textures/Doomcastle/holz02
+{
+qer_editorimage textures/Doomcastle/holz02.tga
+diffusemap textures/Doomcastle/holz02_d.tga 
+specularmap textures/Doomcastle/holz02_s.tga
+bumpmap textures/Doomcastle/holz02_n.tga 
+}
+
+textures/Doomcastle/holz03
+{
+qer_editorimage textures/Doomcastle/holz03.tga
+diffusemap textures/Doomcastle/holz03_d.tga 
+specularmap textures/Doomcastle/holz03_s.tga
+bumpmap textures/Doomcastle/holz03_n.tga 
+}
+
+textures/Doomcastle/holz04
+{
+qer_editorimage textures/Doomcastle/holz04.tga
+diffusemap textures/Doomcastle/holz04_d.tga 
+specularmap textures/Doomcastle/holz04_s.tga
+bumpmap textures/Doomcastle/holz04_n.tga 
+}
+
+textures/Doomcastle/crypt01
+{
+qer_editorimage textures/Doomcastle/crypt01.tga
+diffusemap textures/Doomcastle/crypt01_d.tga 
+specularmap textures/Doomcastle/crypt01_s.tga
+bumpmap textures/Doomcastle/crypt01_n.tga 
+}
+
+textures/Doomcastle/crypt02
+{
+qer_editorimage textures/Doomcastle/crypt02.tga
+diffusemap textures/Doomcastle/crypt02_d.tga 
+specularmap textures/Doomcastle/crypt02_s.tga
+bumpmap textures/Doomcastle/crypt02_n.tga 
+}
+
+textures/Doomcastle/boden01
+{
+qer_editorimage textures/Doomcastle/boden01.tga
+diffusemap textures/Doomcastle/boden01_d.tga 
+specularmap textures/Doomcastle/boden01_s.tga
+bumpmap textures/Doomcastle/boden01_n.tga 
+}
+
+textures/Doomcastle/boden02
+{
+qer_editorimage textures/Doomcastle/boden02.tga
+diffusemap textures/Doomcastle/boden02_d.tga 
+specularmap textures/Doomcastle/boden02_s.tga
+bumpmap textures/Doomcastle/boden02_n.tga 
+}
+
+textures/Doomcastle/boden03
+{
+qer_editorimage textures/Doomcastle/boden03.tga
+diffusemap textures/Doomcastle/boden03_d.tga 
+specularmap textures/Doomcastle/boden03_s.tga
+bumpmap textures/Doomcastle/boden03_n.tga 
+}
+
+textures/Doomcastle/boden04
+{
+qer_editorimage textures/Doomcastle/boden04.tga
+diffusemap textures/Doomcastle/boden04_d.tga 
+specularmap textures/Doomcastle/boden04_s.tga
+bumpmap textures/Doomcastle/boden04_n.tga 
+}
+
+textures/Doomcastle/boden05
+{
+qer_editorimage textures/Doomcastle/boden05.tga
+diffusemap textures/Doomcastle/boden05_d.tga 
+specularmap textures/Doomcastle/boden05_s.tga
+bumpmap textures/Doomcastle/boden05_n.tga 
+}
+
+textures/Doomcastle/kettenoalp
+{
+qer_editorimage textures/Doomcastle/kette_d.tga
+diffusemap textures/Doomcastle/kette_d.tga 
+specularmap textures/Doomcastle/kette_s.tga
+bumpmap textures/Doomcastle/kette_n.tga 
+}
+
+textures/Doomcastle/bodenstein
+{
+nodamage
+qer_editorimage textures/Doomcastle/bodenstein_d.tga
+diffusemap textures/Doomcastle/bodenstein_d.tga 
+specularmap textures/Doomcastle/bodenstein_s.tga
+bumpmap textures/Doomcastle/bodenstein_n.tga 
+}
+
+//SKYBOX****************************************
+
+textures/Doomcastle/sky
+{
+		qer_editorimage	textures/Doomcastle/sky_back.tga
+
+	noFragment
+	noshadows
+	noimpact
+	nooverlays
+	{
+		
+		cameraCubeMap	textures/Doomcastle/sky
+		texgen		skybox
+		
+	}
+}
+//Transparent*****************************************
+
+textures/Doomcastle/kette
+{
+  translucent
+	twoSided
+	nonsolid
+	noimpact
+	noshadows
+	qer_editorimage		textures/Doomcastle/kette.tga
+	specularmap textures/Doomcastle/kette_s.tga 
+	bumpmap textures/Doomcastle/kette_n.tga
+  {
+		blend		diffusemap
+		map		textures/Doomcastle/kette.tga
+		alphatest	.25
+	}
+}
+
+textures/Doomcastle/gras
+{
+  translucent
+	twoSided
+	nonsolid
+	noimpact
+	noshadows
+	qer_editorimage		textures/Doomcastle/gras.tga
+  {
+		blend		diffusemap
+		map		textures/Doomcastle/gras.tga
+		alphatest	.25
+	}
+}
+
+textures/Doomcastle/efeu
+{
+  translucent
+	twoSided
+	nonsolid
+	noimpact
+	noshadows
+	qer_editorimage		textures/Doomcastle/efeu.tga
+  {
+		blend		diffusemap
+		map		textures/Doomcastle/efeu.tga
+		alphatest	.25
+	}
+}
+
+textures/Doomcastle/efeu2.tga
+{
+  translucent
+	twoSided
+	nonsolid
+	noimpact
+	noshadows
+	qer_editorimage		textures/Doomcastle/efeu2.tga
+  {
+		blend		diffusemap
+		map		textures/Doomcastle/efeu2.tga
+		alphatest	.25
+	}
+}
+
+textures/Doomcastle/efeu3.tga
+{
+  translucent
+	twoSided
+	nonsolid
+	noimpact
+	noshadows
+	qer_editorimage		textures/Doomcastle/efeu3.tga
+  {
+		blend		diffusemap
+		map		textures/Doomcastle/efeu3.tga
+		alphatest	.25
+	}
+}
+
+textures/Doomcastle/efeu3schatten.tga
+{
+  translucent
+	twoSided
+	nonsolid
+	noimpact
+	noshadows
+	qer_editorimage		textures/Doomcastle/efeu3schatten.tga
+  {
+		blend		diffusemap
+		map		textures/Doomcastle/efeu3schatten.tga
+		alphatest	.25
+	}
+}
+
+
+
+
+

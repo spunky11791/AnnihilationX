@@ -1,0 +1,1401 @@
+/***********************************************************************
+
+ai_human_marine_follower.script
+
+human_marine_FOLLOWER
+
+***********************************************************************/
+
+#define HUMAN2_RUNDISTANCE				192
+#define HUMAN2_WALKTURN					65
+#define HUMAN2_DODGE_RATE				3
+#define HUMAN2_ATTACK_DELAY_MIN			0.5
+#define HUMAN2_ATTACK_DELAY_MAX			2
+#define HUMAN2_ATTACK_MAX_LENGTH			3
+#define HUMAN2_ATTACK_MIN_LENGTH			1
+#define HUMAN2_WAIT_MIN_LENGTH			0.3
+#define HUMAN2_WAIT_MAX_LENGTH			1.5
+#define HUMAN2_CROUCH_ATTACK_MAX_LENGTH	15
+#define HUMAN2_CROUCH_ATTACK_MIN_LENGTH	3
+#define HUMAN2_STAND_ATTACK_MAX_LENGTH	15
+#define HUMAN2_STAND_ATTACK_MIN_LENGTH	3
+#define HUMAN2_ATTACK_MIN_SHOOT_TIME		0.5
+#define HUMAN2_NOFOVTIME					4
+#define PLAYER2_LOST			0
+#define PLAYER2_BEHIND_ME		1
+#define PLAYER2_OK			2
+#define PLAYER2_AHEAD_OF_ME		3.
+#define HUMAN_MAXDIST	190
+#define HUMAN_MINDIST	150
+#define HUMAN_RUNDIST	200
+
+#define ATTACK_HUMAN2_CROUCHFIRE			ATTACK_SPECIAL1
+
+// start out with a 50/50 chance of stand vs. crouch attacks.
+float HUMAN2_num_stand_attacks = 1;
+float HUMAN2_num_crouch_attacks = 1;
+
+object human_marine_follower : monster_zombie_base {
+	boolean		fire;
+	boolean		crouch_fire;
+	boolean		run_attack;
+	float		nextDodge;
+	float		nextAttack;
+	float		nextNoFOVAttack;
+	entity		combat_node;
+
+	void		state_Begin();
+	void		state_Idle();
+
+	entity		ignore_enemy;
+	float		ignore_enemy_time;
+
+	float		nextPositionSearch;
+	vector		lastValidPlayerPosition;
+	float		playerPositionThread;
+	boolean		run;
+	void		state_WaitForTrigger();
+	void		state_FindPlayer();
+	float		checkDestinationDistance();
+	void		updatePlayerPositionThread();
+	boolean		getOutOfWay();
+	float		lastPushTime;
+	float		pushTime;
+	float		playerMoveState;
+	void		check_cower();
+	boolean		no_cower;
+	boolean		no_cower_saved;
+	void		state_FindPlayer();
+	void		checkBlocked();
+	boolean		dont_push_others;
+	void		faceTowardsEntity( entity target, float duration );
+	void		state_Cower();
+	boolean		ignore_push;
+	boolean		skipOutOfPath;
+	void		state_Wait();
+	void		state_Lead();
+	void		state_CantReachPlayer();
+	void		finishPathCommand();
+
+	// attacks
+	boolean		checkForEnemy( float use_fov );
+	float		check_attacks();
+	void		do_attack( float attack_flags );
+	void		crouch_attack();
+	void		stand_attack();
+	void		combat_dodge_left();
+	void		combat_dodge_right();
+	void		init();
+	
+	// torso anim states
+	void		Torso_Idle();
+	void		Torso_Pain();
+	void		Torso_RangeAttack();
+	void		Torso_TurretAttack();
+	void		Torso_CrouchAttack();
+	
+	// legs anim states
+	void		Legs_Idle();
+	void		Legs_Walk();
+	void		Legs_Run();
+	void		Legs_DodgeLeft();
+	void		Legs_DodgeRight();
+	void		Legs_StepLeft();
+	void		Legs_StepRight();
+};
+
+/***********************************************************************
+
+	Torso animation control
+
+***********************************************************************/
+
+void human_marine_follower::Torso_Idle() {
+	idleAnim( ANIMCHANNEL_TORSO, "stand" );
+	
+	eachFrame {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+			idleAnim( ANIMCHANNEL_TORSO, "stand" );
+		}
+		if ( fire ) {
+			animState( ANIMCHANNEL_TORSO, "Torso_RangeAttack", 4 );
+		}
+		if ( crouch_fire ) {
+			animState( ANIMCHANNEL_TORSO, "Torso_CrouchAttack", 4 );
+		}
+	}
+}
+
+void human_marine_follower::Torso_Pain() {
+	string animname;
+
+	animname = getPainAnim();
+	setBlendFrames( ANIMCHANNEL_TORSO, 2 );
+	playAnim( ANIMCHANNEL_TORSO, animname );
+
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		waitFrame();
+	}
+	
+	// no pain for 1 second
+	preventPain( 1 );
+	
+	finishAction( "pain" );
+	setBlendFrames( ANIMCHANNEL_TORSO, 4 );
+}
+
+void human_marine_follower::Torso_RangeAttack() {
+	float endtime;
+	float mintime;
+	boolean first_shot;
+	
+	setAnimPrefix( "" );
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, 0 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+	
+	first_shot = true;
+	while( ( fire || first_shot ) && !sys.influenceActive() ) {
+		mintime = sys.getTime() + HUMAN2_ATTACK_MIN_SHOOT_TIME;
+		endtime = RandomDelay( HUMAN2_ATTACK_MIN_LENGTH, HUMAN2_ATTACK_MAX_LENGTH );
+		while( ( fire || ( sys.getTime() < mintime ) ) && ( sys.getTime() < endtime ) ) {
+			playAnim( ANIMCHANNEL_TORSO, "range_attack_loop" );
+			while( !animDone( ANIMCHANNEL_TORSO, 0 ) ) {
+				if ( sys.influenceActive() ) {
+					endtime = 0;
+					fire = false;
+					break;
+				}
+
+				if ( AI_FORWARD ) {
+					if ( !entityInAttackCone( getEnemy() ) ) {
+						endtime = 0;
+						fire = false;
+						break;
+					}
+				}
+
+				if ( AI_PAIN ) {
+					Torso_Pain();
+				}
+				waitFrame();
+			}
+		}
+
+		first_shot = false;
+		if ( !fire ) {
+			break;
+		}
+
+		playCycle( ANIMCHANNEL_TORSO, "range_attack_aim" );
+		endtime = RandomDelay( HUMAN2_WAIT_MIN_LENGTH, HUMAN2_WAIT_MAX_LENGTH );
+		while( fire && ( sys.getTime() < endtime ) ) {
+			if ( sys.influenceActive() ) {
+				fire = false;
+				break;
+			}
+			if ( AI_FORWARD ) {
+				if ( !entityInAttackCone( getEnemy() ) ) {
+					break;
+				}
+			}
+			if ( AI_PAIN ) {
+				Torso_Pain();
+			}
+			waitFrame();
+		}
+	}
+	
+	playAnim( ANIMCHANNEL_TORSO, "range_attack_end" );
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+	
+	finishAction( "range_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void human_marine_follower::Torso_TurretAttack() {
+	float endtime;
+	float mintime;
+	boolean first_shot;
+	
+	setAnimPrefix( "" );
+		
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, 0 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+	
+	first_shot = true;
+	while( ( first_shot || canHitEnemyFromAnim( "range_attack_loop" ) ) && !sys.influenceActive() ) {
+		mintime = sys.getTime() + HUMAN2_ATTACK_MIN_SHOOT_TIME;
+		endtime = RandomDelay( HUMAN2_ATTACK_MIN_LENGTH, HUMAN2_ATTACK_MAX_LENGTH );
+		while( ( sys.getTime() < mintime ) || ( ( sys.getTime() < endtime ) && canHitEnemyFromAnim( "range_attack_loop" ) ) ) {
+			playAnim( ANIMCHANNEL_TORSO, "range_attack_loop" );
+			while( !animDone( ANIMCHANNEL_TORSO, 0 ) ) {
+				if ( sys.influenceActive() ) {
+					endtime = 0;
+					break;
+				}
+				if ( AI_PAIN ) {
+					Torso_Pain();
+				}
+				waitFrame();
+			}
+		}
+		first_shot = false;
+
+		playCycle( ANIMCHANNEL_TORSO, "range_attack_aim" );
+		endtime = RandomDelay( HUMAN2_WAIT_MIN_LENGTH, HUMAN2_WAIT_MAX_LENGTH );
+		while( fire && ( sys.getTime() < endtime ) ) {
+			if ( sys.influenceActive() ) {
+				break;
+			}
+			if ( AI_PAIN ) {
+				Torso_Pain();
+			}
+			waitFrame();
+		}
+	}
+	
+	playAnim( ANIMCHANNEL_TORSO, "range_attack_end" );
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+	
+	finishAction( "turret_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void human_marine_follower::Torso_CrouchAttack() {
+	float endtime;
+	float mintime;
+	boolean first_shot;
+	
+	overrideAnim( ANIMCHANNEL_LEGS );
+	
+	setAnimPrefix( "crouch" );
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, 0 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+
+	first_shot = true;
+	while( ( crouch_fire || first_shot ) && !sys.influenceActive() ) {
+		mintime = sys.getTime() + HUMAN2_ATTACK_MIN_SHOOT_TIME;
+		endtime = RandomDelay( HUMAN2_ATTACK_MIN_LENGTH, HUMAN2_ATTACK_MAX_LENGTH );
+		while( ( crouch_fire || ( sys.getTime() < mintime ) ) && ( sys.getTime() < endtime ) ) {
+			playAnim( ANIMCHANNEL_TORSO, "range_attack_loop" );
+			while( !animDone( ANIMCHANNEL_TORSO, 0 ) ) {
+				if ( sys.influenceActive() ) {
+					crouch_fire = false;
+					endtime = 0;
+					break;
+				}
+				if ( AI_PAIN ) {
+					Torso_Pain();
+				}
+				waitFrame();
+			}
+		}
+
+		first_shot = false;
+		if ( !crouch_fire ) {
+			break;
+		}
+
+		playCycle( ANIMCHANNEL_TORSO, "range_attack_aim" );
+		endtime = RandomDelay( HUMAN2_WAIT_MIN_LENGTH, HUMAN2_WAIT_MAX_LENGTH );
+		while( crouch_fire && ( sys.getTime() < endtime ) ) {
+			if ( sys.influenceActive() ) {
+				crouch_fire = false;
+				endtime = 0;
+				break;
+			}
+			if ( AI_PAIN ) {
+				Torso_Pain();
+			}
+			waitFrame();
+		}
+	}
+	
+	playAnim( ANIMCHANNEL_TORSO, "range_attack_end" );
+	while( !animDone( ANIMCHANNEL_TORSO, 6 ) ) {
+		if ( AI_PAIN ) {
+			Torso_Pain();
+		}
+		waitFrame();
+	}
+	
+	finishAction( "crouch_attack" );
+	setAnimPrefix( "" );
+	
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 6 );
+}
+
+/***********************************************************************
+
+	Legs animation control
+
+***********************************************************************/
+
+void human_marine_follower::Legs_Idle() {
+	idleAnim( ANIMCHANNEL_LEGS, "stand" );
+
+	eachFrame {
+		if ( getEnemy() ) {
+			run = true;
+		}
+		if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 8 ); }
+		if ( AI_FORWARD )			{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 8 ); }
+	}
+}
+
+void human_marine_follower::Legs_Walk() {
+	playCycle( ANIMCHANNEL_LEGS, "walk" );
+	
+	eachFrame {
+		if ( getEnemy() ) {
+			run = true;
+		}
+		if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 8 ); }
+		if ( !AI_FORWARD )			{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 ); }
+	}
+}
+
+void human_marine_follower::Legs_Run() {
+	playCycle( ANIMCHANNEL_LEGS, "run" );
+	
+	eachFrame {
+		if ( getEnemy() ) {
+			run = true;
+		}
+		if ( !run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 8 ); }
+		if ( !AI_FORWARD )			{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 ); }
+	}
+}
+
+void human_marine_follower::Legs_DodgeLeft() {
+	playAnim( ANIMCHANNEL_LEGS, "evade_left" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 8 ) ) {
+		waitFrame();
+	}
+	
+	finishAction( "strafe" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 );
+}
+
+void human_marine_follower::Legs_DodgeRight() {
+	playAnim( ANIMCHANNEL_LEGS, "evade_right" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 8 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "strafe" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 );
+}
+
+void human_marine_follower::Legs_StepLeft() {
+	playAnim( ANIMCHANNEL_LEGS, "step_left" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 4 ) ) {
+		waitFrame();
+	}
+	
+	finishAction( "sidestep" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 );
+}
+
+void human_marine_follower::Legs_StepRight() {
+	playAnim( ANIMCHANNEL_LEGS, "step_right" );
+
+	while( !animDone( ANIMCHANNEL_LEGS, 4 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "sidestep" );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 4 );
+}
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+human_marine_follower::init
+=====================
+*/
+void human_marine_follower::init() {
+	run_distance	= HUMAN2_RUNDISTANCE;
+	walk_turn		= HUMAN2_WALKTURN;
+	dont_push_others = getIntKey( "dont_push_others" );
+	run_attack		= getIntKey( "run_attack" );
+	no_cower = getIntKey( "no_cower" );
+	no_cower_saved = no_cower;
+	ignore_push = getIntKey( "ignore_push" );
+	setState( "state_Begin" );
+}
+
+/***********************************************************************
+
+	States
+
+***********************************************************************/
+
+/*
+=====================
+human_marine_follower::state_Begin
+=====================
+*/
+void human_marine_follower::state_Begin() {
+	fire = false;
+	crouch_fire = false;
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 0 );
+
+	monster_begin();
+	setMoveType( MOVETYPE_ANIM );	
+	setState( "state_Idle" );
+}
+
+/*
+=====================
+human_marine_follower::state_Idle
+=====================
+*/
+void human_marine_follower::state_Idle() {
+
+	while( 1 ) {
+
+		if ( !canSee( $player1 ) )
+			{
+			setState( "state_FindPlayer" );
+			}
+
+		if ( checkForEnemy( true ) )
+			{
+			setState( "state_Combat" );
+			}
+		
+//		if ( AI_PUSHED ) "The Pushed code bugs for some reason"
+//			{
+//			getOutOfWay();
+//			}
+		
+		
+		moveToEntity( $player1 );
+		
+		while( !AI_DEST_UNREACHABLE && !AI_MOVE_DONE && ( distanceTo( $player1 ) > HUMAN_MINDIST ) )
+		{
+			lookAt( $player1, 0.1 );
+			if ( distanceTo( $player1 ) > HUMAN_RUNDIST )
+			{
+				run = true;
+			}
+			if ( distanceTo( $player1 ) < HUMAN_MAXDIST )
+			{
+				run = false;
+			}
+			
+			waitFrame();
+		}
+		stopMove();
+		
+		waitFrame();
+		
+	}
+}
+/***********************************************************************
+
+	follow player
+
+***********************************************************************/
+/*
+=====================
+human_marine_follower::checkDestinationDistance()
+=====================
+*/
+float human_marine_follower::checkDestinationDistance() {
+	float	playerDist;
+	float	currentDist;
+	float	leadDistance;
+	float	relativeMoveDir;
+	vector	delta;
+
+	// determine if the player is moving toward us
+	delta = getOrigin() - lastValidPlayerPosition;
+	relativeMoveDir = delta * $player1.getLinearVelocity();
+	if ( relativeMoveDir > 1 ) {
+		// Player is approaching
+		playerMoveState = APPROACHING;
+	} else if ( relativeMoveDir < -1 ) {
+		// Player is moving away from us
+		playerMoveState = RETREATING;
+	} else {
+		// Player is standing still
+		playerMoveState = NOT_MOVING;
+	}
+
+	if ( !current_path ) {
+		return PLAYER_OK;
+	}
+
+	playerDist = distanceToPoint( lastValidPlayerPosition );
+	if ( playerDist < SENTRY_LEAD_DIST ) {
+		return PLAYER_OK;
+	}
+
+	if ( !canSee( $player1 ) ) {
+		currentDist = travelDistanceToEntity( current_path );
+		leadDistance = travelDistanceBetweenPoints( lastValidPlayerPosition, current_path.getOrigin() );
+		if ( currentDist > leadDistance ) {
+			return PLAYER_AHEAD_OF_ME;
+		} else {
+			return PLAYER_LOST;
+		}
+	}
+
+	if ( playerDist > SENTRY_LOST_DIST ) {
+		currentDist = travelDistanceToEntity( current_path );
+		leadDistance = travelDistanceBetweenPoints( lastValidPlayerPosition, current_path.getOrigin() );
+		if ( currentDist > leadDistance ) {
+			return PLAYER_AHEAD_OF_ME;
+		} else {
+			return PLAYER_BEHIND_ME;
+		}
+	}
+
+	return PLAYER_OK;
+}
+
+/*
+=====================
+human_marine_follower::updatePlayerPositionThread()
+=====================
+*/
+void human_marine_follower::updatePlayerPositionThread() {
+	vector pos;
+
+	while( 1 ) {
+		if ( canReachEntity( $player1 ) ) {
+			lastValidPlayerPosition = getReachableEntityPosition( $player1 );
+		}
+		//sys.debugBounds( '1 0 0', lastValidPlayerPosition + $player1.getMins(), lastValidPlayerPosition + $player1.getMaxs(), 0 );
+		waitFrame();
+	}
+}
+/*
+=====================
+human_marine_follower::state_WaitForTrigger
+=====================
+*/
+void human_marine_follower::state_WaitForTrigger() {
+
+	
+	{
+		if ( !canSee( $player1 ) )
+			{
+			setState( "state_FindPlayer" );
+			}
+
+		if ( checkForEnemy( true ) )
+			{
+			setState( "state_Combat" );
+			}
+		
+//		if ( AI_PUSHED ) "Have to redo all of this later"
+//			{
+//			getOutOfWay();
+//			}
+		
+		run = false;
+		moveToEntity( $player1 );
+		
+		while( !AI_DEST_UNREACHABLE && !AI_MOVE_DONE && ( distanceTo( $player1 ) > HUMAN_MINDIST ) )
+		{
+			lookAt( $player1, 0.1 );
+			if ( distanceTo( $player1 ) > HUMAN_RUNDIST )
+			{
+				run = true;
+				
+			}
+			if ( distanceTo( $player1 ) < HUMAN_MAXDIST )
+			{
+				run = false;
+			}
+			
+			waitFrame();
+		}
+		stopMove();
+		
+		waitFrame();
+	}
+}
+
+
+/*
+=====================
+human_marine_follower::getOutOfWay
+=====================
+*/
+boolean human_marine_follower::getOutOfWay() {
+	vector org;
+	vector oldorigin;
+	vector pos;
+	vector ang;
+	vector dir;
+
+	if ( ignore_push ) {
+		return false;
+	}
+
+	// check if we were pushed in the last frame
+	if ( ( sys.getTime() - lastPushTime ) > GAME_FRAMETIME ) {
+		// start the push timer
+		lastPushTime = sys.getTime();
+		pushTime = lastPushTime + CHAR_PUSH_DELAY;
+		return false;
+	}
+
+	// update the last push time so next frame we know we were pushed this frame
+	lastPushTime = sys.getTime() + GAME_FRAMETIME;
+
+	// check if we've been pushed long enough
+	if ( sys.getTime() < pushTime ) {
+		return false;
+	}
+
+	// choose a point inside the aas
+	oldorigin = getOrigin();
+	org = pushPointIntoAAS( oldorigin );
+
+	// determine if there's a direction we can walk
+	setOrigin( org );
+	for( ang_y = 0; ang_y < 360; ang_y += 45 ) {
+		dir = sys.angToForward( ang );
+		pos = pushPointIntoAAS( org + dir * CHAR_GETOUTOFWAY_DIST );
+		if ( testMoveToPosition( pos ) ) {
+			break;
+		}
+	}
+	setOrigin( oldorigin );
+
+	if ( ang_y >= 360 ) {
+		// no direction that we can move in, so don't do anything
+		return false;
+	}
+
+	// make sure we're inside the aas
+	moveToPosition( org );
+	
+		waitFrame();
+	
+
+	turnToPos( pos );
+
+	// slide him the rest of the way to make sure we're fully in the aas
+	if ( org != getOrigin() ) {
+		slideTo( org, 0.2 );
+			waitFrame();
+		}
+	
+
+	// move out of the way
+	moveToPosition( pos );
+			waitFrame();
+	
+	
+	// turn around so we face the way we came
+	turnTo( getCurrentYaw() + 180 );
+
+	stopMove();
+
+	return true;
+
+}
+
+/*
+=====================
+human_marine_follower::check_cower
+=====================
+*/
+void human_marine_follower::check_cower() {
+	if ( !no_cower ) {
+				setState( "state_Cower" );
+			}
+}
+/*
+=====================
+human_marine_follower::state_FindPlayer
+=====================
+*/
+void human_marine_follower::state_FindPlayer() {
+	while( 1 ) {
+		moveToPosition( lastValidPlayerPosition );
+		if ( AI_MOVE_DONE || AI_DEST_UNREACHABLE ) {
+			if ( !canReachEntity( $player1 ) ) {
+				setState( "state_CantReachPlayer" );
+			}
+		}
+
+		if ( checkForEnemy( true ) ) {
+			waitFrame();
+			setState( "state_Combat" );
+		}
+
+		checkBlocked();
+		
+		float result = checkDestinationDistance();
+		if ( canSee( $player1 ) && ( ( result == PLAYER_BEHIND_ME ) || ( result == PLAYER_OK ) ) ) {
+			setState( "state_Wait" );
+		} else if ( result == PLAYER_AHEAD_OF_ME ) {
+			setState( "state_Lead" );
+		}
+		waitFrame();
+	}
+}
+/*
+=====================
+human_marine_follower::checkBlocked
+=====================
+*/
+void human_marine_follower::checkBlocked() {
+	entity obstacle;
+	vector playerMoveDir;
+	character npc;
+	float allow_walk_dist;
+	float end_time;
+	boolean waitUntilPathClear;
+	float channel;
+	vector obstacle_pos;
+	vector delta;
+
+	if ( dont_push_others ) {
+		if ( moveStatus() >= MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+			// just wait for the path to be clear
+			obstacle = getObstacle();
+
+			if ( moveStatus() == MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+				kickObstacles( getObstacle(), 60 );
+				return;
+			}
+
+			obstacle_pos = obstacle.getOrigin();
+			saveMove();
+			stopMove();
+			while( 1 ) {
+				delta = obstacle_pos - obstacle.getOrigin();
+				delta_z = 0;
+				if ( sys.vecLength( delta ) > 4 ) {
+					restoreMove();
+					if ( moveStatus() < MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+						break;
+					}
+					if ( getObstacle() != obstacle ) {
+						break;
+					}
+					stopMove();
+				}
+				check_cower();
+				if ( AI_PUSHED ) {
+					getOutOfWay();
+				}
+				if ( AI_TALK ) {
+					setState( "state_Idle" );
+				}
+				waitFrame();
+			}
+		}
+		return;
+	}
+
+	waitUntilPathClear = false;
+	while( moveStatus() >= MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+		obstacle = getObstacle();
+		npc = obstacle;
+		if ( npc ) {
+			if ( npc.ignore_push ) {
+				// can't push this guy
+				break;
+			}
+		} else if ( moveStatus() == MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+			kickObstacles( getObstacle(), 60 );
+			break;
+		}
+
+		obstacle_pos = obstacle.getOrigin();
+
+		saveMove();
+		stopMove();
+
+
+
+
+		if ( npc ) {
+			npc.AI_PUSHED = true;
+			npc.lastPushTime = sys.getTime();
+			npc.pushTime = sys.getTime();
+			allow_walk_dist = CHAR_ALLOW_WALK_DIST_NPC;
+		} else {
+			allow_walk_dist = CHAR_ALLOW_WALK_DIST;
+		}
+
+		end_time = sys.getTime() + CHAR_WAIT_BLOCKED;
+		while( ( sys.getTime() < end_time ) || AI_PUSHED || waitUntilPathClear ) {
+			check_cower();
+			faceTowardsEntity( obstacle, 0.1 );
+
+			delta = obstacle_pos - obstacle.getOrigin();
+			delta_z = 0;
+			
+			if ( sys.vecLength( delta ) < 4 ) {
+				if ( sys.getTime() > end_time ) {
+					break;
+				}
+				if ( AI_PUSHED ) {
+					if ( getOutOfWay() ) {
+						waitUntilPathClear = true;
+						end_time = sys.getTime() + CHAR_WAIT_BLOCKED;
+					}
+				}
+			} else {
+				restoreMove();
+				if ( !AI_OBSTACLE_IN_PATH ) {
+					if ( !waitUntilPathClear || ( sys.getTime() > end_time ) ) {
+						break;
+					}
+				} else if ( getObstacle() != obstacle ) {
+					break;
+				}
+
+				if ( distanceTo( obstacle ) > allow_walk_dist ) {
+					break;
+				}
+				if ( moveStatus() >= MOVE_STATUS_BLOCKED_BY_OBJECT ) {
+					if ( AI_PUSHED ) {
+						if ( getOutOfWay() ) {
+							waitUntilPathClear = true;
+							end_time = sys.getTime() + CHAR_WAIT_BLOCKED;
+						}
+					}
+				}
+				stopMove();
+				setState( "state_idle" );
+			}
+
+			if ( AI_TALK ) {
+				setState( "state_Idle" );
+			}
+
+			waitFrame();
+		}
+		restoreMove();
+		setState( "state_idle" );
+	}
+}
+/*
+=====================
+human_marine_follower::faceTowardsEntity
+=====================
+*/
+void human_marine_follower::faceTowardsEntity( entity target, float duration ) {
+	vector delta;
+	vector ang1;
+	vector ang2;
+	vector ang3;
+
+	delta = target.getOrigin();
+	delta = delta - getOrigin();
+	ang1 = sys.VecToAngles( delta );
+	ang2 = getAngles();
+	ang3 = anglemod180( ang1 - ang2 );
+	if ( ang3_y < -CHAR_TURN_THRESHOLD ) {
+		turnTo( ang1_y );
+	} else if ( ang3_y > CHAR_TURN_THRESHOLD ) {
+		turnTo( ang1_y );
+	}
+	
+	lookAt( target, duration );
+}
+/*
+=====================
+human_marine_follower::state_Cower 
+=====================
+*/
+void human_marine_follower::state_Cower() {
+	
+}
+// did not do much here as far as porting the follower code over...the player will never be 'cowering'
+/*
+=====================
+human_marine_follower::state_CantReachPlayer
+=====================
+*/
+void human_marine_follower::state_CantReachPlayer() {
+	stopMove();
+	while( 1 ) {
+		if ( canReachEntity( $player1 ) ) {
+			setState( "state_Wait" );
+		}
+		if ( checkForEnemy( true ) ) {
+			setState( "state_Combat" );
+		}
+		waitFrame();
+	}
+}
+
+/*
+=====================
+human_marine_follower::state_Wait
+=====================
+*/
+void human_marine_follower::state_Wait() {
+	float getCloserTime;
+
+	float result = checkDestinationDistance();
+	if ( result == PLAYER_LOST ) {
+		setState( "state_FindPlayer" );
+	} else if ( result == PLAYER_AHEAD_OF_ME ) {
+		setState( "state_Lead" );
+	} else if ( ( result == PLAYER_OK ) && ( playerMoveState == APPROACHING ) ) {
+		setState( "state_Lead" );
+	}
+
+	stopMove();
+	
+	getCloserTime = sys.getTime() + SENTRY_WAIT_GETCLOSER;
+	while( 1 ) {
+		if ( checkForEnemy( true ) ) {
+			setState( "state_Combat" );
+		}
+
+		lookAt( $player1, 0.1 );
+
+		if ( AI_PUSHED ) {
+			getOutOfWay();
+		}
+
+		result = checkDestinationDistance();
+		if ( result == PLAYER_LOST ) {
+			setState( "state_FindPlayer" );
+		} else if ( result == PLAYER_AHEAD_OF_ME ) {
+			setState( "state_Lead" );
+		} else if ( ( result == PLAYER_OK ) && ( playerMoveState == APPROACHING ) ) {
+			setState( "state_Lead" );
+		} else  if ( ( sys.getTime() > getCloserTime ) && ( result == PLAYER_BEHIND_ME ) ) {
+			setState( "state_GetCloser" );
+		}
+		waitFrame();
+	}
+}
+/*
+=====================
+human_marine_follower::state_Lead
+=====================
+*/
+void human_marine_follower::state_Lead() {
+	float	nextLookTime;
+	float	leadTimeOut;
+
+	if ( !current_path ) {
+		setState( "state_FindPlayer" );
+	}
+
+	nextLookTime = RandomDelay( SENTRY_MIN_LOOK_DELAY, SENTRY_MAX_LOOK_DELAY );
+	moveToEntity( current_path );
+
+	leadTimeOut = sys.getTime() + SENTRY_LEAD_TIMEOUT;
+
+	while( 1 ) {
+		if ( checkForEnemy( true ) ) {
+			setState( "state_Combat" );
+		}
+
+		checkBlocked();
+		
+		float result = checkDestinationDistance();
+		if ( ( result != PLAYER_BEHIND_ME ) && ( result != PLAYER_LOST ) ) {
+			leadTimeOut = sys.getTime() + SENTRY_LEAD_TIMEOUT;
+		} else if ( sys.getTime() > leadTimeOut ) {
+			setState( "state_Wait" );
+		}
+
+		if ( AI_MOVE_DONE ) {
+			if ( AI_DEST_UNREACHABLE ) {
+				waitFrame();
+				setState( "state_FindPlayer" );
+			}
+			setNeverDormant( getFloatKey( "neverdormant" ) );
+			finishPathCommand();
+			setState( "state_Idle" );
+		}
+		
+		waitFrame();
+	}
+}
+/*
+=====================
+human_marine_follower::finishPathCommand
+=====================
+*/
+void human_marine_follower::finishPathCommand() {
+	string triggername;
+	entity triggerent;
+
+	// trigger any entities the path had targeted
+	triggername = current_path.getKey( "trigger" );
+	if ( triggername != "" ) {
+		triggerent = sys.getEntity( triggername );
+		if ( triggerent ) {
+			triggerent.activate( self );
+		}
+	}
+	current_path = next_path;
+
+	skipOutOfPath = false;
+	
+}
+
+/***********************************************************************
+
+	attacks
+
+***********************************************************************/
+/*
+=====================
+human_marine_follower::ignore
+=====================
+*/
+void human_marine_follower::ignore( entity ignore_ent ) {
+	ignore_enemy = ignore_ent;
+	ignore_enemy_time = sys.getTime() + 2;
+}
+/*
+=====================
+human_marine_follower::checkForEnemy
+=====================
+*/
+boolean	human_marine_follower::checkForEnemy( float use_fov ) {
+	entity enemy;
+	entity ent;
+
+	enemy = $null_entity;
+	if ($player1.hasEnemies()) {
+		enemy = closestReachableEnemyOfEntity( $player1 );
+		if ( ( ignore_enemy_time > sys.getTime() ) && ( ignore_enemy == enemy ) ) {
+			enemy = $null_entity;
+		}
+		if ( !enemy ) {
+			enemy = $player1.closestEnemyToPoint( getOrigin() );
+			if ( ( ignore_enemy_time > sys.getTime() ) && ( ignore_enemy == enemy ) ) {
+				enemy = $null_entity;
+			}
+		}
+	}
+	
+	if ( !enemy ) {
+		enemy = findEnemyAI( false );
+		if ( ( ignore_enemy_time > sys.getTime() ) && ( ignore_enemy == enemy ) ) {
+			enemy = $null_entity;
+		}
+	}
+
+	if ( enemy ) {
+		if ( sys.random( 100 ) < 70 ) {
+			startSound( "snd_chatter_fire", SND_CHANNEL_VOICE, false );
+			} //30 percent chance he will radio his firing yell
+		setEnemy( enemy );
+        return true;
+	} else {
+		clearEnemy();
+	}
+
+	return false;
+}
+
+/*
+=====================
+human_marine_follower::do_attack
+=====================
+*/
+void human_marine_follower::do_attack( float attack_flags ) {
+	nextNoFOVAttack = sys.getTime() + HUMAN2_NOFOVTIME;
+	if ( attack_flags & ATTACK_DODGE_LEFT ) {
+		combat_dodge_left();
+	} else if ( attack_flags & ATTACK_DODGE_RIGHT ) {
+		combat_dodge_right();
+	} else if ( attack_flags & ATTACK_COMBAT_NODE ) {
+		combat_ainode( combat_node );
+	} else if ( attack_flags & ATTACK_HUMAN2_CROUCHFIRE ) {
+		crouch_attack();
+	} else if ( attack_flags & ATTACK_MISSILE ) {
+		stand_attack();
+	}
+}
+
+/*
+=====================
+human_marine_follower::check_attacks
+=====================
+*/
+float human_marine_follower::check_attacks() {
+	float currentTime;
+	float attack_flags;
+	boolean try_attack;
+	boolean reachable;
+	
+	attack_flags = 0;
+	
+	currentTime = sys.getTime();
+	if ( AI_PAIN && ( currentTime >= nextDodge ) ) {
+		if ( testAnimMove( "evade_left" ) ) {
+			attack_flags |= ATTACK_DODGE_LEFT;
+		}
+		if ( testAnimMove( "evade_right" ) ) {
+			attack_flags |= ATTACK_DODGE_RIGHT;
+			
+			// if we can dodge either direction, pick one
+			if ( attack_flags & ATTACK_DODGE_LEFT ) {
+				if ( sys.random( 100 ) < 50 ) {
+					attack_flags &= ~ATTACK_DODGE_RIGHT;
+				} else {
+					attack_flags &= ~ATTACK_DODGE_LEFT;
+				}
+			}
+		}
+	}
+
+	combat_node = getCombatNode();
+	if ( combat_node ) {
+		attack_flags |= ATTACK_COMBAT_NODE;
+	}
+
+	reachable = canReachEnemy();
+	if ( AI_ENEMY_IN_FOV && ( !reachable || ( currentTime >= nextAttack ) ) ) {
+		try_attack = true;
+	} else if ( ( sys.getTime() > nextNoFOVAttack ) && AI_ENEMY_VISIBLE && ( !reachable || ( currentTime >= nextAttack ) ) ) {
+		try_attack = true;
+	} else if ( touches( getEnemy() ) ) {
+		try_attack = true;
+	} else {
+		try_attack = false;
+	}
+
+	if ( try_attack ) {
+		// adjust the likelyhood of a crouch vs. stand attack based on the # of each.
+		if ( sys.random( HUMAN2_num_stand_attacks + HUMAN2_num_crouch_attacks ) < HUMAN2_num_stand_attacks ) {
+			if ( canHitEnemyFromAnim( "crouch_range_attack_loop" ) ) {
+				attack_flags |= ATTACK_HUMAN2_CROUCHFIRE;
+			} else if ( canHitEnemyFromAnim( "range_attack_loop" ) ) {
+				attack_flags |= ATTACK_MISSILE;
+			}
+		} else if ( canHitEnemyFromAnim( "range_attack_loop" ) ) {
+			attack_flags |= ATTACK_MISSILE;
+		}
+	}
+	
+	return attack_flags;
+}
+
+/*
+=====================
+human_marine_follower::stand_attack
+=====================
+*/
+void human_marine_follower::stand_attack() {
+	float attackTime;
+	float endtime;
+	float left;
+	float right;
+	float attack_flags;
+	boolean do_run_attack;
+
+	HUMAN2_num_stand_attacks++;
+
+	if ( sys.random( 10 ) < 6 ) {
+		do_run_attack = run_attack;
+	} else {
+		do_run_attack = false;
+	}
+
+	fire = true;
+	attackTime = RandomDelay( HUMAN2_STAND_ATTACK_MIN_LENGTH, HUMAN2_STAND_ATTACK_MAX_LENGTH );
+	while( AI_ENEMY_VISIBLE ) {
+		endtime = RandomDelay( 0.5, 1 );
+		while( sys.getTime() < endtime ) {
+			if ( sys.influenceActive() ) {
+				fire = false;
+				break;
+			}
+			lookAtEnemy( 1 );
+			if ( !do_run_attack || ( enemyRange() < 90 ) ) {
+				faceEnemy();
+			} else if ( !entityInAttackCone( getEnemy() ) ) {
+				attackTime = 0;
+				break;
+			} else {
+				moveToEnemy();
+			}
+			if ( !canHitEnemyFromAnim( "range_attack_loop" ) ) {
+				break;
+			}
+			if ( AI_PAIN ) {
+				attack_flags = check_attacks();
+				if ( attack_flags & ( ATTACK_DODGE_LEFT | ATTACK_DODGE_RIGHT ) ) {
+					fire = false;
+					do_attack( attack_flags );
+					return;
+				}
+			}
+			
+			waitFrame();
+		}
+
+		if ( sys.influenceActive() ) {
+			break;
+		}
+		
+		if ( sys.getTime() > attackTime ) {
+			break;
+		}
+
+		if ( !AI_ENEMY_VISIBLE || !canHitEnemyFromAnim( "range_attack_loop" ) ) {
+			break;
+		}
+		
+		left  = testAnimMove( "step_left" );
+		right =	testAnimMove( "step_right" );
+		if ( left && right ) {
+			if ( sys.random( 100 ) < 50 ) {
+				left = false;
+			} else {
+				right = false;
+			}
+		}
+		
+		if ( left ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_StepLeft", 4 );
+			while( inAnimState( ANIMCHANNEL_LEGS, "Legs_StepLeft" ) ) {
+				lookAtEnemy( 1 );
+				waitFrame();
+			}
+		} else if ( right ) {
+			animState( ANIMCHANNEL_LEGS, "Legs_StepRight", 4 );
+			while( inAnimState( ANIMCHANNEL_LEGS, "Legs_StepRight" ) ) {
+				lookAtEnemy( 1 );
+				waitFrame();
+			}
+		}
+	}
+	
+	fire = false;
+	while( inAnimState( ANIMCHANNEL_TORSO, "Torso_RangeAttack" ) ) {
+		waitFrame();
+	}
+
+	// don't attack for a bit
+	nextAttack = RandomDelay( HUMAN2_ATTACK_DELAY_MIN, HUMAN2_ATTACK_DELAY_MAX );
+	nextNoFOVAttack = sys.getTime() + HUMAN2_NOFOVTIME;
+}
+	
+/*
+=====================
+human_marine_follower::crouch_attack
+=====================
+*/
+void human_marine_follower::crouch_attack() {
+	float attackTime;
+	float attack_flags;
+
+	HUMAN2_num_crouch_attacks++;
+
+	faceEnemy();
+	crouch_fire = true;
+	
+	attackTime = RandomDelay( HUMAN2_CROUCH_ATTACK_MIN_LENGTH, HUMAN2_CROUCH_ATTACK_MAX_LENGTH );
+	while( AI_ENEMY_VISIBLE ) {
+		if ( sys.influenceActive() ) {
+			crouch_fire = false;
+			break;
+		}
+		if ( sys.getTime() > attackTime ) {
+			break;
+		}
+		
+		if ( AI_PAIN ) {
+			attack_flags = check_attacks();
+			if ( attack_flags & ( ATTACK_DODGE_LEFT | ATTACK_DODGE_RIGHT ) ) {
+				crouch_fire = false;
+				setAnimPrefix( "" );
+				do_attack( attack_flags );
+				return;
+			}
+		}
+		
+		lookAtEnemy( 1 );
+		if ( !canHitEnemyFromAnim( "range_attack_loop" ) ) {
+			break;
+		}
+		waitFrame();
+	}
+	
+	crouch_fire = false;
+	while( inAnimState( ANIMCHANNEL_TORSO, "Torso_CrouchAttack" ) ) {
+		waitFrame();
+	}
+
+	// don't attack for a bit
+	nextAttack = RandomDelay( HUMAN2_ATTACK_DELAY_MIN, HUMAN2_ATTACK_DELAY_MAX );
+	nextNoFOVAttack = sys.getTime() + HUMAN2_NOFOVTIME;
+}
+
+/*
+=====================
+human_marine_follower::combat_dodge_left
+=====================
+*/
+void human_marine_follower::combat_dodge_left() {
+	stopMove();
+	faceEnemy();
+	animState( ANIMCHANNEL_LEGS, "Legs_DodgeLeft", 2 );
+	waitAction( "strafe" );
+	nextDodge = DelayTime( HUMAN2_DODGE_RATE );
+}
+
+/*
+=====================
+human_marine_follower::combat_dodge_right
+=====================
+*/
+void human_marine_follower::combat_dodge_right() {
+	stopMove();
+	faceEnemy();
+	animState( ANIMCHANNEL_LEGS, "Legs_DodgeRight", 2 );	
+	waitAction( "strafe" );
+	nextDodge = DelayTime( HUMAN2_DODGE_RATE );
+}

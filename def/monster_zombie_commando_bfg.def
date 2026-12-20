@@ -1,0 +1,884 @@
+/***********************************************************************
+
+	monster_zombie_commando_bfg, created by Mausus Atlas
+
+***********************************************************************/
+
+model prop_bfg {
+	mesh				models/md5/props/bfg.md5mesh
+}
+
+entityDef prop_bfg {
+	"inherit"			"cin_base"
+	"model"				"prop_bfg"
+	"joint"				"barrel"
+	"origin"			"-17 -10 5"
+	"angles"			"-45 0 -20"
+	"remove"			"1"
+}
+
+model model_monster_zombie_commando_bfg {
+	inherit				monster_zombie_commando_cgun
+	mesh				models/md5/monsters/zombies/zc_bfg/zcbfg.md5mesh
+	channel torso			( *spine_1 )
+	channel legs			( *origin -*spine_1 ROT )
+
+	anim reload models/md5/monsters/zcc/chaingun_reload.md5anim {
+		frame 9			sound_body player_bfg_reload
+	}
+
+	anim range_attack_loop1 models/md5/monsters/zcc/chaingun_stand_fire.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim range_attack_loop2 models/md5/monsters/zcc/chaingun_stand_fire.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim on_activate models/md5/monsters/zcc/chaingun_on_activate.md5anim {
+		frame 1			sound_voice monster_zombie_commando_sight1
+		frame 9			sound_weapon player_bfg_fire
+		frame 9				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim crouch_range_attack models/md5/monsters/zcc/chaingun_crouch_range_attack.md5anim {
+		frame 4			sound_body monster_zombie_commando_footstep
+		frame 4			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 9			sound_body monster_zombie_commando_footstep
+		frame 9			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim crouch_range_attack_loop models/md5/monsters/zcc/chaingun_crouch_range_attack_loop.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim crouch_range_attack_end models/md5/monsters/zcc/chaingun_crouch_range_attack_end.md5anim {
+		frame 6			sound_body monster_zombie_commando_footstep
+		frame 6			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 11		sound_body monster_zombie_commando_footstep
+		frame 11		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim range_attack models/md5/monsters/zcc/chaingun_raise.md5anim
+	anim range_attack_end models/md5/monsters/zcc/chaingun_lower.md5anim
+
+	anim stepoutright_out models/md5/monsters/zcc/chaingun_wallstepright_B.md5anim {
+		frame 5			sound_body monster_zombie_commando_footstep
+		frame 5			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 14		sound_body monster_zombie_commando_footstep
+		frame 14		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim stepoutright_fire models/md5/monsters/zcc/chaingun_wallstepright_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim stepoutright_in models/md5/monsters/zcc/chaingun_wallstepright_D.md5anim {
+		frame 5			sound_body monster_zombie_commando_footstep
+		frame 5			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim stepoutleft_out models/md5/monsters/zcc/chaingun_wallstepleft_B.md5anim {
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 15		sound_body monster_zombie_commando_footstep
+		frame 15		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim stepoutleft_fire models/md5/monsters/zcc/chaingun_wallstepleft_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim stepoutleft_in models/md5/monsters/zcc/chaingun_wallstepleft_D.md5anim {
+		frame 3			sound_body monster_zombie_commando_footstep
+		frame 3			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim leanoutright_out models/md5/monsters/zcc/chaingun_wallleanright_B.md5anim {
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim leanoutright_fire models/md5/monsters/zcc/chaingun_wallleanright_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim leanoutright_in models/md5/monsters/zcc/chaingun_wallleanright_D.md5anim {
+		frame 21		sound_body monster_zombie_commando_footstep
+		frame 21		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim leanoutleft_out models/md5/monsters/zcc/chaingun_wallleanleft_B.md5anim {
+		frame 9			sound_body monster_zombie_commando_footstep
+		frame 9			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim leanoutleft_fire models/md5/monsters/zcc/chaingun_wallleanleft_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim leanoutleft_in models/md5/monsters/zcc/chaingun_wallleanleft_D.md5anim {
+		frame 25		sound_body monster_zombie_commando_footstep
+		frame 25		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim cratestand_out models/md5/monsters/zcc/chaingun_crate_up_B.md5anim {
+		frame 12		sound_body monster_zombie_commando_footstep
+		frame 12		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim cratestand_fire models/md5/monsters/zcc/chaingun_crate_up_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim cratestand_in models/md5/monsters/zcc/chaingun_crate_up_D.md5anim {
+		frame 10		sound_body monster_zombie_commando_footstep
+		frame 16		sound_body monster_zombie_commando_footstep
+	}
+
+	anim crate_up_out models/md5/monsters/zcc/chaingun_crate_up_B.md5anim {
+		frame 7			sound_body monster_zombie_commando_footstep
+		frame 12		sound_body monster_zombie_commando_footstep
+	}
+
+	anim crate_up_fire models/md5/monsters/zcc/chaingun_crate_up_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim crate_up_in models/md5/monsters/zcc/chaingun_crate_up_D.md5anim {
+		frame 10		sound_body monster_zombie_commando_footstep
+		frame 10		sound_body2 monster_zombie_commando_footstep_clinks
+		frame 16		sound_body monster_zombie_commando_footstep
+		frame 16		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutleft1_out models/md5/monsters/zcc/chaingun_wallrotleft_B.md5anim {
+		frame 9			sound_body monster_zombie_commando_footstep
+		frame 9			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutleft1_fire models/md5/monsters/zcc/chaingun_wallrotleft_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim rotoutleft1_in models/md5/monsters/zcc/chaingun_wallrotleft_D.md5anim {
+		frame 25		sound_body monster_zombie_commando_footstep
+		frame 25		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutright1_out models/md5/monsters/zcc/chaingun_wallrotright_B.md5anim {
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutright1_fire models/md5/monsters/zcc/chaingun_wallrotright_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim rotoutright1_in models/md5/monsters/zcc/chaingun_wallrotright_D.md5anim {
+		frame 20		sound_body monster_zombie_commando_footstep
+		frame 20		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutleft2_out models/md5/monsters/zcc/chaingun_wallrotleft_B.md5anim {
+		frame 9			sound_body monster_zombie_commando_footstep
+		frame 9			sound_body2 monster_zombie_commando_footstep_clinks
+
+	}
+
+	anim rotoutleft2_fire models/md5/monsters/zcc/chaingun_wallrotleft_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim rotoutleft2_in models/md5/monsters/zcc/chaingun_wallrotleft_D.md5anim {
+		frame 25		sound_body monster_zombie_commando_footstep
+		frame 25		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutright2_out models/md5/monsters/zcc/chaingun_wallrotright_B.md5anim {
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutright2_fire models/md5/monsters/zcc/chaingun_wallrotright_C.md5anim {
+		frame 3			sound_weapon player_bfg_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_bfg_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim rotoutright2_in models/md5/monsters/zcc/chaingun_wallrotright_D.md5anim {
+		frame 21		sound_body monster_zombie_commando_footstep
+		frame 21		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+}
+
+
+entityDef monster_zombie_commando_bfg {
+	"inherit"						"monster_zombie_commando_cgun"
+	"fx_teleport"					"fx/teleporter1_vulgar.fx"
+	"fx_teleport1"					"fx/teleporter1_vulgar.fx"
+	"fx_teleport2"					"fx/teleporter1_vulgar.fx"
+	"fx_teleport3"					"fx/teleporter1_vulgar.fx"
+	"model"							"model_monster_zombie_commando_bfg"
+	"def_attach"					"prop_bfg"
+	"gib"							"0"			// 1
+
+	"burnaway"						"10"		// was 0.50
+	"smoke_burnParticleSystem"		"burn_imp.prt-spine_1"
+
+	"def_projectile"				"projectile_sabaoth_bfg"
+	"attack_accuracy"				"5"			// added by DFM
+	"projectile_spread"				"5"			// added by DFM
+	"num_projectiles"				"1"			//1 added by DFM
+	"team"							"4"
+	//"rank"						"1"			// was 2
+	"health"						"200"		// added by DFM
+	"ignore_flashlight"				"0"			//0 added by DFM
+	"ignore_obstacles"				"0"			//0 added by DFM
+	"ignore_lostcombat"				"0"			//0 added by DFM
+
+	//Light that spawns in front of the Zombie_Commando_BFG when he use the fire button on the ChainGun !
+	"forgotten_light"				"1"
+	"mtr_forgotten_light"			"lights/square"	// "lights/spawnflash"	// "lights/baronflash"
+	"forgotten_light_radius"		"250"			// was"128"			// was 96
+	"forgotten_light_offset"		"50 -15 10"		// was "30 0 15"
+	"forgotten_light_color"			"0.1 1 0.8"		// was ".8 .4 .15"
+
+	"mtr_light_shader"				"lights/lanternglow"
+	"light_radius"					"500"			// was 200
+	"light_color"					"0.1 1 0.8"		// was"1 0.2 0"
+	"light_offset_right"			"0 32 32"
+	"light_offset_left"				"0 32 -32"
+
+	"smoke_weapon"					"BFG_barrel.prt"	// ""
+	"smoke_wound_metal"				"BFG_barrel.prt"
+	"smoke_wound_ricochet"			"BFG_barrel.prt"	// ""
+	"smoke_muzzle"					"BFG_barrel.prt"
+
+	"def_dropDeathItem"				"moveable_item_bfg"
+	"dropDeathItemJoint"			"chain_root"
+	"mw_flash"						"0"			// ¿ can use flashlight ?
+	"fov"							"330"		// def. 170, but was 360
+	"attack_cone"					"70"		// was 70
+
+	"mtr_flashShader"				"lights/bfg_flare"
+	"flashColor"					"0.8 1 0.7"
+	"flashRadius"					"500"		// was 32
+	"flashTime"						"1.35"		// was 0.15
+
+	"flashlight_on"					"1"			// was 0
+	"flashlight"					"5"
+	"flashlight_distance"			"640"
+
+	"blockedRadius"					"20"		// was 10
+	"blockedMoveTime"				"750"		// was 500
+	"blockedAttackTime"				"1000"		// was 500
+
+	"look_min"						"-90 -125 0"
+	"look_max"						"25 125 0"
+	"look_joint spine_1"			"0.4 0.4 0"
+	// "look_joint Head"				"0.6 0.6 0"		// els Zombie Commando no tenen el cap separat !
+	//"bone_focus"						"Head"			// added by DFM
+
+	"damage_zone head"				"*neck_1"
+	"damage_zone chest"				"*spine_1 -*Rshldr -*Lshldr -*neck_1"
+	"damage_zone left_arm"			"*Lshldr"
+	"damage_zone right_arm"			"*Rshldr"
+	"damage_zone legs"				"origin lolegs"
+
+	"damage_scale head"				"8"
+	"damage_scale chest"			"1.5"
+	"damage_scale left_arm"			"0.5"
+	"damage_scale right_arm"		"0.5"
+	"damage_scale legs"				"1.5"
+
+	"mass"							"950"		// was 450
+
+	"ik_numLegs"					"2"
+	"ik_footSize"					"4"
+	"ik_waist"						"Body"
+	"ik_hip1"						"Lupleg"
+	"ik_hip2"						"Rupleg"
+	"ik_knee1"						"Lloleg"
+	"ik_knee2"						"Rloleg"
+	"ik_ankle1"						"Lankle"
+	"ik_ankle2"						"Rankle"
+	"ik_dir1"						"Lknee"
+	"ik_dir2"						"Rknee"
+	"ik_foot1"						"Lball"
+	"ik_foot2"						"Rball"
+
+	"snd_fire"						"player_bfg_fire"
+	"snd_reload"					"player_bfg_reload"
+	"snd_burn"						"monster_demon_tick_burn"
+}
+
+entityDef monster_zombie_commando_plasmagun {
+	"inherit"						"monster_zombie_commando_bfg"
+	"fx_teleport"					"fx/teleporter1_vulgar.fx"
+	"fx_teleport1"					"fx/teleporter1_vulgar.fx"
+	"fx_teleport2"					"fx/teleporter1_vulgar.fx"
+	"fx_teleport3"					"fx/teleporter1_vulgar.fx"
+	"model"							"model_monster_zombie_commando_bfg"
+	"def_attach"					"prop_bfg"
+	"gib"							"0"			// 1
+
+	"burnaway"						"5"			// was 0.50
+	"smoke_burnParticleSystem"		"burn_imp.prt-spine_1"
+
+	"def_projectile"				"projectile_zombie_commando_plasmablast"
+	"attack_accuracy"				"3"			// added by DFM
+	"projectile_spread"				"5"			//"3"			// added by DFM
+	"num_projectiles"				"1"			//1 added by DFM
+	"team"							"4"
+	//"rank"						"1"			// was 2
+	"health"						"300"		// added by DFM
+
+	//Light that spawns in front of the Zombie_Commando_PlasmaGun when he use the fire button on the ChainGun !
+	"forgotten_light"				"1"
+	"mtr_forgotten_light"			"lights/square"	// "lights/spawnflash"	// "lights/baronflash"
+	"forgotten_light_radius"		"128"			// was"128"			// was 96
+	"forgotten_light_offset"		"50 -15 10"		// was "30 0 15"
+	"forgotten_light_color"			"0.1 1 0.8"		// was ".8 .4 .15"
+
+	"mtr_light_shader"				"lights/lanternglow"
+	"light_radius"					"250"			// was 200
+	"light_color"					"0.1 1 0.8"		// was"1 0.2 0"
+	"light_offset_right"			"0 32 32"
+	"light_offset_left"				"0 32 -32"
+
+	"smoke_weapon"					"plasmamuzzlesmoke.prt"		// ""
+	"smoke_wound_metal"				"plasmamuzzlesmoke.prt"
+	"smoke_wound_ricochet"			"plasmamuzzlesmoke.prt"		// ""
+	"smoke_muzzle"					"plasmamuzzlesmoke.prt"
+
+	"def_dropDeathItem"				"moveable_item_plasmagun"
+	"dropDeathItemJoint"			"chain_root"	// o "BFG"
+	"mw_flash"						"0"			// ¿ can use flashlight ?
+	"fov"							"330"		// def. 170, but was 360
+	"attack_cone"					"70"		// was 70
+
+	"mtr_flashShader"				"muzzleflash"
+	"flashColor"					"0.48 0.72 0.92"	// was "0.28 0.70 0.82"
+	"flashRadius"					"160"				// was 120
+	"flashTime"						"0.05"				// was 0.25
+
+	"flashlight_on"					"1"			// was 0
+	"flashlight"					"5"
+	"flashlight_distance"			"640"
+
+	"blockedRadius"					"20"		// was 10
+	"blockedMoveTime"				"750"		// was 500
+	"blockedAttackTime"				"1000"		// was 500
+
+	"look_min"						"-90 -125 0"
+	"look_max"						"25 125 0"
+	"look_joint spine_1"			"0.4 0.4 0"
+	// "look_joint Head"				"0.6 0.6 0"		// els Zombie Commando no tenen el cap separat !
+	//"bone_focus"						"Head"			// added by DFM
+
+	"damage_zone head"				"*neck_1"
+	"damage_zone chest"				"*spine_1 -*Rshldr -*Lshldr -*neck_1"
+	"damage_zone left_arm"			"*Lshldr"
+	"damage_zone right_arm"			"*Rshldr"
+	"damage_zone legs"				"origin lolegs"
+
+	"damage_scale head"				"8"
+	"damage_scale chest"			"1.5"
+	"damage_scale left_arm"			"0.5"
+	"damage_scale right_arm"		"0.5"
+	"damage_scale legs"				"1.5"
+
+	"mass"							"950"		// was 450
+
+	"ik_numLegs"					"2"
+	"ik_footSize"					"4"
+	"ik_waist"						"Body"
+	"ik_hip1"						"Lupleg"
+	"ik_hip2"						"Rupleg"
+	"ik_knee1"						"Lloleg"
+	"ik_knee2"						"Rloleg"
+	"ik_ankle1"						"Lankle"
+	"ik_ankle2"						"Rankle"
+	"ik_dir1"						"Lknee"
+	"ik_dir2"						"Rknee"
+	"ik_foot1"						"Lball"
+	"ik_foot2"						"Rball"
+
+	"player_plasmagun_fire"			"plasma_fire"
+	"player_plasmagun_reload"		"plasma_reload"
+	"snd_fire" 						"plasma_fire"
+	"snd_reload"					"plasma_reload"
+	"snd_burn"						"monster_demon_tick_burn"
+}
+
+entityDef monster_zombie_commando_flamethrower {
+	"inherit"			"monster_zombie_commando_plasmagun"
+	"fx_teleport"			"fx/teleporter1_vulgar.fx"
+	"fx_teleport1"			"fx/teleporter1_vulgar.fx"
+	"fx_teleport2"			"fx/teleporter1_vulgar.fx"
+	"fx_teleport3"			"fx/teleporter1_vulgar.fx"
+	"model"				"model_monster_zombie_commando_bfg"
+	"def_attach"			"prop_bfg"
+	"gib"				"0"			// 1
+
+	"burnaway"			"5"			// was 0.50
+	"smoke_burnParticleSystem"	"burn_imp.prt-spine_1"
+
+	"health"			"225"		// added by DFM
+	"mw_flash"			"0"		// ¿ can use flashlight ?
+
+	"def_projectile"		"projectile_flame"
+	"projectile_spread"		"6"
+	"num_projectiles"		"1"		// was 1
+	//"attack_cone"			"70"		// was 70
+	"attack_accuracy"		"6"
+	"run_attack"			"1"		// allow shooting while running
+	"walk_on_sight"			"0"		// but pistol NO ! instant walk, no wait, added by DFM
+
+	"snd_fire" 			"flamethrower_fire"
+	"snd_reload"			"plasma_reload"
+}
+
+entityDef monster_ally_zcommando_bfg {
+	"inherit"				"monster_zombie_commando_bfg"
+	"npc_name"				""	// dfm
+	"leader"				"0"	// dfm
+	"fire_rate"				"4.0"	// 0.5
+	"range_best"				"2" // TinMan: Which range to fight at - (1,2,3) (close,mid,long)
+	"scriptobject"				"ally_base"
+}
+
+entityDef monster_ally_zcommando_plasmagun {
+	"inherit"				"monster_zombie_commando_plasmagun"
+	"npc_name"				""	// dfm
+	"leader"				"0"	// dfm
+	"fire_rate"				"0.125"	// 0.5
+	"range_best"				"1" // TinMan: Which range to fight at - (1,2,3) (close,mid,long)
+	"scriptobject"				"ally_base"
+}
+
+entityDef monster_ally_zcommando_flamethrower {
+	"inherit"				"monster_zombie_commando_flamethrower"
+	"npc_name"				""	// dfm
+	"leader"				"0"	// dfm
+	"fire_rate"				"0.25"	// 0.5
+	"range_best"				"1" // TinMan: Which range to fight at - (1,2,3) (close,mid,long)
+	"scriptobject"				"ally_base"
+}
+
+entityDef ally_zcommando_bfg {
+	"inherit"				"monster_zombie_commando_BFG"
+	"scriptobject"				"ally_base"
+	//"model"					"monster_ally_zcommando_cgun"
+	"team"					"0"
+	"rank"					"0"
+	"npc_name"				"Ally_ZCommando_BFG"	// dfm
+	"leader"				"1"	// dfm
+	"follow"				"1"	// dfm
+	"fire_rate"				"4.0"	// 0.5
+	"range_best"				"2" 	// TinMan: Which range to fight at - (1,2,3) (close,mid,long)
+
+	"def_projectile"			"projectile_zombie_commando_bfg"
+}
+
+entityDef ally_zcommando_plasmagun {
+	"inherit"				"monster_zombie_commando_plasmagun"
+	"scriptobject"				"ally_base"
+	//"model"					"monster_ally_zcommando_cgun"
+	"team"					"0"
+	"rank"					"0"
+	"npc_name"				"Ally_ZCommando_Plasmagun"	// dfm
+	"leader"				"1"	// dfm
+	"follow"				"1"	// dfm
+	"fire_rate"				"0.125"	// 0.5
+	"range_best"				"1" 	// TinMan: Which range to fight at - (1,2,3) (close,mid,long)
+
+	"def_projectile"			"projectile_zombie_commando_plasmablast"
+}
+
+entityDef ally_zcommando_flamethrower {
+	"inherit"				"monster_zombie_commando_flamethrower"
+	"scriptobject"				"ally_base"
+	//"model"					"monster_ally_zcommando_cgun"
+	"team"					"0"
+	"rank"					"0"
+	"npc_name"				"Ally_ZCommando_BFG"	// dfm
+	"leader"				"1"	// dfm
+	"follow"				"1"	// dfm
+	"fire_rate"				"0.25"	// 0.5
+	"range_best"				"1" 	// TinMan: Which range to fight at - (1,2,3) (close,mid,long)
+
+	"def_projectile"			"projectile_zombie_commando_flamethrower"
+}
+
+entityDef damage_zombie_commando_plasmablast {
+	"damage"					"10"			//3 was 9
+	//"smoke_wound_flesh"			"bloodwound.prt"		// before
+	//"smoke_wound_flesh"			"gibwound.prt"			// after
+	"smoke_wound_flesh"			"hh_smoke6.prt"				// dfm
+	"mtr_wound_flesh"			"textures/decals/hurt02"	// "plasmahurt01"	// was org. "hurt02", mod. "shotwound1"
+	"knockback"					"25"						// added by DFM
+	"gib"						"1"
+
+	"snd_flesh"					"bullet_impact_flesh"
+}
+
+/* entityDef damage_zombie_commando_plasmablastSplash {
+	"damage"					"0.5"					// was 1
+	//"smoke_wound_flesh"			"bloodwound.prt"		// before
+	//"smoke_wound_flesh"			"gibwound.prt"			// after
+	"smoke_wound_flesh"			"hh_smoke6.prt"			// dfm
+	"radius"					"25"
+	"knockback"					"25"
+	"push"						"200"					// dfm
+
+	//"attackerDamageScale"			"0.5"					// was comm.
+	//"attackerPushScale"			"0.5"					// was comm.
+	"gib"						"0"
+
+	"snd_flesh"					"bullet_impact_flesh"
+} */
+
+entityDef projectile_zombie_commando_plasmablast {
+	"inherit"					"projectile_plasmablast"
+	"no_contents"				"0"
+
+	"tracers"					"0"
+	"model_tracer"				"models/particles/plasma_bolt/plasma_bolt.lwo"	// was "models/particles/tracer/tracer.lwo"
+
+	"def_damage"				"damage_zombie_commando_plasmablast"
+	//"def_splash_damage"			"damage_zombie_commando_plasmablastSplash"
+	"noshadows"					"0"
+
+	"launchFromBarrel"			"1"
+	"health"					"5"					//3 amount of damage projectile can take if damaged (0 means it can't be destroyed)
+	"velocity"					"800 0 0"			//800 how fast the projectile leaves the gun (or distance if fuse is 0)
+	"random_shader_spin"		"1"					// sets shader parm 5 which if appropriate the projectile shader will use this as an alternating spin
+	"angular_velocity"			"250 0 0"			//0 how the projectile is rotating when it leaves the gun
+	"thrust"					"0"					// the rate of acceleration (always in the direction of the projectiles model)
+	"thrust_start"				"0"					// when to start accelerating
+	"thrust_end"				"0"					// when to stop accelerating
+	"linear_friction"			"0.03"				//0 "air" friction
+	"angular_friction"			"0.02"				//0
+	"contact_friction"			"0.10"				//0
+	"bounce"					"0.6"				//0 how much speed a projectile retains when it bounces off of objects (coefficient of restitution).  0 means no bounce.
+	"mass"						"50"				// was 50
+	"push"						"2000"				//4000 additional impulse when projectile collides
+	"gravity"					"0"					//0 how much gravity affects the trajectory.  gravity direction is same as the entity that fired it.
+	"fuse"						"20"				//10 how long before the projectile is removed or self-detonates.  Use 0 for beam weapons (velocity == distance).
+
+	"detonate_on_fuse"			"1"					//0 whether projectile should detonate when it's fuse runs out
+	"detonate_on_death"			"1"					// whether projectile should detonate when it's "killed" (health runs out)
+	"detonate_on_world"			"1"					// whether projectile should detonate when it hits an obstacle
+	"detonate_on_actor"			"1"					// whether projectile should detonate when it hits a character in the game
+
+	"impact_damage_effect"		"1"		// was 1
+	"impact_gib"				"1"
+
+	//"mtr_detonate"				"textures/decals/ballburn01"
+	"mtr_detonate"				"textures/decals/ballburn_plasma"
+	"decal_size"				"25"				// was 70
+
+	"smoke"						"smokeandspark.smoke"
+	//"smoke_fly"					"imp_trail2.prt"	// particle effect while in the air
+	"smoke_fly"					"plasmatrail.prt"	// particle effect while in the air
+	"smoke_detonate"			""					// particle effect when detonates
+	"smoke_residue"				"plasmatrail.prt"	// particle effect while in the air
+	"smoke_bounce"				""					// particle effect when bounces
+	"smoke_fuse"				""					// particle effect when removed from fuse expiring
+
+	//"model_detonate"			"imp_explosion.prt"
+	"model_detonate"			"plasmapact.prt"
+
+	"mtr_light_shader"			""		//"lights/baronflash"	// was "lights/spawnflash"
+	"light_color"				"0.3 0.3 0.8"		// was "0.2 0.2 0.8"
+	"light_radius"				"80"				// was 160
+	"light_offset"				"-8 0 0"
+
+	"mtr_explode_light_shader"	"muzzleflash"
+	"explode_light_color"		"0.5 2.5 3"			//"0.3 0.3 0.8"
+	"explode_light_radius"		"160"				// was 190
+	"explode_light_fadetime"	"0.05"				// was 0.25
+}
+
+model model_monster_zombie_commando_plasmagun {
+	inherit				monster_zombie_commando_cgun
+	mesh				models/md5/monsters/zombies/zc_bfg/zcbfg.md5mesh
+	channel torso			( *spine_1 )
+	channel legs			( *origin -*spine_1 ROT )
+
+	anim reload models/md5/monsters/zcc/chaingun_reload.md5anim {
+		frame 9			sound_body player_plasmagun_reload
+	}
+
+	anim range_attack_loop1 models/md5/monsters/zcc/chaingun_stand_fire.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim range_attack_loop2 models/md5/monsters/zcc/chaingun_stand_fire.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim on_activate models/md5/monsters/zcc/chaingun_on_activate.md5anim {
+		frame 1			sound_voice monster_zombie_commando_sight1
+		frame 9			sound_weapon player_plasmagun_fire
+		frame 9				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim crouch_range_attack models/md5/monsters/zcc/chaingun_crouch_range_attack.md5anim {
+		frame 4			sound_body monster_zombie_commando_footstep
+		frame 4			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 9			sound_body monster_zombie_commando_footstep
+		frame 9			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim crouch_range_attack_loop models/md5/monsters/zcc/chaingun_crouch_range_attack_loop.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim crouch_range_attack_end models/md5/monsters/zcc/chaingun_crouch_range_attack_end.md5anim {
+		frame 6			sound_body monster_zombie_commando_footstep
+		frame 6			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 11		sound_body monster_zombie_commando_footstep
+		frame 11		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim range_attack models/md5/monsters/zcc/chaingun_raise.md5anim
+	anim range_attack_end models/md5/monsters/zcc/chaingun_lower.md5anim
+
+	anim stepoutright_out models/md5/monsters/zcc/chaingun_wallstepright_B.md5anim {
+		frame 5			sound_body monster_zombie_commando_footstep
+		frame 5			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 14		sound_body monster_zombie_commando_footstep
+		frame 14		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim stepoutright_fire models/md5/monsters/zcc/chaingun_wallstepright_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim stepoutright_in models/md5/monsters/zcc/chaingun_wallstepright_D.md5anim {
+		frame 5			sound_body monster_zombie_commando_footstep
+		frame 5			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim stepoutleft_out models/md5/monsters/zcc/chaingun_wallstepleft_B.md5anim {
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 15		sound_body monster_zombie_commando_footstep
+		frame 15		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim stepoutleft_fire models/md5/monsters/zcc/chaingun_wallstepleft_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim stepoutleft_in models/md5/monsters/zcc/chaingun_wallstepleft_D.md5anim {
+		frame 3			sound_body monster_zombie_commando_footstep
+		frame 3			sound_body2 monster_zombie_commando_footstep_clinks
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim leanoutright_out models/md5/monsters/zcc/chaingun_wallleanright_B.md5anim {
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim leanoutright_fire models/md5/monsters/zcc/chaingun_wallleanright_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim leanoutright_in models/md5/monsters/zcc/chaingun_wallleanright_D.md5anim {
+		frame 21		sound_body monster_zombie_commando_footstep
+		frame 21		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim leanoutleft_out models/md5/monsters/zcc/chaingun_wallleanleft_B.md5anim {
+		frame 9			sound_body monster_zombie_commando_footstep
+		frame 9			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim leanoutleft_fire models/md5/monsters/zcc/chaingun_wallleanleft_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim leanoutleft_in models/md5/monsters/zcc/chaingun_wallleanleft_D.md5anim {
+		frame 25		sound_body monster_zombie_commando_footstep
+		frame 25		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim cratestand_out models/md5/monsters/zcc/chaingun_crate_up_B.md5anim {
+		frame 12		sound_body monster_zombie_commando_footstep
+		frame 12		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim cratestand_fire models/md5/monsters/zcc/chaingun_crate_up_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim cratestand_in models/md5/monsters/zcc/chaingun_crate_up_D.md5anim {
+		frame 10		sound_body monster_zombie_commando_footstep
+		frame 16		sound_body monster_zombie_commando_footstep
+	}
+
+	anim crate_up_out models/md5/monsters/zcc/chaingun_crate_up_B.md5anim {
+		frame 7			sound_body monster_zombie_commando_footstep
+		frame 12		sound_body monster_zombie_commando_footstep
+	}
+
+	anim crate_up_fire models/md5/monsters/zcc/chaingun_crate_up_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim crate_up_in models/md5/monsters/zcc/chaingun_crate_up_D.md5anim {
+		frame 10		sound_body monster_zombie_commando_footstep
+		frame 10		sound_body2 monster_zombie_commando_footstep_clinks
+		frame 16		sound_body monster_zombie_commando_footstep
+		frame 16		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutleft1_out models/md5/monsters/zcc/chaingun_wallrotleft_B.md5anim {
+		frame 9			sound_body monster_zombie_commando_footstep
+		frame 9			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutleft1_fire models/md5/monsters/zcc/chaingun_wallrotleft_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim rotoutleft1_in models/md5/monsters/zcc/chaingun_wallrotleft_D.md5anim {
+		frame 25		sound_body monster_zombie_commando_footstep
+		frame 25		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutright1_out models/md5/monsters/zcc/chaingun_wallrotright_B.md5anim {
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutright1_fire models/md5/monsters/zcc/chaingun_wallrotright_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim rotoutright1_in models/md5/monsters/zcc/chaingun_wallrotright_D.md5anim {
+		frame 20		sound_body monster_zombie_commando_footstep
+		frame 20		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutleft2_out models/md5/monsters/zcc/chaingun_wallrotleft_B.md5anim {
+		frame 9			sound_body monster_zombie_commando_footstep
+		frame 9			sound_body2 monster_zombie_commando_footstep_clinks
+
+	}
+
+	anim rotoutleft2_fire models/md5/monsters/zcc/chaingun_wallrotleft_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim rotoutleft2_in models/md5/monsters/zcc/chaingun_wallrotleft_D.md5anim {
+		frame 25		sound_body monster_zombie_commando_footstep
+		frame 25		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutright2_out models/md5/monsters/zcc/chaingun_wallrotright_B.md5anim {
+		frame 8			sound_body monster_zombie_commando_footstep
+		frame 8			sound_body2 monster_zombie_commando_footstep_clinks
+	}
+
+	anim rotoutright2_fire models/md5/monsters/zcc/chaingun_wallrotright_C.md5anim {
+		frame 3			sound_weapon player_plasmagun_fire
+		frame 3				launch_missile barrel
+		frame 23		sound_weapon player_plasmagun_fire
+		frame 23			launch_missile barrel
+	}
+
+	anim rotoutright2_in models/md5/monsters/zcc/chaingun_wallrotright_D.md5anim {
+		frame 21		sound_body monster_zombie_commando_footstep
+		frame 21		sound_body2 monster_zombie_commando_footstep_clinks
+	}
+}

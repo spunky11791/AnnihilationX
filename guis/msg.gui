@@ -1,0 +1,794 @@
+windowDef Desktop
+{
+	rect	0, 0, 640, 480
+	backcolor	0, 0, 0, 0.75
+	selected	0
+	menugui	1
+	font	"fonts/bank"
+	
+	onNamedEvent CDKey {
+		setFocus "CDKeyEntryBox" ;
+	}
+	
+	onNamedEvent Prompt {
+		setFocus "PromtEntryBox" ;
+	}
+	
+	windowDef Msgvback
+	{
+		rect	0,0,640,480
+		visible	1
+
+		//background part 1
+		windowDef MSGvBgMain1 {
+			rect		160, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		//background part 2
+		windowDef MSGvBgMain2a {
+			rect		192, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain2b {
+			rect		224, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain2c {
+			rect		256, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain2d {
+			rect		288, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain2e {
+			rect		320, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain2f {
+			rect		352, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain2g {
+			rect		384, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain2h {
+			rect		416, 128, 32, 32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		//background part 3
+		windowDef MSGvBgMain3 {
+			rect		448, 128, -32, 32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		//background part 4
+		windowDef MSGvBgMain4a {
+			rect		160, 160, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+		windowDef MSGvBgMain4b {
+			rect		160, 192, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+		windowDef MSGvBgMain4c {
+			rect		160, 224, -32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		//background part 5
+		windowDef MSGvBgMain5 {
+			rect		192, 160, 256, 96
+			backcolor	0.18 ,0.25 ,0.32 ,.7
+			noevents	1
+		}
+
+		//background part 6
+		windowDef MSGvBgMain6a {
+			rect		448, 160, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+ 			noevents	1
+		}
+		windowDef MSGvBgMain6b {
+			rect		448, 192, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+		windowDef MSGvBgMain6c {
+			rect		448, 224, 32, 32
+			background	"gui/v_mainmenu/vcontent_border_v"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		//background part 7
+		windowDef MSGvBgMain7 {
+			rect		160, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		//background part 8
+		windowDef MSGvBgMain8a {
+			rect		192, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain8b {
+			rect		224, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain8c {
+			rect		256, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain8d {
+			rect		288, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain8e {
+			rect		320, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain8f {
+			rect		352, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain8g {
+			rect		384, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGvBgMain8h {
+			rect		416, 256, 32, -32
+			background	"gui/v_mainmenu/vcontent_border"
+			matcolor	0.18 ,0.25 ,0.32 ,10
+			noevents	1
+		}
+
+		//background part 9
+		windowDef MSGvBgMain9 {
+			rect		448, 256, -32, -32
+			background	"gui/v_mainmenu/vcontent_corner"
+			matcolor	0.18 ,0.25 ,0.32 ,1
+			noevents	1
+		}
+
+		windowDef MSGv
+		{
+			rect	160, 140, 320, 160
+			visible	1
+			windowDef MSGvTitleText
+			{
+				rect	18, 8, 320, 20
+				text	"gui::title"
+				
+				textscale	0.23
+				textaligny	-3
+				forecolor	1, 1, 1, 1
+			        noevents	1
+			}
+			windowDef MSGvTitleBar
+			{
+				rect		16, 20, 288, 1
+				backcolor	0.6 ,0.8 ,1 ,0.2
+				noevents	1
+			}
+			windowDef MSGvText
+			{
+				rect		22, 22, 276, 48
+				text	"gui::message"
+				forecolor	1, 1, 1, 1
+				textscale	0.22
+				font "fonts/bank"
+			        noevents	1
+			}
+			windowDef MSGvBtn1
+			{
+				rect	40, 100, 133, 32
+				visible	"gui::visible_left"
+
+				windowDef MSGvBtn1L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef MSGvBtn1M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef MSGvBtn1R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef MSGvBtn1LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn1MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn1RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn1LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef MSGvBtn1MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef MSGvBtn1RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+			windowDef MSGvBtn2
+			{
+				rect	190, 100, 133, 32
+				visible	"gui::visible_right"
+
+				windowDef MSGvBtn2L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef MSGvBtn2M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef MSGvBtn2R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef MSGvBtn2LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn2MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn2RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn2LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef MSGvBtn2MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef MSGvBtn2RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+
+			windowDef MSGvBtn3
+			{
+				rect	115, 100, 133, 32
+				visible	"gui::visible_mid"
+
+				windowDef MSGvBtn3L {
+					rect		0, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_L"
+					noevents	1
+				}
+				windowDef MSGvBtn3M {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M"
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					noevents	1
+				}
+				windowDef MSGvBtn3R {
+					rect		80, 0, 16, 32
+					matcolor	0.45 ,0.55 ,0.7 ,0.5
+					background	"gui/v_mainmenu/vbutton3_R"
+					noevents	1
+				}
+				windowDef MSGvBtn3LG {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn3MG {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn3RG {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_glow"
+					matcolor	0.55 ,0.65 ,0.75 ,1
+					noevents	1
+				}
+				windowDef MSGvBtn3LH {
+					rect		0, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_L_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef MSGvBtn3MH {
+					rect		16, 0, 64, 32
+					background	"gui/v_mainmenu/vbutton3_M_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+				windowDef MSGvBtn3RH {
+					rect		80, 0, 16, 32
+					background	"gui/v_mainmenu/vbutton3_R_highlight"
+					matcolor	0.55 ,0.65 ,0.75 ,0
+					noevents	1
+				}
+			}
+                }
+        }
+
+	windowDef MsgBox
+	{
+		rect	0,0,640,480
+		visible	"gui::visible_msgbox"
+
+		windowDef RDG
+		{
+			rect	160, 140, 320, 160
+			visible	1
+
+			windowDef MiddleBtnText
+			{
+				rect	120, 106, 80, 19
+				text	"gui::mid"
+				
+				textscale	0.25
+				textalign	1
+				textaligny	-1
+				forecolor	0.6, 1, 1, 1
+				visible	"gui::visible_mid"
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+					transition "MSGvBtn3LG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn3MG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn3RG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn3MH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn3RH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn3LH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+				}
+
+				onMouseExit {
+					set "forecolor" "0.6 1 1 1" ;
+					set "MSGvBtn3LG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn3MG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn3RG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn3MH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn3RH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn3LH::matcolor" "0.45 0.55 0.7 0.3" ;
+				}
+
+				onActionRelease {
+					set	"cmd"	"mid" ; 
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "MSGvBtn3LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn3MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn3RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn3MH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn3RH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn3LH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+				}
+
+			}
+			windowDef LeftBtnText
+			{
+				rect	45, 106, 80, 19
+				text	"gui::left"
+				
+				textscale	0.25
+				textalign	1
+				textaligny	-1
+				forecolor	0.6, 1, 1, 1
+				visible	"gui::visible_left"
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+					transition "MSGvBtn1LG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn1MG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn1RG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn1MH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn1RH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn1LH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+				}
+
+				onMouseExit {
+					set "forecolor" "0.6 1 1 1" ;
+					set "MSGvBtn1LG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn1MG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn1RG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn1MH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn1RH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn1LH::matcolor" "0.45 0.55 0.7 0.3" ;
+				}
+
+				onActionRelease {
+					set	"cmd"	"left" ; 
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "MSGvBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn1MH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn1RH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn1LH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+				}
+
+			}
+			windowDef RightBtnText
+			{
+				rect	195, 106, 80, 19
+				text	"gui::right"
+				
+				textscale	0.25
+				textalign	1
+				textaligny	-1
+				forecolor	0.6, 1, 1, 1
+				visible	"gui::visible_right"
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+					transition "MSGvBtn2LG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn2MG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn2RG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn2MH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn2RH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn2LH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+				}
+
+				onMouseExit {
+					set "forecolor" "0.6 1 1 1" ;
+					set "MSGvBtn2LG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn2MG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn2RG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn2MH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn2RH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn2LH::matcolor" "0.45 0.55 0.7 0.3" ;
+				}
+
+				onActionRelease {
+					set	"cmd"	"right" ; 
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "MSGvBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn2MH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn2RH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn2LH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+				}
+
+			}
+			windowDef EntryBox2
+			{
+				rect	50, 75, 258, 31
+				textscale	0.25
+				bordersize	1
+				bordercolor	0.7, 1, 1, 0.1
+				visible	"gui::visible_entry"
+				editDef PromtEntryBox
+				{
+					rect	5, 5, 245, 20
+					textscale	0.25
+					maxchars	16
+					bordersize	1
+					bordercolor	0,0,0,1
+					backcolor	0,0,0,0.5
+					text	"gui::str_entry"
+				}
+			}
+		}
+	}
+
+	windowDef WaitBox
+	{
+		rect	0,0,640,480
+		visible	"gui::visible_waitbox"
+
+		windowDef Msg
+		{
+			rect	160, 140, 320, 160
+			visible	1
+			windowDef TitleText
+			{
+				rect	20, 5, 305, 20
+				text	"#str_02509"
+				
+				textscale	0.32
+				textaligny	-3
+				forecolor	1, 1, 1, 1
+			}
+			windowDef TitleBar
+			{
+				rect	5, 23, 345, 2
+				backcolor	0.6 ,0.8 ,1 ,0.2
+				noevents	1
+			}
+			windowDef Text
+			{
+				rect	30, 30, 300, 100
+				text	"gui::message"
+				
+				forecolor	1, 1, 1, 1
+				textscale	0.25
+				font "fonts/bank"
+			}
+		}
+	}
+
+	windowDef CDKeyMain
+	{
+		rect	0,0,640,480
+		visible	"gui::visible_cdkey"
+
+		windowDef RDG
+		{
+			rect	160, 140, 320, 160
+			visible	1
+
+			windowDef LeftBtnText
+			{
+				rect	45, 106, 80, 19
+				text	"gui::left"
+				textscale	0.25
+				textalign	1
+				textaligny	-1
+				forecolor	0.6, 1, 1, 1
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+					transition "MSGvBtn1LG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn1MG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn1RG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn1MH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn1RH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn1LH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+				}
+
+				onMouseExit {
+					set "forecolor" "0.6 1 1 1" ;
+					set "MSGvBtn1LG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn1MG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn1RG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn1MH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn1RH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn1LH::matcolor" "0.45 0.55 0.7 0.3" ;
+				}
+
+				onActionRelease {
+					set	"cmd"	"left" ; 
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "MSGvBtn1LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn1MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn1RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn1MH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn1RH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn1LH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+				}
+
+			}
+			windowDef RightBtnText
+			{
+				rect	195, 106, 80, 19
+				text	"gui::right"
+				textscale	0.25
+				textalign	1
+				textaligny	-1
+				forecolor	0.6, 1, 1, 1
+
+				onMouseEnter {
+					transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+					transition "MSGvBtn2LG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn2MG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn2RG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+					transition "MSGvBtn2MH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn2RH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+					transition "MSGvBtn2LH::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+				}
+
+				onMouseExit {
+					set "forecolor" "0.6 1 1 1" ;
+					set "MSGvBtn2LG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn2MG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn2RG::matcolor" "0.55 0.65 0.75 0.5" ;
+					set "MSGvBtn2MH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn2RH::matcolor" "0.45 0.55 0.7 0.3" ;
+					set "MSGvBtn2LH::matcolor" "0.45 0.55 0.7 0.3" ;
+				}
+
+				onActionRelease {
+					set	"cmd"	"right" ; 
+
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "MSGvBtn2LG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn2MG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn2RG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "400" ;
+					transition "MSGvBtn2MH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn2RH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+					transition "MSGvBtn2LH::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "400" ;
+				}
+
+			}
+			windowDef D3Name {
+				rect	18, 60, 100, 20
+				forecolor	1, 1, 1, 1
+				textscale	0.20
+				
+				font "fonts/bank"
+				text		"#str_07184"
+			}
+			windowDef ROEName {
+				rect	18, 80, 100, 20
+				forecolor	1, 1, 1, 1
+				
+				textscale	0.20
+				font "fonts/bank"
+				text		"#str_07185"
+			}
+			windowDef CDKey
+			{
+				rect	70, 59, 214, 40
+				visible 1
+				textscale	0.25
+				bordersize	1
+				bordercolor	0.7, 1, 1, 0.1
+				editDef CDKeyEntryBox
+				{
+					rect	2, 2, 170, 14
+					textscale	0.23
+                                        textaligny      -2
+					maxchars	16
+					bordersize	1
+					bordercolor	0,0,0,1
+					backcolor	0,0,0,0.5
+					text	"gui::str_cdkey"
+				}
+				editDef CDKeyChkBox
+				{
+					rect	180, 2, 30, 14
+					textscale	0.23
+                                        textaligny      -2
+					maxchars	2
+					bordersize	1
+					bordercolor	0,0,0,1
+					backcolor	0,0,0,0.5
+					text	"gui::str_cdchk"
+				}
+				editDef XPCDKeyEntryBox
+				{
+					rect	2, 22, 170, 14
+					textscale	0.23
+                                        textaligny      -2
+					maxchars	16
+					bordersize	1
+					bordercolor	0,0,0,1
+					backcolor	0,0,0,0.5
+					text	"gui::str_xpkey"
+					visible "gui::visible_hasxp"
+				}
+				editDef XPCDKeyChkBox
+				{
+					rect	180, 22, 30, 14
+					textscale	0.23
+                                        textaligny      -2
+					maxchars	2
+					bordersize	1
+					bordercolor	0,0,0,1
+					backcolor	0,0,0,0.5
+					text	"gui::str_xpchk"
+					visible "gui::visible_hasxp"
+				}
+			}
+		}
+	}
+}

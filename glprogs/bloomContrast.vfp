@@ -1,0 +1,32 @@
+# Nathan Ostgard
+# nostgard+doom3@gmail.com
+
+# ==============================================================================
+!!ARBvp1.0 OPTION ARB_position_invariant;
+
+PARAM	size = 0.0016;
+TEMP	offset;
+
+MOV	offset, size;
+MUL	offset.y, offset.y, 1.33333;
+MOV	result.texcoord[0], offset;
+
+END
+
+
+# ==============================================================================
+!!ARBfp1.0 OPTION ARB_precision_hint_nicest;
+
+TEMP	r0, r1, r2;
+
+MUL	r0, fragment.position, program.env[1];
+MUL	r0, r0, program.env[0];
+TEX	r0, r0, texture[0], 2D;
+
+MUL	r1, r0, r0;
+ADD	r1.x, r1.x, r1.y;
+ADD	r1.x, r1.x, r1.z;
+MUL	r1.x, r1.x, 0.33333333;
+LRP	result.color.xyz, r1.x, r0, {0,0,0,0};
+
+END

@@ -1,0 +1,374 @@
+windowDef Desktop {
+	rect		0 ,0 ,640 ,480 
+	backcolor	1, 0, 0, 1
+	float selected	0
+	float roqon	0
+	float activate2 0
+	float doomme	1
+        float firsttime 1
+	menugui		1
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	onESC {
+		if ("desktop::doomme" == 0) {
+			showcursor "1" ;
+		        set "VidLogo::rect" "0 0 0 0" ;
+                        set "VidMask::rect" "0 0 0 0" ;
+			set "vidtech4::matcolor" "1 1 1 0" ;
+			set "VLoadingMars::rect" "0 0 0 0" ;
+			set "VBlackFade::rect" "0 0 0 0" ;
+			resetTime "SoundrunMenu" "0" ;
+			set "desktop::doomme" "1" ;
+			set "cmd" "play """ ;
+
+		}
+		set "cmd" "close" ;
+	}
+
+	onActivate {
+		if ("desktop::selected" == 1) {
+			set "desktop::selected" "0" ;		
+			resetTime "AnimOptionsToMain" "0" ;
+		}
+		if ("desktop::selected" == 3) {
+			set "desktop::selected" "0" ;		
+			resetTime "AnimLGToMain" "0" ;
+
+			transition "LoadBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+			transition "LoadBtnLCornerG::matcolor" "0.55 0.65 0.75 0.5" "0.55 0.65 0.75 0.5" "200" ;
+			transition "LoadBtnMiddleG::matcolor" "0.55 0.65 0.75 0.5" "0.55 0.65 0.75 0.5" "200" ;
+			transition "LoadBtnRCornerG::matcolor" "0.55 0.65 0.75 0.5" "0.55 0.65 0.75 0.5" "200" ;			
+		}
+		if ("desktop::selected" == 6) {
+			set "desktop::selected" "0" ;		
+			resetTime "AnimSGToMain" "0" ;
+			
+			transition "SaveGameBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+			transition "NewGameBtnMiddleG::matcolor" "0.55 0.65 0.75 0.5" "0.55 0.65 0.75 0.5" "200" ;
+			transition "NewGameBtnRCornerG::matcolor" "0.55 0.65 0.75 0.5" "0.55 0.65 0.75 0.5" "200" ;
+		}
+		if ("desktop::selected" == 7) {
+			set "desktop::selected" "0" ;		
+			resetTime "AnimModsDown" "0" ;
+		}
+		if ("desktop::selected" == 8) {
+			set "desktop::selected" "0" ;		
+			resetTime "AnimQuitToMenuDown" "0" ;
+		}
+		resetTime "ToolTip2" "0" ;
+	}
+
+	onNamedEvent NoIntro {
+		if ("activate2" == 0) { 
+			set	"activate2" "1" ;
+			if ("gui::inGame" == 0) {
+				resetTime "SoundrunMenu" "0" ;
+			}
+			if ("gui::inGame" >= 1) {
+				resetTime "SoundrunInGame" "0" ;
+				set "desktop::doomme" "1" ;
+			}
+
+                        //RESET OPTIONS FLASH ONLY AT START
+			resetTime "GameOpt1Flash" "0" ;
+			resetTime "ControlMovementFlash" "0" ;
+			resetTime "SystemVideoFlash" "0" ;
+		}
+	}
+	
+	onNamedEvent PlayIntro {
+		showcursor "0" ;
+		resetTime "VSquishy" "0" ;
+
+                //RESET OPTIONS FLASH ONLY AT START
+		resetTime "GameOpt1Flash" "0" ;
+		resetTime "ControlMovementFlash" "0" ;
+		resetTime "SystemVideoFlash" "0" ;
+	}
+	
+	onNamedEvent saveGameOverwrite {
+		resetTime "AnimOSGUp" "0" ;
+	}
+
+	onNamedEvent saveGameOk {
+		set "cmd" "close" ;
+	}	
+	
+	onNamedEvent NoSurround {
+		resetTime "AnimNSSUp" "0" ;
+	}
+	
+
+	// Menu Launcher NoMapLoaded
+	windowDef SoundrunMenu {
+		rect		0,0,0,0
+		visible		0
+		notime		1
+
+		onTime 0 {
+
+			set "VidMask::rect" "0 0 0 0" ;
+			set "VLoadingMars::rect" "0 0 0 0" ;
+			resetTime "MarsRender" "0" ;
+		}
+		onTime 10 {
+			set "cmd"	"music guisounds_menu" ;
+			set "cmd"	"checkKeys" ;
+		}
+		onTime 169000 {
+			if ("gui::inGame" == 0) {
+				resetTime "10" ;
+			}
+		}
+	}
+
+	// Menu Launcher MapLoaded
+	windowDef SoundrunInGame {
+		rect		0,0,0,0
+		visible		0
+		notime		1
+		
+		onTime 0 {
+			set	"cmd"	"music guisounds_menuingame" ;
+
+			transition "BlackFade::backcolor" "0 0 0 1" "0 0 0 0" "500" ;
+			set "vidtech4::rect" "0 0 0 0" ;
+			set "VBlackFade::rect" "0 0 0 0" ;
+			set "VLoadingMars::rect" "0 0 0 0" ;
+			set "VidMask::rect" "0 0 0 0" ;
+			set "StartBlackFade::rect" "0 0 0 0" ;
+
+			set "marsrender::viewOffset" "-140 0 -8 0" ;
+
+			resetTime "MarsSpin" "0" ;
+			resetTime "LogoUp" "0" ;
+		}
+		onTime 500 {
+			set "BlackFade::rect" "0 0 640 0" ;
+		}
+	}
+
+	// Stars image
+	windowDef Stars {
+		rect		-160, 0, 960, 480
+		background	"gui/v_mainmenu/vstarsHD"
+		matcolor	1 ,1 ,1 ,1
+		noevents	1
+	}
+
+	// Stars blinks
+	windowDef Stars1 {
+		rect		-160, -16, 960, 512
+		matcolor	1 , 1, 1, 1
+		background	"gui/v_mainmenu/vstarsHD_add"
+		noevents	1
+	}
+
+	// Fog
+	windowDef MainFog {
+		rect		0, 0, 640, 480
+		backcolor 	0, 0, 0, 0.25
+		background	"gui/v_mainmenu/vfog"
+		matcolor	1 ,1 ,1 ,.25
+		noevents	1
+	}
+
+	// MarsHD model
+	renderDef MarsRender {
+		rect 		0, 0, 640, 480
+		visible		1
+		backcolor 	0, 0, 0, 0
+		needsRender 	1
+		notime 		1
+
+		model 		"models/bear/mainmenu_annihi.ase"
+		modelRotate 	0, time * 0.001, 0, 0
+		modelOrigin 	-80, 0, -25, 0
+
+		viewOffset 	-300, 0, 0, 0
+		lightOrigin 	-140, 0, -32, 0
+		lightColor 	1, 1, 1, 1
+
+		definevec4	"$marsRotate"	0, time * 0.001, 0, 0
+		float starmove	0
+
+		onTime 100 {
+			transition "modelRotate" "0 10 0 0" "0 0 0 0" "12550" "0" "0" ;
+			transition "viewOffset" "-64 0 -64 0" "-140 0 -8 0" "10500" "0" "0.9" ;
+			set "doomlogo::matcolor" "0 0 0 0" ;
+			set "doomlogo2::matcolor" "0 0 0 0" ;
+			set "Mars_sign::matcolor" "0 0 0 0" ;
+		}
+		onTime 500 {
+			transition "BlackFade::backcolor" "0 0 0 1" "0 0 0 0" "1500" ;
+		}
+		
+		onTime 2100 {
+			set "BlackFade::rect" "0 0 640 0" ;
+		}
+		onTime 8700 {
+		        if ("Desktop::firsttime" == 1) {
+			   set "MarsRender::firsttime" "0" ;
+			   set "DoomLogo::visible" "1" ;
+			   transition "DoomLogo::matcolor" "1 1 1 0" "1 1 1 .7" "4000" ;
+			   transition "doomlogo2::matcolor" "0 0 0 0" "1 1 1 0.05" "4000" ;
+			   set "LogoDown::logo" "1" ;
+			}
+
+			transition "Mars_sign::matcolor" "0 0 0 0" ".2 .08 .06 1" "4000" ;
+		}
+		onTime 10700 {
+		}
+
+		onTime 12650 {
+			set "starmove" "1" ;
+			resetTime "MarsSpin" "0" ;
+		}
+	}
+
+	// Mars HD Spinner
+	windowDef MarsSpin {
+		rect		0,0,0,0
+		noevents	1
+		notime		1
+		
+		onTime 0 {
+			transition "MarsRender::modelRotate" "0 0 0 0" "0 -360 0 0" "500000" ;
+		}
+		onTime 500000 {
+			resetTime "0" ;
+		}
+		
+	}
+
+	// BIG MARS SIGN (appear rarelly, maybe one time a minute)
+	windowDef Mars_sign {
+		rect		110, -14, 420, 420
+		background	"gui/v_mainmenu/vmars_sign"
+		matcolor	.2 ,.08 ,.06 ,1
+		noevents	1
+	}
+
+	windowDef DoomRoqParent {
+		rect		0, 0, 640, 480
+	}
+
+	// External grid file
+	#include "guis/v_mainmenu/grid.pd"
+
+	// Big Doom Logo
+	windowDef DoomLogo {
+		rect		240, 170, 192, 96
+		background	"gui/v_mainmenu/vdoom3"
+		matcolor	1 ,1 ,1 ,1
+                visible         0
+
+		noevents	1
+	}
+
+	// Big Doom Logo Black Lines
+	windowDef DoomLogo2 {
+		rect		240, 170, 192, 96
+		background	"gui/menu/blackbars"
+		matcolor	1 ,1 ,1 ,0.04
+		visible		1
+		noevents	1
+
+	}
+
+	// Id Logo
+	windowDef idLogo2 {
+	          rect		590, 400, 48, 48
+	          background	"gui/v_mainmenu/vidlogo"
+	          matcolor	1 ,1 ,1 ,.7
+	          visible	1
+	          noevents	1
+	}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        windowDef PrimaryMenuParent {
+	rect		0, 0, 640, 480
+
+        // External Primary Menu Screen
+	#include "guis/v_mainmenu/primary.pd"
+
+        windowDef OptionsMenuParent {
+	          rect		0, 0, 0, 0
+	          float optionsSelected	0
+                  // External Options Screen
+	          #include "guis/v_mainmenu/options.pd"
+        }
+
+        windowDef NewGameParent {
+	          rect		0, 0, 0, 0
+                  // External NewGame Screen
+	          #include "guis/v_mainmenu/newgame.pd"
+        }
+
+        windowDef SaveGameParent {
+	          rect		0, 0, 0, 0
+	          float SaveGameSelected	0
+                  // External SaveGame Screen
+	          #include "guis/v_mainmenu/savegame.pd"
+        }
+
+        windowDef LoadGameParent {
+	          rect		0, 0, 0, 0
+	          float LoadGameSelected	0
+                  // External LoadGame Screen
+	          #include "guis/v_mainmenu/loadgame.pd"
+        }
+
+        windowDef MultiplayerParent {
+	          rect		0, 0, 640, 0
+	          float mpSelected	0
+                  // External Multiplayer Screen
+	          #include "guis/v_mainmenu/multiplayer.pd"
+        }
+
+        // External Primary Menu Navigation
+	#include "guis/v_mainmenu/primary_nav.pd"
+
+        }
+
+
+        windowDef ModsMenuParent {
+	          rect		0, 0, 0, 0
+	          float ModsMenuSelected	0
+                  // External Mod Screen
+	          #include "guis/v_mainmenu/mod.pd"
+        }
+
+        windowDef CreditsParent {
+	          rect		0, -480, 640, 480
+                  // External Credits Screen
+	          #include "guis/v_mainmenu/credits.pd"
+        }
+
+        // External Top Overlays
+	#include "guis/v_mainmenu/overlays.pd"
+
+        // External Screens Transitions
+	#include "guis/v_mainmenu/transitions.pd"
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+	// External Intro Sequence
+	#include "guis/v_mainmenu/Intro.pd"
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+	// Black Fade
+	windowDef StartBlackFade {
+		rect 0, 0, 640, 0
+		backcolor 0,0,0,0
+		noevents	1
+	}
+
+}

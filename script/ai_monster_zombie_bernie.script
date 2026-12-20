@@ -1,0 +1,325 @@
+/***********************************************************************
+
+ai_monster_zombie_bernie.script						base only !
+
+***********************************************************************/
+//Modified by UAC Weapons R&D team.
+#define ZOMBIE_BERNIE_PAIN					0.25
+#define ZOMBIE_BERNIE_RANGE_ATTACK_RATE		5				// added by DFM
+#define ZOMBIE_BERNIE_NOFOVTIME				1.25			// added by DFM
+#define BERNIE_ATTACK_RANGE_MIN				200				// was 200
+#define BERNIE_ATTACK_RANGE_MAX				480				// was 480
+
+object monster_zombie_bernie : monster_zombie_base {
+	float		nextAttack;
+	float		nextNoFOVAttack;
+	float		canHaveFL;
+
+	boolean		can_run;				// dfm
+	entity		llum;					// dfm
+
+	void		state_Begin();
+	void		state_Idle();
+	void		combat_melee();
+	void		combat_range();			// added by DFM
+	void		init();
+
+	// torso anim states
+	void		Torso_Idle();
+	void		Torso_Pain();
+	void		Torso_MeleeAttack();
+	void		Torso_RangeAttack();	// added by DFM
+	void		Torso_Death();			// added by DFM
+
+	// legs anim states
+	void		Legs_Idle();
+	void		Legs_Walk();
+	void		Legs_Run();
+
+	// attacks
+	float		check_attacks();
+	void		do_attack( float attack_flags );
+};
+
+/***********************************************************************
+
+	Torso animation control
+
+***********************************************************************/
+
+void monster_zombie_bernie::Torso_Idle() {
+	idleAnim( ANIMCHANNEL_TORSO, "idle" );
+
+	while( !AI_PAIN && AI_ONGROUND ) {
+		waitFrame();
+	}
+
+	stopMove();		// dfm
+	animState( ANIMCHANNEL_TORSO, "Torso_Pain", 3 );
+}
+
+void monster_zombie_bernie::Torso_Pain() {
+	string animname;
+	float nextpain;
+	float currenttime;
+
+	animname = getPainAnim();
+	playAnim( ANIMCHANNEL_TORSO, animname );
+
+	nextpain = sys.getTime() + ZOMBIE_BERNIE_PAIN;
+
+	while( !animDone( ANIMCHANNEL_TORSO, 3 ) ) {
+		if ( AI_PAIN ) {
+			currenttime = sys.getTime();
+			if ( currenttime > nextpain ) {
+				animState( ANIMCHANNEL_TORSO, "Torso_Pain", 3 );
+			}
+		}
+		waitFrame();
+	}
+
+	finishAction( "pain" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 6 );
+}
+
+void monster_zombie_bernie::Torso_MeleeAttack() {
+	playAnim( ANIMCHANNEL_TORSO, "melee_attack" );
+
+	while( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "melee_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 8 );
+}
+
+void monster_zombie_bernie::Torso_RangeAttack() {
+	//disablePain();
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, 8 ) ) {
+		lookAtEnemy( 1 );
+		waitFrame();
+	}
+
+	allowMovement( true );
+	finishAction( "range_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 8 );
+}
+
+void monster_zombie_bernie::Torso_Death() {
+	if(llum) {
+		llum.remove();
+	}
+	//setEnemy( self );		// xque parin de disparar els monstres ZSec i Commando_CGUN i BFG !!!
+	clearEnemy();			// dfm
+
+	finishAction( "dead" );
+}
+
+/***********************************************************************
+
+	Legs animation control
+
+***********************************************************************/
+
+void monster_zombie_bernie::Legs_Idle() {
+	idleAnim( ANIMCHANNEL_LEGS, "idle" );
+
+	eachFrame {
+		if ( getEnemy() ) { 		// dfm
+			if ( AI_FORWARD && AI_ONGROUND && can_run ) { run = true; } else { run = false; }	// dfm
+		} else { 					// dfm
+			run = false;			// dfm
+		}
+
+		if ( can_run && run && AI_FORWARD && AI_ONGROUND )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 8 ); }
+		//if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 8 ); }
+		//if ( AI_FORWARD )			{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 8 ); }
+		if ( AI_FORWARD && AI_ONGROUND && !run )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 8 ); }
+	}
+}
+
+void monster_zombie_bernie::Legs_Walk() {
+	playCycle( ANIMCHANNEL_LEGS, "walk" );
+
+	eachFrame {
+		//if ( run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 8 ); }
+		if ( can_run && run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Run", 8 ); }
+		if ( !AI_FORWARD || !AI_ONGROUND )		{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 ); }
+	}
+}
+
+void monster_zombie_bernie::Legs_Run() {
+	playCycle( ANIMCHANNEL_LEGS, "run" );
+
+	eachFrame {
+		if ( !run && AI_FORWARD )	{ animState( ANIMCHANNEL_LEGS, "Legs_Walk", 8 ); }
+		if ( !AI_FORWARD || !AI_ONGROUND )		{ animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 ); }
+	}
+}
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+monster_zombie_bernie::init
+=====================
+*/
+void monster_zombie_bernie::init() {
+	canHaveFL		= getIntKey( "mw_flash" );
+
+	if(getIntKey("forgotten_light")) {
+
+		sys.setSpawnArg( "name", getName() + "_light" );
+
+		llum = sys.spawn( "light" );
+
+		//How big is the light
+		llum.setRadius( getFloatKey("forgotten_light_radius") );
+
+		//Move it to the correct place and bind it
+		vector offset;
+		vector dir;
+		offset = getVectorKey("forgotten_light_offset");
+		dir = getWorldOrigin()+(offset-getWorldOrigin());		// DFM
+		//dir = sys.rotateVector(offset, getAngles());			// D3XP only !
+		llum.rotateTo(dir);										// DFM
+		llum.setOrigin(getOrigin() + dir);
+		llum.bind( self );
+
+		string texture;
+		texture = getKey( "mtr_forgotten_light" );
+		llum.setShader( texture );
+
+		vector color;
+		color = getVectorKey("forgotten_light_color");
+		llum.setColor( color_x, color_y, color_z);
+
+		llum.On();
+	}
+
+	// Only monster_zombie_fatxxx & some maint's can 'run' !
+	can_run = hasAnim( ANIMCHANNEL_LEGS, "run" );
+	setState( "state_Begin" );
+}
+
+/*
+=====================
+monster_zombie_bernie::state_Begin
+=====================
+*/
+void monster_zombie_bernie::state_Begin() {
+/*	if ( (canHaveFL > 0 && canHaveFL < 30) && getIntKey( "hide" ) == 0 && !ambush ) {
+		//sys.print( "ALLOWED! FL:'TRUE'\n");
+		if ( sys.random( 1 ) < 0.15 ) {
+			spawn_flashlight();
+			canHaveFL = 0;
+		}
+	}		// masses 'light'
+*/
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 8 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 8 );
+
+	monster_begin();
+	setMoveType( MOVETYPE_ANIM );
+	setState( "state_Idle" );
+}
+
+/*
+=====================
+monster_zombie_bernie::state_Idle
+=====================
+*/
+void monster_zombie_bernie::state_Idle() {
+	wait_for_enemy();
+	setState( "state_Combat" );
+}
+
+/***********************************************************************
+
+	attacks
+
+***********************************************************************/
+
+/*
+=====================
+monster_zombie_bernie::do_attack
+=====================
+*/
+void monster_zombie_bernie::do_attack( float attack_flags ) {
+	nextNoFOVAttack = sys.getTime() + ZOMBIE_BERNIE_NOFOVTIME;
+
+	if ( attack_flags & ATTACK_MELEE ) {
+		combat_melee();
+	} else if ( attack_flags & ATTACK_MISSILE ) {
+		combat_range();		// added by DFM
+	}
+}
+
+/*
+=====================
+monster_zombie_bernie::check_attacks
+=====================
+*/
+float monster_zombie_bernie::check_attacks() {
+	float range;			// added by DFM
+	float currentTime;		// added by DFM
+	float canMelee;			// added by DFM
+	float attack_flags;
+
+	attack_flags = 0;
+
+	canMelee = testMeleeAttack();
+	currentTime = sys.getTime();	// added by DFM
+
+	if ( canMelee ) {
+		attack_flags |= ATTACK_MELEE;
+	} else if ( canHaveFL == 33 ) {
+		if ( ( ( sys.getTime() > nextNoFOVAttack ) && AI_ENEMY_VISIBLE ) || AI_ENEMY_IN_FOV ) {
+			range = enemyRange();
+			if ( ( range >= BERNIE_ATTACK_RANGE_MIN ) && ( range < BERNIE_ATTACK_RANGE_MAX ) && ( currentTime >= nextAttack ) ) {
+			//if ( !canReachEnemy() && ( currentTime >= nextAttack ) ) {
+				if ( canHitEnemy() ) {
+					attack_flags |= ATTACK_MISSILE;
+				}
+			}
+		}
+	}								// added by DFM
+	return attack_flags;
+}
+
+/*
+=====================
+monster_zombie_bernie::combat_melee
+=====================
+*/
+void monster_zombie_bernie::combat_melee() {
+	lookAtEnemy( 100 );
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_MeleeAttack", 8 );
+	waitAction( "melee_attack" );
+	lookAtEnemy( 1 );
+}
+
+/*
+=====================
+monster_zombie_bernie::combat_range							- by Dafama -
+=====================
+*/
+void monster_zombie_bernie::combat_range() {
+	lookAtEnemy( 100 );
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_RangeAttack", 8 );
+	waitAction( "range_attack" );
+	lookAtEnemy( 1 );
+
+	// don't attack for a bit
+	nextAttack = DelayTime( ZOMBIE_BERNIE_RANGE_ATTACK_RATE );
+	nextNoFOVAttack = sys.getTime() + ZOMBIE_BERNIE_NOFOVTIME;
+}
+

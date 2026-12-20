@@ -1,0 +1,48 @@
+player_pistol_fireruiner {
+	minDistance	10
+	maxDistance	30
+	volume		3
+
+	sound/weapons/pistol/fire/pfire_01.wav
+	sound/weapons/pistol/fire/pfire_02.wav
+	sound/weapons/pistol/fire/pfire_03.wav
+}
+
+player_shotgun_fireruiner {
+	minDistance	10
+	maxDistance	30
+	volume		3
+	no_dups
+
+	sound/weapons/shotgun/wetfireball.wav
+
+}
+
+player_sword_fire {
+	minDistance	2
+	maxDistance	15
+	volume		0
+	no_dups
+	
+	sound/xian/monsters/punch/whoosh_01.wav
+	sound/xian/monsters/punch/whoosh_02.wav
+	sound/xian/monsters/punch/whoosh_03.wav
+
+}
+
+player_sword_raise {
+	minDistance	10
+	maxDistance	30
+	volume		0
+
+	sound/ruinerfx/swordraise.wav
+}
+
+player_sword_hit {
+	minDistance	10
+	maxDistance	30
+	volume		3
+
+	sound/ruinerfx/swordhit01.wav
+	sound/ruinerfx/swordhit02.wav
+}

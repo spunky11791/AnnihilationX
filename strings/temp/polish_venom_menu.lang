@@ -1,0 +1,117 @@
+// string table #1: MENU
+// English Venom Edit
+//
+// For customs languages respect comments as rules:
+// Please, Do respect the Min/Maj (case sensitive) and the average length even when not precised. thanks.
+
+{
+	"#str_3666000"	"GAME OPT. 1    "  // Respect length (keep ending spaces to 2 minimum)
+	"#str_3666001"	"GAME OPT. 2    "  // same as above.
+	"#str_3666002"	"Toggle Run"
+	"#str_3666003"	"Toggle Crouch"
+	"#str_3666004"	"Toggle Zoom"
+	"#str_3666005"	"Show FPS"
+	"#str_3666006"	"Show Blood"
+	"#str_3666007"	"Texts Language"
+	"#str_3666008"	"English;German;French;Spanish;Italian;Russian;Polish;Korean;Japanese;Chinese"
+	"#str_3666009"	"Doom 3 must now restart for changes to take effect. Proceed now? /n(Press ESCAPE at console to back to menu)"
+	"#str_3666010"	"Enter Vehicle"
+	"#str_3666011"	"Mouse X Axe"
+	"#str_3666012"	"Mouse Y Axe"
+	"#str_3666013"	"Game Version"
+	"#str_3666014"	"Show Hit %"
+	"#str_3666015"	"High Quality FX"
+	"#str_3666016"	"Autodetect Optimal Video Quality"
+	"#str_3666017"	"Low;Medium;High;Ultra"
+	"#str_3666018"	"ADVANCED   "   // Respect length (keep ending spaces to 2 minimum)
+	"#str_3666019"	"GRAPHICS   "   // same as above.
+
+	"#str_3666020"	"AUDIO   "   // same as above.
+	"#str_3666021"	"Screen Format"
+	"#str_3666022"	"4:3;16:9;16:10"
+	"#str_3666023"	"Screen Size"
+	"#str_3666024"	"800*600[4:3];960*600[16:10];1024*768[4:3];1152*864[4:3];1280*720[16:9];1280*768[16:10];1280*960[4:3];1440*900[16:10];1600*1200[4:3];1680*1050[16:10];1920*1080[16:9];1920*1200[16:10];1920*1440[4:3]" //no traduction needed. :p
+	"#str_3666025"	"Anisotropy"
+	"#str_3666026"	"Off;1x;2x;4x;8x"
+	"#str_3666027"	"Bloom Effect" // Only translate the "Effect" word.
+	"#str_3666028"	"Vertex/Fragment Effects"   // same as above.
+	"#str_3666029"	"View/Camera Effects"
+	"#str_3666030"	"Post Process Effects"   // same as above.
+	"#str_3666031"	"Projectiles Lights"
+	"#str_3666032"	"Enable Particles"
+	"#str_3666033"	"Textures Quality"
+	"#str_3666034"	"Very High;High;Medium;Low;Very Low"
+	"#str_3666035"	"Off;Quick;Normal;Advanced"
+	"#str_3666036"	"Enable Sound"
+	"#str_3666037"	"Close the current game and reload the engine"
+	"#str_3666038"	"Close alert box & apply at next D3 restart."
+	"#str_3666039"	"Does the hell and its demons frighten you?" // Light Doom 1 Humor...
+
+	"#str_3666040"	"Doom 3 must now restart the renderer. Proceed now?"
+	"#str_3666041"	"RECRUIT;MARINE;VETERAN;NIGHTMARE"
+	"#str_3666042"	"START GAME"
+	"#str_3666043"	"SCENE:"
+	"#str_3666044"	"DIFFICULTY:"
+	"#str_3666045"	"MARS CITY;MARS CITY UNDERGROUND;MARS CITY REVISITED;ADMINISTRATION;ALPHA LABS - SECTOR 1;ALPHA LABS - SECTOR 2;ALPHA LABS - SECTOR 3;ALPHA LABS - SECTOR 4;ENPRO PLANT;COMMUNICATIONS TRANSFER;COMMUNICATIONS;MONORAIL SKYBRIDGE;RECYCLING - SECTOR 2;MONORAIL;DELTA LABS - LEVEL 1;DELTA LABS - LEVEL 2A;DELTA LABS - LEVEL 2B;DELTA LABS - LEVEL 3;DELTA LABS - LEVEL 4;HELL;DELTA COMPLEX;CPU COMPLEX;CENTRAL PROCESSING;SITE 3;CAVERNS AREA 1;CAVERNS AREA 2;PRIMARY EXCAVATION" // Do not translate
+	"#str_3666046"	"marscity1;mcunderground;marscity2;admin;alpha1;alpha2;alpha3;alpha4;enpro;commout;communications;recycling1;recycling2;monorail;delta1;delta2a;delta2b;delta3;delta4;hell;delta5;cpu1;cpuboss;site3;caverns1;caverns2;hellhole"  // Do not translate
+	"#str_3666047"	"CUSTOM MAP:"
+	"#str_3666048"	"Do you want to launch this custom map?"
+	"#str_3666049"	"© Copyright 2004 Id Software, Inc. All rights reserved.\nDOOM, ID and Id Tech 4 are registered trademarks of Id Software, Inc.\nThis Mainmenu was made by Gregory ''6th Venom'' Lepers.\nFor suggestions or comments: the36venom@hotmail.com or on Doom3World.org" // Do not translate
+	"#str_3666050"	"Benchmark Demo" // Do not translate
+	"#str_3666051"	"Launch Benchmark demo with previous applied settings."
+	"#str_3666052"	"TRANSMISSION"
+	"#str_3666053"	"SEARCHING..."
+	"#str_3666054"	"PLAYER TEAM:"
+	"#str_3666055"	"SKIN TYPE:" //Keep it as short as possible
+	"#str_3666056"	"SKIN COLORS:" //Keep it as short as possible
+	"#str_3666057"	"PLAYER NAME:" //Keep it as short as possible
+	"#str_3666058"	"RED;BLUE"
+	"#str_3666059"	"DOOM;ROE;HELL" // Do not translate
+
+	"#str_3666060"	"DEFAULT;RED;BLUE;GREEN;YELLOW;PURPLE;GREY;ORANGE"
+	"#str_3666061"	"skins/characters/player/marine_mp;skins/characters/player/marine_mp_red;skins/characters/player/marine_mp_red2;skins/characters/player/marine_mp_red3;skins/characters/player/marine_mp_red4;skins/characters/player/marine_mp_blue;skins/characters/player/marine_mp_blue2;skins/characters/player/marine_mp_blue3;skins/characters/player/marine_mp_blue4;skins/characters/player/marine_mp_yellow;skins/characters/player/marine_mp_yellow2;skins/characters/player/marine_mp_yellow3;skins/characters/player/marine_mp_yellow4;skins/characters/player/marine_mp_green;skins/characters/player/marine_mp_green2;skins/characters/player/marine_mp_green3;skins/characters/player/marine_mp_green4;skins/characters/player/marine_mp_purple;skins/characters/player/marine_mp_purple2;skins/characters/player/marine_mp_purple3;skins/characters/player/marine_mp_purple4;skins/characters/player/marine_mp_grey;skins/characters/player/marine_mp_grey2;skins/characters/player/marine_mp_grey3;skins/characters/player/marine_mp_grey4;skins/characters/player/marine_mp_orange;skins/characters/player/marine_mp_orange2;skins/characters/player/marine_mp_orange3;skins/characters/player/marine_mp_orange4;skins/characters/player/marine_mp_turquoise;skins/characters/player/marine_mp_turquoise2;skins/characters/player/marine_mp_turquoise3;skins/characters/player/marine_mp_turquoise4;skins/characters/player/marine_mp_violet;skins/characters/player/marine_mp_violet2;skins/characters/player/marine_mp_violet3;skins/characters/player/marine_mp_violet4;skins/characters/player/marine_mp_white;skins/characters/player/marine_mp_white2;skins/characters/player/marine_mp_white3;skins/characters/player/marine_mp_white4;skins/characters/player/marine_mp_black;skins/characters/player/marine_mp_black2;skins/characters/player/marine_mp_black3;skins/characters/player/marine_mp_black4" //DO NOT TRANSLATE/TOUCH...
+	"#str_3666062"	"Only available with the Dentonmod version."
+	"#str_3666063"	"Team DM or CTF prefered team."
+	"#str_3666064"	"D3 KEY"
+	"#str_3666065"	"ROE KEY"
+	"#str_3666066"	"CONNECTION"
+	"#str_3666067"	"Connection type / Data rate"
+	"#str_3666068"	"ALWAYS RUN"
+	"#str_3666069"	"MULTIPLAYER - Settings"
+	"#str_3666070"	"MULTIPLAYER - Game Browser"
+	"#str_3666071"	"MULTIPLAYER - Create a game"
+	"#str_3666072"	"CREATE"
+	"#str_3666073"	"BROWSER"
+	"#str_3666074"	"Apply Filters"
+	"#str_3666075"	"Refresh List"
+	"#str_3666076"	"Get New List"
+	"#str_3666077"	"Net" // Do not translate
+	"#str_3666078"	"Lan" // Do not translate
+	"#str_3666079"	"PB On;PB Off" // Do not translate
+
+	"#str_3666080"	"BACK"
+	"#str_3666081"	"CREATE"
+	"#str_3666082"	"Server Type"
+	"#str_3666083"	"Gametype"
+	"#str_3666084"	"Team Damage"
+	"#str_3666085"	"Frag Limit"
+	"#str_3666086"	"Point Limit"
+	"#str_3666087"	"Time Limit"
+	"#str_3666088"	"Max Players"
+	"#str_3666089"	"Do Warmup"
+	"#str_3666090"	"Spectators"
+	"#str_3666091"	"Dedicated"
+	"#str_3666092"	"PunkBuster"
+	"#str_3666093"	"Password"
+	"#str_3666094"	"Remote Password"
+	"#str_3666095"	"Reload Engine"
+	"#str_3666096"	"Server Mods"
+	"#str_3666097"	"Cycle File"
+	"#str_3666098"	"Pure Server"
+	"#str_3666099"	"Server Rate"
+
+	"#str_3666100"	"Define"
+	"#str_3666101"	"APPLY"
+}
+
+// It's recommended to test and retouch/adapt too long sentences, cause sometimes, the space allowed is very "just". thanks

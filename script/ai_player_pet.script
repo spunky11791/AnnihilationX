@@ -1,0 +1,313 @@
+/***********************************************************************
+
+ai_player_pet.script			//Annihilation X
+
+This script contains any player specific code.
+
+***********************************************************************/
+
+//#define	PET_COMMANDALL_MOVE
+
+object player_pet : player {
+	void		init();
+	// PET MOD
+	monster_base selected;
+	//boolean		vileSelected;  // for Archvile
+	string		copyClassname; // May be able to delete
+	string		petInfo;
+	string		command;
+	// Functions
+	void		scanGetInfo();
+	void		scanOnce(float distance, boolean useMaxsMins); //Default 1000, false
+	void		updateGUI();
+	void		updatePetList();
+	// Commands
+	boolean		spawnPet();
+	boolean		selectPet();
+	boolean		teleportPet();
+	void		sendCommandToAll();
+	//
+
+};
+void player_pet::scanGetInfo(){
+	eachFrame{
+		vector pos = getWorldOrigin()+'0 0 64';
+		vector view = getViewAngles();
+		vector dir = sys.angToForward(view);
+		sys.tracePoint( pos, pos+dir*1000, MASK_SHOT_RENDERMODEL, self);
+		monster_base monster = sys.getTraceEntity();
+		if(monster.minion){
+			selected.PrimaryAction(monster.getName(), false);
+			petInfo = monster.getInfo() + selected.customInfo;
+			setKey("selected", selected.getName());
+		}
+		else if(selected){
+			selected.PrimaryAction(monster.getName(), false);
+			petInfo = selected.customInfo;
+		}
+		else{
+			petInfo = "";
+		}
+		updateGUI();
+		updatePetList();
+		waitFrame();
+	}
+}
+
+
+void player_pet::scanOnce(float distance, boolean useMaxsMins){
+	vector pos = getWorldOrigin()+'0 0 64';
+	vector view = getViewAngles();
+	vector dir = sys.angToForward(view);
+	if(!useMaxsMins)
+		sys.tracePoint( pos, pos+dir*distance, MASK_SHOT_RENDERMODEL, self); //Distance default 1000
+	else{
+		pos = getWorldOrigin();
+		sys.trace( pos, pos+dir*distance,getMins(),getMaxs(), MASK_ALL, self); //Distance default 1000
+	}
+}
+
+void player_pet::updateGUI(){
+	//Pet Count
+	float maxPets = getFloatKey("pets");
+	setGuiParm("pets", maxPets);
+	//Issue Command
+	if(command != ""){
+		sys.println(command);		// dfm
+		setGuiParm("command", command);
+		command="";
+		setGuiParm("newcom", "1");	// TEST
+	}
+	// Info
+	setGuiParm("info", petInfo);
+}
+
+void player_pet::updatePetList(){
+	float i;
+	float maxPets = getFloatKey("pets");
+	entity enemy;
+	// Count loop
+	float count;
+	for(i=0 ;i<(maxPets);i++){
+		entity tmp = sys.getEntity(getKey("pet"+i));
+		if(!tmp)
+			count++;
+		//sys.println("^1"+i+".: "+getKey("pet"+i)+"  <<<<");	// DEBUG
+		//sys.println("^2"+i+".: "+getKey("pet"+i)); //DEBUG
+	}
+
+	if(count==0)
+		return;
+	// Loop Start
+	//sys.println("SORTING: "+maxPets);
+	for(i=0 ;i<maxPets;i++){
+		string key = getKey("pet"+i);
+		entity ent = sys.getEntity(key);
+		entity ent2 = sys.getEntity(getKey("pet"+(i+1)));
+		if(!ent){
+			if(!(!ent2)){
+					setKey("pet"+i, getKey("pet"+(i+1)));
+					setKey("pet"+(i+1), "NULL");
+				}
+			}
+		}
+	maxPets -= count;setKey("pets", maxPets);
+	//updateGUI();
+}
+boolean player_pet::selectPet(){
+	scanOnce(1000, false);
+	vector tracePos = sys.getTraceEndPos();
+	entity traceEnt = sys.getTraceEntity();
+	monster_base pet = traceEnt;
+	ai ene;
+	if(selected){
+		ene = traceEnt;
+		if(ene){
+			if(selected.PrimaryAction(ene.getName(), true)){
+				command=selected.customInfo;
+				selected.customInfo="";
+				selected = $null_entity;
+				return true;
+			}
+		}
+	}
+	// Selected & Toggle Follow
+	if(pet.minion && !pet.AI_DEAD){
+		if(pet == selected){
+			pet.follow_leader = !pet.follow_leader;
+			if(!pet.follow_leader){
+				pet.stopMove();
+				command="Stop...";
+			}
+			else{
+				command="Follow...";
+				// TEMP MAYBE
+				pet.turnToEntity(self);
+				pet.startSound( "snd_chatter_combat", SND_CHANNEL_BODY, false );
+			}
+			return true;
+		}
+		// makes Entity Selected
+		selected = traceEnt;
+		command=selected.selectText;
+		return true;
+	}
+	if(selected){
+		// Below code needs some clever way of fixing this
+		// Selected and Targeted another Entity
+		if(traceEnt.getKey("spawnclass") == "idAI" || traceEnt.getKey("spawnclass") == "idAI_Vagary"){
+			ene = traceEnt;
+			// If the pet has a special command then we let that handle everything
+			if(selected.PrimaryAction(ene.getName(), true)){
+				command=selected.customInfo;
+				selected.customInfo="";
+				selected = $null_entity;
+				return true;
+			}
+			// Normal Actions
+			if(!ene.AI_DEAD){
+				// Entity is enemy so attack them
+				selected.setEnemy(traceEnt);
+				command="Attack...";
+			}
+		}else{
+			// Move to position
+			selected.follow_leader = false;
+			selected.moveToPosition(tracePos);
+			selected.destination = tracePos;
+			command="Move...";
+		}
+	}
+}
+
+void player_pet::sendCommandToAll(){
+	scanOnce(1000, false);
+	float i;
+	float maxPets = getFloatKey("pets");
+	vector pos = sys.getTraceEndPos();
+	entity enemy = sys.getTraceEntity();
+	monster_base pet;
+	boolean inFight = sys.strToFloat(sys.getcvar("pet_infight"));
+	if((sys.strLeft(enemy.getKey("spawnclass"), 4)=="idAI") && (!enemy.getIntKey("pet")) || inFight){
+		command="ALL: Attack ...";
+		for(i=0 ;i<maxPets;i++){
+			pet=getEntityKey("pet"+i);
+			if(enemy != pet)
+				pet.setEnemy(enemy);
+			pet.turnToEntity(enemy);
+		}
+	}
+	else if(!hasEnemies()){
+		vector view=getViewAngles();
+		if(view_x > 50){
+			command="ALL: Follow...";
+			for(i=0 ;i<maxPets;i++){
+				pet=getEntityKey("pet"+i);
+				pet.follow_leader = true;
+			}
+		}else{
+			command="ALL: Move...";
+			for(i=0 ;i<maxPets;i++){
+				pet=getEntityKey("pet"+i);
+				if(pet.hasEnemies()){
+					continue;
+				}
+				if(pet.getEnemy()){
+					continue;
+				}
+				pet.follow_leader = false;
+				pet.moveToPosition(pos);
+				pet.destination = pos;
+			}
+		}
+	}
+}
+
+boolean player_pet::teleportPet(){
+	scanOnce(250, false);
+	vector tracePos = sys.getTraceEndPos();
+	vector newPos = tracePos;newPos_z += -1000;
+	sys.tracePoint( tracePos, newPos, MASK_SOLID, $player1);
+	tracePos = sys.getTraceEndPos();
+	command="Teleporting...";
+	float i;
+	float maxPets = getFloatKey("pets");
+	monster_base pet;	//entity pet;
+	for(i=0 ;i<maxPets;i++){
+		pet=sys.getEntity(getKey("pet"+i));
+		if(pet){
+			if(pet.getHealth() > 0){				//dfm added this line
+				waitUntil(pet.canBecomeSolid() || pet.AI_ONGROUND);	//dfm added this line
+				pet.setState( "state_Begin" );
+				pet.setOrigin(tracePos);
+				sys.wait( 3 );						//dfm added this line
+			}										//dfm added this line
+		}
+	}
+}
+
+boolean player_pet::spawnPet(){
+	// NOT WORKING ¿?
+	scanOnce(1000, false);
+	vector tracePos = sys.getTraceEndPos();
+	entity traceEnt = sys.getTraceEntity();
+
+	if(traceEnt.getKey("spawnclass") == "idAI" || traceEnt.getKey("spawnclass") == "idAI_Vagary"){
+		copyClassname = traceEnt.getKey("classname");
+		command="Copied...";
+		updateGUI();
+	}else if(copyClassname != ""){
+		scanOnce(250, false);
+		tracePos = sys.getTraceEndPos();
+		sys.setSpawnArg( "team", "0");
+		monster_base ent = sys.spawn(copyClassname);	//was entity ent
+		copyClassname ="";
+		ent.setOrigin(tracePos);
+		command="Spawning";
+	}
+}
+
+/*
+=====================
+player_pet::init
+=====================
+*/
+void player_pet::init() {
+	thread(scanGetInfo());
+	weapon_changed = false;
+	start_fire = false;
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 0 );
+	animState( ANIMCHANNEL_LEGS, "Legs_Idle", 0 );
+}
+
+// PET MOD
+//#include "script/weapon_spawner.script"
+//
+
+/*void comTestMe(){
+	if ( $player1.hasFunction("testCommand") ) {
+		$player1.callFunction("testCommand");
+	}
+}*/
+
+void commandPet(){
+	if ( $player1.hasFunction("selectPet") ) {
+		$player1.callFunction("selectPet");
+	}
+}
+void commandAll(){
+	if ( $player1.hasFunction("sendCommandToAll") ) {
+		$player1.callFunction("sendCommandToAll");
+	}
+}
+void commandSpawn(){
+	if ( $player1.hasFunction("teleportPet") ) {
+		$player1.callFunction("teleportPet");
+	}
+}
+
+void commandCopy(){
+	if ( $player1.hasFunction("spawnPet") ) {
+		$player1.callFunction("spawnPet");
+	}
+}

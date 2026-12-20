@@ -1,0 +1,80 @@
+/**************************************************
+	Hells Army
+**************************************************/
+//	Shotgunners
+entityDef army_zsec_shotgun {
+	"inherit"				"monster_zsec_shotgun"
+	"team"					"100"
+	"health"				"100"
+}
+entityDef army_zsec_shotgun_sargent {
+	"inherit" 				"army_zsec_shotgun"
+	"def_head"				"head_bloodybald"
+	"health"				"150"
+	"def_projectile"		"projectile_bullet_shotgun"
+	"attack_accuracy"		"0"
+}
+//	Automatic Weapons
+entityDef army_zsec_machinegun {
+	"inherit"				"monster_zsec_machinegun"
+	"team"					"100"
+	"def_head"				"head_security_goggles"
+	"health"				"100"
+}
+entityDef army_zsec_machinegun_sargent {
+	"inherit"				"army_zsec_machinegun"
+	"def_head"				"head_security_helmet"
+	"health"				"150"
+	"def_projectile"		"projectile_bullet_machinegun"
+}
+entityDef army_zsec_plasma {
+	"inherit"				"monster_zsec_plasma"	// "monster_zsec_machinegun"
+	"team"					"100"
+	"health"				"160"
+	"def_projectile"		"projectile_zsec_plasmablast"
+	//"def_projectile"		"projectile_plasmablast"
+	"flashColor"			"0.18 0.82 0.70"
+}
+entityDef army_zsec_plasmagun {
+	"inherit"				"monster_zsec_plasmagun"
+	"team"					"100"
+	"health"				"160"
+	"def_projectile"		"projectile_zsec_plasmablast"
+	"flashColor"			"0.18 0.82 0.70"
+}
+entityDef army_zsec_chaingun {
+	"inherit"				"monster_zombie_commando_cgun"
+	"team"					"100"
+}
+entityDef army_zsec_rocket {
+	"inherit"				"monster_zsec_shotgun"
+	"def_head"				"head_zombie4"
+	"team"					"100"
+	"def_projectile"		"projectile_rocket"
+	"num_projectiles"		"1"
+
+}
+entityDef army_zsec_rocket_specialist {
+	"inherit"				"army_zsec_rocket"
+	"def_head"				"head_zombie6"
+	"health"				"150"
+
+	"attack_accuracy"		"0"
+
+}
+
+entityDef army_zsec_pistol {
+	"inherit"				"monster_zsec_pistol"
+	"team"					"100"
+	"def_heaf"				"head_zombie1"
+}
+//
+entityDef army_boss_gseeker {
+	"inherit"				"monster_boss_guardian_seeker"
+	"angle"					"90"
+}
+// DAMAGES
+entityDef projectile_instakill{
+	"inherit"				"projectile_bullet_pistol"
+	"def_damage"				"damage_triggerhurt_1000"
+}

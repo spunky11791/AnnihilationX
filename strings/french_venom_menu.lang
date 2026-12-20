@@ -1,0 +1,114 @@
+// string table #1: MENU
+// French Venom Edit
+//
+// Respecter les majuscules/minuscules.
+
+{
+	"#str_3666000"	"OPTION JEU 1   " //respecter la taille
+	"#str_3666001"	"OPTION JEU 2   " //idem.
+	"#str_3666002"	"Basculer Courrir"  //seule traduction respectant la taille pour "toggle run"...
+	"#str_3666003"	"Basculer Se Baisser" //idem pour "toggle crouch".
+	"#str_3666004"	"Basculer Zoom" // idem.
+	"#str_3666005"	"Montrer FPS"
+	"#str_3666006"	"Montrer Sang"
+	"#str_3666007"	"Langue des Textes"
+	"#str_3666008"	"Anglais;Allemand;Francais;Espagnol;Italien;Russe;Polonais;Koreen;Japonnais;Chinois" //au pire remplacer par la version anglaise.
+	"#str_3666009"	"Doom 3 doit redémarrer pour que les effets soient actifs. Proceder? /n(Presser ECHAP depuis la console pour revenir au menu)"
+	"#str_3666010"	"Entrer vehicule"
+	"#str_3666011"	"Axe X de Souris"
+	"#str_3666012"	"Axe Y de Souris"
+	"#str_3666013"	"Version de Jeu"
+	"#str_3666014"	"Montrer % de Touchés"
+	"#str_3666015"	"FX Haute Qualité"
+	"#str_3666016"	"Autodetecter la Qualité Video Optimale"
+	"#str_3666017"	"Faible;Moyen;Haut;Ultra"
+	"#str_3666018"	"AVANCES    "  //respecter la taille (originale : ADVANCED)
+	"#str_3666019"	"GRAPHISMES "  //idem.
+
+	"#str_3666020"	"AUDIO   " //idem.
+	"#str_3666021"	"Format d'Ecran"
+	"#str_3666022"	"4:3;16:9;16:10"
+	"#str_3666023"	"Résolution d'Ecran"
+	"#str_3666024"	"800*600[4:3];960*600[16:10];1024*768[4:3];1152*864[4:3];1280*720[16:9];1280*768[16:10];1280*960[4:3];1440*900[16:10];1600*1200[4:3];1680*1050[16:10];1920*1080[16:9];1920*1200[16:10];1920*1440[4:3]"
+	"#str_3666025"	"Anisotropie"
+	"#str_3666026"	"Off;1x;2x;4x;8x"
+	"#str_3666027"	"Effet Bloom" //ne pas traduire Bloom
+	"#str_3666028"	"Effets de Vertex/Fragment" //ne pas traduire Vertex/Fragment
+	"#str_3666029"	"Effets de Vue/Camera"
+	"#str_3666030"	"Effet Post Process" //ne pas traduire Post Process
+	"#str_3666031"	"Lumières Projectiles"
+	"#str_3666032"	"Activer Particules"
+	"#str_3666033"	"Qualité des Textures"
+	"#str_3666034"	"Tres Haute;Haute;Moyenne;Faible;Tres Faible"
+	"#str_3666035"	"Off;Rapide;Normal;Avancé" //pas utilisés pour le moment puisque pour le BLOOM du Denton mod, mais bon...
+	"#str_3666036"	"Activer le Son"
+	"#str_3666037"	"Intérrompre le jeu et recharger le moteur." //essayer de respecter la taille generale.
+	"#str_3666038"	"Fermer l'alerte & appliquer au prochain démarrage de D3."
+	"#str_3666039"	"L'enfer et ses démons vous effraient?" //pour respecter le style de Doom I et II.
+
+	"#str_3666040"	"Doom 3 doit redémarrer le moteur de rendu. Proceder?"
+	"#str_3666041"	"RECRUE;MARINE;VETERAN;CAUCHEMARD" //"RECRUIT;MARINE;VETERAN;NIGHTMARE"
+	"#str_3666042"	"DEMARRER"
+	"#str_3666043"	"SCENE:"
+	"#str_3666044"	"DIFFICULTE:"
+	"#str_3666045"	"MARS CITY;MARS CITY UNDERGROUND;MARS CITY REVISITED;ADMINISTRATION;ALPHA LABS - SECTOR 1;ALPHA LABS - SECTOR 2;ALPHA LABS - SECTOR 3;ALPHA LABS - SECTOR 4;ENPRO PLANT;COMMUNICATIONS TRANSFER;COMMUNICATIONS;MONORAIL SKYBRIDGE;RECYCLING - SECTOR 2;MONORAIL;DELTA LABS - LEVEL 1;DELTA LABS - LEVEL 2A;DELTA LABS - LEVEL 2B;DELTA LABS - LEVEL 3;DELTA LABS - LEVEL 4;HELL;DELTA COMPLEX;CPU COMPLEX;CENTRAL PROCESSING;SITE 3;CAVERNS AREA 1;CAVERNS AREA 2;PRIMARY EXCAVATION" //npt
+	"#str_3666046"	"marscity1;mcunderground;marscity2;admin;alpha1;alpha2;alpha3;alpha4;enpro;commout;communications;recycling1;recycling2;monorail;delta1;delta2a;delta2b;delta3;delta4;hell;delta5;cpu1;cpuboss;site3;caverns1;caverns2;hellhole" //npt
+	"#str_3666047"	"CARTE PERSO:"
+	"#str_3666048"	"Voulez-vous lancer cette carte pérsonnalisée?"
+	"#str_3666049"	"© Copyright 2004 Id Software, Inc. All rights reserved.\nDOOM, ID and Id Tech 4 are registered trademarks of Id Software, Inc.\nThis Mainmenu was made by Gregory ''6th Venom'' Lepers.\nFor suggestions or comments: the36venom@hotmail.com or on Doom3World.org"  //ne pas traduire
+	"#str_3666050"	"Test Benchmark"
+	"#str_3666051"	"Lancer le test Benchmark avec les derniers paramètres appliqués."
+	"#str_3666052"	"TRANSMISSION"
+	"#str_3666053"	"RECHERCHE..."
+	"#str_3666054"	"EQUIPE JOUEUR:"
+	"#str_3666055"	"GENRE:" //"SKIN TYPE"
+	"#str_3666056"	"COULEUR:" //"SKIN COLOR"
+	"#str_3666057"	"NOM DU JOUEUR:"
+	"#str_3666058"	"ROUGE;BLEU"
+	"#str_3666059"	"DOOM;ROE;HELL" //ne pas traduire
+
+	"#str_3666060"	"DEFAULT;RED;BLUE;GREEN;YELLOW;PURPLE;GREY;ORANGE" //"DEFAULT;RED 1;RED 2;RED 3;RED 4;BLUE 1;BLUE 2;BLUE 3;BLUE 4;YELLOW 1;YELLOW 2;YELLOW 3;YELLOW 4;GREEN 1;GREEN 2;GREEN 3;GREEN 4;PINK 1;PINK 2;PINK 3;PINK 4;GREY 1;GREY 2;GREY 3;GREY 4;ORANGE 1;ORANGE 2;ORANGE 3;ORANGE 4;TURQUOISE 1;TURQUOISE 2;TURQUOISE 3;TURQUOISE 4;VIOLET 1;VIOLET 2;VIOLET 3;VIOLET 4;WHITE 1;WHITE 2;WHITE 3;WHITE 4;BLACK 1;BLACK 2;BLACK 3;BLACK 4" //Traduire ce dernier.
+	"#str_3666061"	"skins/characters/player/marine_mp;skins/characters/player/marine_mp_red;skins/characters/player/marine_mp_red2;skins/characters/player/marine_mp_red3;skins/characters/player/marine_mp_red4;skins/characters/player/marine_mp_blue;skins/characters/player/marine_mp_blue2;skins/characters/player/marine_mp_blue3;skins/characters/player/marine_mp_blue4;skins/characters/player/marine_mp_yellow;skins/characters/player/marine_mp_yellow2;skins/characters/player/marine_mp_yellow3;skins/characters/player/marine_mp_yellow4;skins/characters/player/marine_mp_green;skins/characters/player/marine_mp_green2;skins/characters/player/marine_mp_green3;skins/characters/player/marine_mp_green4;skins/characters/player/marine_mp_purple;skins/characters/player/marine_mp_purple2;skins/characters/player/marine_mp_purple3;skins/characters/player/marine_mp_purple4;skins/characters/player/marine_mp_grey;skins/characters/player/marine_mp_grey2;skins/characters/player/marine_mp_grey3;skins/characters/player/marine_mp_grey4;skins/characters/player/marine_mp_orange;skins/characters/player/marine_mp_orange2;skins/characters/player/marine_mp_orange3;skins/characters/player/marine_mp_orange4;skins/characters/player/marine_mp_turquoise;skins/characters/player/marine_mp_turquoise2;skins/characters/player/marine_mp_turquoise3;skins/characters/player/marine_mp_turquoise4;skins/characters/player/marine_mp_violet;skins/characters/player/marine_mp_violet2;skins/characters/player/marine_mp_violet3;skins/characters/player/marine_mp_violet4;skins/characters/player/marine_mp_white;skins/characters/player/marine_mp_white2;skins/characters/player/marine_mp_white3;skins/characters/player/marine_mp_white4;skins/characters/player/marine_mp_black;skins/characters/player/marine_mp_black2;skins/characters/player/marine_mp_black3;skins/characters/player/marine_mp_black4" //ne pas traduire
+	"#str_3666062"	"Seulement disponnible avec la version pour DentonMod." //"Only available with the Dentonmod version."
+	"#str_3666063"	"Equipe préférée en CTF ou DM en equipe."
+	"#str_3666064"	"CLE D3"
+	"#str_3666065"	"CLE ROE"
+	"#str_3666066"	"CONNECTION"
+	"#str_3666067"	"Type de connection"
+	"#str_3666068"	"TJRS COURRIR"
+	"#str_3666069"	"MULTIPLAYER - Reglages"
+	"#str_3666070"	"MULTIPLAYER - Recherche de jeux"
+	"#str_3666071"	"MULTIPLAYER - Creation de serveur"
+	"#str_3666072"	"CREER"
+	"#str_3666073"	"RECHERCHE"
+	"#str_3666074"	"Appliquer Filtres"
+	"#str_3666075"	"Rafraîchir"
+	"#str_3666076"	"Nouvelle Liste"
+	"#str_3666077"	"Net" //ne pas traduire
+	"#str_3666078"	"Lan" //idem.
+	"#str_3666079"	"PB On;PB Off" //idem.
+
+	"#str_3666080"	"RETOUR"
+	"#str_3666081"	"CREER"
+	"#str_3666082"	"Type de Serveur"
+	"#str_3666083"	"Type de Partie"
+	"#str_3666084"	"Dégats Alliés"
+	"#str_3666085"	"Limite Frags"
+	"#str_3666086"	"Limite Points"
+	"#str_3666087"	"Temps Limite"
+	"#str_3666088"	"Joueurs MAX"
+	"#str_3666089"	"Echauffement"
+	"#str_3666090"	"Spectateurs"
+	"#str_3666091"	"Dédié"
+	"#str_3666092"	"PunkBuster"
+	"#str_3666093"	"Mot de Passe"
+	"#str_3666094"	"Code à Distance"
+	"#str_3666095"	"Recharger Moteur"
+	"#str_3666096"	"Mods sur Serveur"
+	"#str_3666097"	"Fichier du Cycle"
+	"#str_3666098"	"Serveur Pure"
+	"#str_3666099"	"Taux du Serveur"
+
+	"#str_3666100"	"Definir"
+	"#str_3666101"	"APPLIQUER"
+}

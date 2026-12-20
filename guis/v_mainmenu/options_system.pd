@@ -1,0 +1,2225 @@
+//section Options System
+windowDef OptionsSystem {
+	rect		90, 96, 554, 320
+	visible		0
+
+	////APPLY CHANGES text+
+	windowDef ResetSystemBtnText {
+		rect		328, 278, 118, 24
+		text		"#str_3666101"
+		textscale	0.25
+		textalign	1
+		textaligny	3
+		forecolor	0.6, 1, 1, 1
+		float "exitanim" 0
+		float "needvid" 0
+		float "screenrez" 1
+		float "texrez" 0
+
+		onMouseEnter {
+			transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+			transition "OptionsResetCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "OptionsResetMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "OptionsResetRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "OptionsResetCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			transition "OptionsResetMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			transition "OptionsResetRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			resetTime "ToolTip1" "0" ;
+			set "ToolTip1::text" "#str_04073" ;
+			set "ToolTip2::text" "#str_04073" ;
+			set "exitanim" "1" ;
+		}
+
+		onMouseExit {
+			if ("exitanim" == 1) {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+				transition "OptionsResetCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "OptionsResetMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "OptionsResetRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				resetTime "ToolTip2" "0" ;
+				set "exitanim" "0" ;
+			}
+		}
+		onAction {
+			resetTime "ToolTip2" "0" ;
+			resetTime "LogoUp" "0" ;
+			set	"cmd"	"play guisounds_chirpconnect" ;
+
+			resetTime "AnimOptionsToMain" "0" ;
+
+			set "OptionsMenuParent::optionsSelected" "0" ;
+
+			transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+			transition "OptionsResetCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "OptionsResetMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "OptionsResetRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "OptionsResetCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+			transition "OptionsResetMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+			transition "OptionsResetRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;			
+
+			set "exitanim" "0" ;
+			set "desktop::selected" "0" ;
+			transition "OptionsBtnText::forecolor" "1 1 1 0.1" "1 1 1 0.4" "200" ;
+
+		        if ("ResetGameBtnText::needlang" == 1) {
+		        	resetTime "AnimReloadEngineUp" "0" ;
+		         	set     "ResetGameBtnText::needlang" "0" ;
+		        } else {
+	                	if ("ResetSystemBtnText::needvid" == 1) {
+		           	resetTime "AnimVideoRestartUp" "0" ;
+		            	set     "ResetSystemBtnText::needvid" "0" ;
+		                }
+                        }
+		}
+	}
+
+
+	//Video button Text
+
+	windowDef OCVideoBtnBack {
+		rect		55, 10, 40, 10
+      		background	"gui/v_mainmenu/vcframe_small3_off"
+	        matcolor	0.45, 0.55, 0.7, 0
+        }
+
+	windowDef OCVideoBtnBackon {
+		rect		55, 10, 40, 10
+      		background	"gui/v_mainmenu/vcframe_small3_on"
+	        matcolor	0.45, 0.55, 0.7, 0.75
+        }
+
+	windowDef OCVideoBtnText {
+			rect		0, 10, 90, 10
+			text		"#str_3666019"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	1, 1, 1, 1
+			noevents	1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCVideoBtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}	
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCVideoBtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				resetTime "SystemVideoFlash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;	
+				set "OCVideoBtnText::noevents" "1" ;
+				set "OCAdvancedBtnText::noevents" "0" ;
+				set "OCSoundBtnText::noevents" "0" ;
+				transition "OCVideoBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+				transition "OCAdvancedBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCSoundBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+
+				transition "OCVideoBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+				transition "OCAdvancedBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCSoundBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+
+				transition "OCVideoBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0" "200" ;
+				transition "OCAdvancedBtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCSoundBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+			}
+	}
+
+	//Advanced button Text
+
+	windowDef OCAdvancedBtnBack {
+		rect		55, 25, 40, 10
+      		background	"gui/v_mainmenu/vcframe_small3_off"
+	        matcolor	0.45, 0.55, 0.7, 0.35
+        }
+
+	windowDef OCAdvancedBtnBackon {
+		rect		55, 25, 40, 10
+      		background	"gui/v_mainmenu/vcframe_small3_on"
+	        matcolor	0.45, 0.55, 0.7, 0
+        }
+
+	windowDef OCAdvancedBtnText {
+			rect		0, 25, 90, 10
+			text		"#str_3666018"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCAdvancedBtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCAdvancedBtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ;
+				resetTime "SystemAdvancedFlash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;
+				set "OCVideoBtnText::noevents" "0" ;
+				set "OCAdvancedBtnText::noevents" "1" ;
+				set "OCSoundBtnText::noevents" "0" ;
+				transition "OCVideoBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCAdvancedBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+				transition "OCSoundBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+
+				transition "OCVideoBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCAdvancedBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+				transition "OCSoundBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+
+				transition "OCVideoBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCAdvancedBtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0" "200" ;
+				transition "OCSoundBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+			}
+	}
+
+	//Sound button Text
+
+	windowDef OCSoundBtnBack {
+		rect		55, 40, 40, 10
+      		background	"gui/v_mainmenu/vcframe_small3_off"
+	        matcolor	0.45, 0.55, 0.7, 0.35
+        }
+
+	windowDef OCSoundBtnBackon {
+		rect		55, 40, 40, 10
+      		background	"gui/v_mainmenu/vcframe_small3_on"
+	        matcolor	0.45, 0.55, 0.7, 0
+        }
+
+	windowDef OCSoundBtnText {
+			rect		0, 40, 90, 10
+			text		"#str_3666020"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCSoundBtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCSoundBtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ;
+				resetTime "SystemSoundFlash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;
+				set "OCVideoBtnText::noevents" "0" ;
+				set "OCAdvancedBtnText::noevents" "0" ;
+				set "OCSoundBtnText::noevents" "1" ;
+				transition "OCVideoBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCAdvancedBtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCSoundBtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+
+				transition "OCVideoBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCAdvancedBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCSoundBtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+
+				transition "OCVideoBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCAdvancedBtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCSoundBtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0" "200" ;
+			}
+	}
+
+	windowDef SystemBackground {
+		rect		130, 25, 320, 235
+
+	//SBacK1
+			windowDef SBacK1 {
+				rect		0, 0, 320, 14
+				windowDef SBacK1L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK1M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK1R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK1L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK1M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK1R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK2
+			windowDef SBacK2 {
+				rect		0, 20, 320, 14
+				windowDef SBacK2L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK2M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK2R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK2L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK2M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK2R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK3
+			windowDef SBacK3 {
+				rect		0, 40, 320, 14
+				windowDef SBacK3L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK3M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK3R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK3L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK3M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK3R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK4
+			windowDef SBacK4 {
+				rect		0, 60, 320, 14
+				windowDef SBacK4L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK4M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK4R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK4L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK4M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK4R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK5
+			windowDef SBacK5 {
+				rect		0, 80, 320, 14
+				windowDef SBacK5L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK5M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK5R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK5L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK5M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK5R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK6
+			windowDef SBacK6 {
+				rect		0, 100, 320, 14
+				windowDef SBacK6L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK6M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK6R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK6L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK6M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK6R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK7
+			windowDef SBacK7 {
+				rect		0, 120, 320, 14
+				windowDef SBacK7L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK7M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK7R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK7L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK7M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK7R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK8
+			windowDef SBacK8 {
+				rect		0, 140, 320, 14
+				windowDef SBacK8L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK8M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK8R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK8L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK8M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK8R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK9
+			windowDef SBacK9 {
+				rect		0, 160, 320, 14
+				windowDef SBacK9L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK9M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK9R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK9L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK9M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK9R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK10
+			windowDef SBacK10 {
+				rect		0, 180, 320, 14
+				windowDef SBacK10L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK10M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK10R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK10L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK10M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK10R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK11
+			windowDef SBacK11 {
+				rect		0, 200, 320, 14
+				windowDef SBacK11L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK11M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK11R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK11L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK11M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK11R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//SBacK12
+			windowDef SBacK12 {
+				rect		0, 220, 320, 14
+				windowDef SBacK12L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK12M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK12R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK12L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK12M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef SBacK12R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	}
+
+//Video Settings
+	windowDef SystemVideo {
+		rect		100, -5, 380, 265
+		visible		0
+
+		//AUTODETECT QUALITY
+		windowDef SV1 {
+			rect		30, 30, 320, 20
+			text		"#str_3666016"
+			font		"fonts/bank"
+			textscale	0.25
+			textalign	1
+			textaligny	-4 //1
+			forecolor	0.6, 1, 1, 1
+			float "exitanim" 0
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+				transition "Sv1BackL::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+				transition "Sv1BackM::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+				transition "Sv1BackR::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_04080" ;
+				set "ToolTip2::text" "#str_04080" ;
+				set "exitanim" "1" ;
+			}
+			onMouseExit {
+				if ("exitanim" == 1) {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "Sv1BackL::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					transition "Sv1BackM::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					transition "Sv1BackR::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					set "exitanim" "0" ;
+				}
+				resetTime "ToolTip2" "0" ;
+			}
+
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup ; video recommended" ;
+				resetTime "OS1" "0" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_04081" ;
+				set "ToolTip2::text" "#str_04081" ;
+
+  		                set "ResetSystemBtnText::needvid" "1" ;
+
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+				transition "Sv1BackL::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+				transition "Sv1BackM::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+				transition "Sv1BackR::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+				set "exitanim" "0" ;
+			}
+
+			windowDef Sv1Back {
+				rect		0, 0, 320, 14
+				windowDef Sv1BackL {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0.5 ,0.7 ,0.8 ,0.5
+					noevents	1
+				}
+				windowDef Sv1BackM {
+					rect		8, 0, 304, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0.5 ,0.7 ,0.8 ,0.5
+					noevents	1
+				}
+				windowDef Sv1BackR {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0.5 ,0.7 ,0.8 ,0.5
+					noevents	1
+				}
+			}
+		}
+
+		//VIDEO QUALITY
+		windowDef SV2 {
+			rect		30, 50, 320, 14
+			windowDef SV2Title {
+				rect		1, 1, 165, 14
+				text		"#str_02146"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SV2Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_3666017"
+		          	values		"0;1;2;3"
+		           	cvar		"com_machineSpec"
+		            	choiceType	1
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//ASPECT RATIO
+		windowDef SV3 {
+			rect		30, 70, 320, 14
+			windowDef SV3Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666021"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SV3Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_3666022"
+		          	values		"0;1;2"
+		           	cvar		"r_aspectratio"
+		            	choiceType	1
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//SCREEN RESOLUTIONS
+		windowDef SV4 {
+			rect		30, 90, 320, 14
+                        visible         1
+                        noevents        0
+
+			windowDef SV4Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666023"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        editDef SV4width {
+				rect		180, 1, 40, 14
+                                noevents        1
+
+		           	cvar		"r_customwidth"
+                                font		"fonts/bank"
+                                maxchars 	4
+                                liveUpdate	1
+                                textscale	0.25
+		               	textaligny	-5
+				readonly	1
+                                forecolor	0.6, 0.8, 0.8, 1
+			}
+		        editDef SV4height {
+				rect		230, 1, 40, 14
+                                noevents        1
+
+		           	cvar		"r_customheight"
+                                font		"fonts/bank"
+                                maxchars 	4
+                                liveUpdate	1
+                                textscale	0.25
+		               	textaligny	-5
+				readonly	1
+                                forecolor	0.6, 0.8, 0.8, 1
+			}
+
+		        windowDef SV4ratio {
+				rect		270, 1, 42, 14
+                                noevents        1
+
+                                font		"fonts/bank"
+		              	text		""
+                                textscale	0.22
+		               	textalign	1
+		               	textaligny	-4
+				forecolor	0.6, 0.8, 0.8, .5
+			}
+
+		        windowDef SV4Primary {
+				rect		176, 1, 160, 14
+                                font		"fonts/bank"
+		              	text		"          x"
+                                textscale	0.22
+		               	textalign	0
+		               	textaligny	-4
+				forecolor	0.6, 0.8, 0.8, 1
+
+			        onMouseEnter {
+			        	transition "forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "250" ;
+			        	transition "SV4width::forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "250" ;
+			        	transition "SV4height::forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "250" ;
+			        }
+			        onMouseExit {
+			        	transition "forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+			        	transition "SV4width::forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+			        	transition "SV4height::forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+			        }
+		                onAction {
+ 		                      set "ResetSystemBtnText::needvid" "1" ;
+
+                                      if ("ResetSystemBtnText::screenrez" == 16) {
+				      set	"cmd"	exec "r_customwidth 2560" ;
+				      set	"cmd"	exec "r_customheight 1600" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "1" ;
+		                      set	"SV4ratio::text" "16:10" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 15) {
+				      set	"cmd"	exec "r_customwidth 1920" ;
+				      set	"cmd"	exec "r_customheight 1440" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "16" ;
+		                      set	"SV4ratio::text" "4:3" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 14) {
+				      set	"cmd"	exec "r_customwidth 1920" ;
+				      set	"cmd"	exec "r_customheight 1200" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "15" ;
+		                      set	"SV4ratio::text" "16:10" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 13) {
+				      set	"cmd"	exec "r_customwidth 1920" ;
+				      set	"cmd"	exec "r_customheight 1080" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "14" ;
+		                      set	"SV4ratio::text" "16:9" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 12) {
+				      set	"cmd"	exec "r_customwidth 1680" ;
+				      set	"cmd"	exec "r_customheight 1050" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "13" ;
+		                      set	"SV4ratio::text" "16:10" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 11) {
+				      set	"cmd"	exec "r_customwidth 1600" ;
+				      set	"cmd"	exec "r_customheight 1200" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "12" ;
+ 		                      set	"SV4ratio::text" "4:3" ;
+                                     }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 10) {
+				      set	"cmd"	exec "r_customwidth 1440" ;
+				      set	"cmd"	exec "r_customheight 900" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "11" ;
+ 		                      set	"SV4ratio::text" "16:10" ;
+                                     }
+
+                                      if ("ResetSystemBtnText::screenrez" == 9) {
+				      set	"cmd"	exec "r_customwidth 1280" ;
+				      set	"cmd"	exec "r_customheight 1024" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "10" ;
+		                      set	"SV4ratio::text" "4:3" ;
+                                      }
+
+                                      if ("ResetSystemBtnText::screenrez" == 8) {
+				      set	"cmd"	exec "r_customwidth 1280" ;
+				      set	"cmd"	exec "r_customheight 960" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "9" ;
+		                      set	"SV4ratio::text" "4:3" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 7) {
+				      set	"cmd"	exec "r_customwidth 1280" ;
+				      set	"cmd"	exec "r_customheight 768" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "8" ;
+		                      set	"SV4ratio::text" "16:10" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 6) {
+				      set	"cmd"	exec "r_customwidth 1280" ;
+				      set	"cmd"	exec "r_customheight 720" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "7" ;
+		                      set	"SV4ratio::text" "16:9" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 5) {
+				      set	"cmd"	exec "r_customwidth 1152" ;
+				      set	"cmd"	exec "r_customheight 864" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "6" ;
+		                      set	"SV4ratio::text" "4:3" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 4) {
+				      set	"cmd"	exec "r_customwidth 1024" ;
+				      set	"cmd"	exec "r_customheight 768" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "5" ;
+		                      set	"SV4ratio::text" "4:3" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 3) {
+				      set	"cmd"	exec "r_customwidth 960" ;
+				      set	"cmd"	exec "r_customheight 600" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "4" ;
+		                      set	"SV4ratio::text" "16:10" ;
+                                      }
+
+                                      if ("ResetSystemBtnText::screenrez" == 2) {
+				      set	"cmd"	exec "r_customwidth 800" ;
+				      set	"cmd"	exec "r_customheight 600" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "3" ;
+		                      set	"SV4ratio::text" "4:3" ;
+                                      }
+                                      
+                                      if ("ResetSystemBtnText::screenrez" == 1) {
+				      set	"cmd"	exec "r_customwidth 640" ;
+				      set	"cmd"	exec "r_customheight 480" ;
+				      set	"cmd"	exec "r_mode -1" ;
+		                      set	"ResetSystemBtnText::screenrez" "2" ;
+		                      set	"SV4ratio::text" "4:3" ;
+                                      }
+                                      
+			        }
+		        }
+		}
+
+		//FULLSCREEN
+		windowDef SV5 {
+			rect		30, 110, 320, 14
+			windowDef SV5Title {
+				rect		1, 1, 165, 14
+				text		"#str_02154"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SV5Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04221"
+		           	cvar		"r_fullscreen"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//BRIGHTNESS
+		windowDef SV6 {
+			rect		30, 130, 320, 14
+			windowDef SV6Title {
+				rect		1, 1, 165, 14
+				text		"#str_02155"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+			windowDef SV6SliderBG {
+				rect		176, 4, 128, 16
+				background	"guis/assets/mainmenu/slider_bg"
+				matcolor	0.6, 0.8, 0.8, 0.5
+				noevents	1
+			}
+			sliderDef SV6Primary {
+				rect		176, 5, 71, 8
+				forecolor	0.8, 1, 1, 1
+				matcolor	1, 1, 1, 1
+				low		0.5
+				high		2.0
+				step		0.1
+				thumbShader	"guis/assets/mainmenu/slider_bar"
+				cvar		"r_brightness"	
+			}
+		}
+
+		//VERTICAL SYNC
+		windowDef SV7 {
+			rect		30, 150, 320, 14
+			windowDef SV7Title {
+				rect		1, 1, 165, 14
+				text		"#str_04126"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SV7Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04221"
+		           	cvar		"r_swapInterval"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//ANTIALIASING
+		windowDef SV8 {
+			rect		30, 170, 320, 14
+			windowDef SV8Title {
+				rect		1, 1, 165, 14
+				text		"#str_04128"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SV8Primary {
+				rect		180, 1, 160, 14
+				choices		"#str_04231"
+				values		"0;2;4;8;16"
+				cvar		"r_multisamples"
+				choiceType	1
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//ANISOTROPY
+		windowDef SV9 {
+			rect		30, 190, 320, 14
+			windowDef SV9Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666025"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SV9Primary {
+				rect		180, 1, 160, 14
+				choices		"#str_3666026"
+				values		"0;1;2;4;8"
+				cvar		"image_anisotropy"
+				choiceType	1
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//BENCHMARK DEMO
+		windowDef SV11 {
+			rect		30, 230, 320, 20
+			text		"#str_3666050"
+			font		"fonts/bank"
+			textscale	0.25
+			textalign	1
+			textaligny	-4 //1
+			forecolor	0.6, 1, 1, 1
+			float "exitanim" 0
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+				transition "Sv11BackL::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+				transition "Sv11BackM::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+				transition "Sv11BackR::matcolor" "0.8 0.9 1 1" "0.6 0.8 0.9 1" "250" ;
+
+				resetTime "ToolTip1" "0" ;
+				set "ToolTip1::text" "#str_3666051" ;
+				set "ToolTip2::text" "#str_3666051" ;
+				set "exitanim" "1" ;
+			}
+			onMouseExit {
+				if ("exitanim" == 1) {
+					transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+					transition "Sv11BackL::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					transition "Sv11BackM::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					transition "Sv11BackR::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+					set "exitanim" "0" ;
+				}
+				resetTime "ToolTip2" "0" ;
+			}
+
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup " ;
+				set	"cmd"	exec "timedemo demo1.demo precache" ;
+//				resetTime "OS1" "0" ;
+
+				resetTime "ToolTip2" "0" ;
+
+ // 		                set "ResetSystemBtnText::needvid" "1" ;
+
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+				transition "Sv11BackL::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+				transition "Sv11BackM::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+				transition "Sv11BackR::matcolor" "0.6 0.8 0.9 1" "0.5 0.7 0.8 0.5" "400" ;
+				set "exitanim" "0" ;
+			}
+
+			windowDef Sv11Back {
+				rect		0, 0, 320, 14
+				windowDef Sv11BackL {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0.5 ,0.7 ,0.8 ,0.5
+					noevents	1
+				}
+				windowDef Sv11BackM {
+					rect		8, 0, 304, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0.5 ,0.7 ,0.8 ,0.5
+					noevents	1
+				}
+				windowDef Sv11BackR {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0.5 ,0.7 ,0.8 ,0.5
+					noevents	1
+				}
+			}
+		}
+
+	}
+
+//Advanced Settings
+	windowDef SystemAdvanced {
+		rect		130, 25, 320, 235
+		visible		0
+
+	        //TEXTURE QUALITY
+		windowDef SA1 {
+			rect		0, 0, 320, 14
+			windowDef SA1Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666033"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA1Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_3666034"
+		          	values		"2048;1024;512;256;128"
+		           	cvar		"image_downsizebumplimit"
+		            	choiceType	1
+		             	font		"fonts/bank"
+                                liveUpdate	1
+                                textscale	0.25
+		               	textaligny	-5
+				readonly	1
+				forecolor	0.6, 0.8, 0.8, 1
+		        }
+		        windowDef SA1Choice {
+				rect		180, 1, 160, 14
+                                font		"fonts/bank"
+		              	text		""
+                                textscale	0.23
+		               	textalign	0
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+			        onMouseEnter {
+			        	transition "SA2Primary::forecolor" "0.6 0.8 0.8 1" "1 1 1 1" "250" ;
+			        }
+			        onMouseExit {
+			        	transition "SA2Primary::forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+			        }
+		                onAction {
+ 		                      set "ResetSystemBtnText::needvid" "1" ;
+
+                                      if ("ResetSystemBtnText::texrez" == 4) {
+				      set	"cmd"	exec "image_downsizelimit 2048" ;
+				      set	"cmd"	exec "image_downsizebumplimit 2048" ;
+				      set	"cmd"	exec "image_downsizespecularlimit 2048" ;
+
+				      set	"cmd"	exec "image_downsize 1" ;
+				      set	"cmd"	exec "image_downsizebump 1" ;
+				      set	"cmd"	exec "image_downsizespecular 1" ;
+
+                                      // Modifying bloom buffer cause it cause bugs if it greatter than the downsize limit
+//				      set	"cmd"	exec "r_bloom_buffer 5" ;
+
+		                      set	"ResetSystemBtnText::texrez" "0" ;
+			              transition "SA2Primary::forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+                                      }
+
+                                      if ("ResetSystemBtnText::texrez" == 3) {
+				      set	"cmd"	exec "image_downsizelimit 128" ;
+				      set	"cmd"	exec "image_downsizebumplimit 128" ;
+				      set	"cmd"	exec "image_downsizespecularlimit 128" ;
+
+				      set	"cmd"	exec "image_downsize 1" ;
+				      set	"cmd"	exec "image_downsizebump 1" ;
+				      set	"cmd"	exec "image_downsizespecular 1" ;
+
+//				      set	"cmd"	exec "r_bloom_buffer 2" ;
+
+		                      set	"ResetSystemBtnText::texrez" "4" ;
+			              transition "SA2Primary::forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+                                      }
+
+                                      if ("ResetSystemBtnText::texrez" == 2) {
+				      set	"cmd"	exec "image_downsizelimit 256" ;
+				      set	"cmd"	exec "image_downsizebumplimit 256" ;
+				      set	"cmd"	exec "image_downsizespecularlimit 256" ;
+
+				      set	"cmd"	exec "image_downsize 1" ;
+				      set	"cmd"	exec "image_downsizebump 1" ;
+				      set	"cmd"	exec "image_downsizespecular 1" ;
+
+//				      set	"cmd"	exec "r_bloom_buffer 3" ;
+
+		                      set	"ResetSystemBtnText::texrez" "3" ;
+			              transition "SA2Primary::forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+                                      }
+
+                                      if ("ResetSystemBtnText::texrez" == 1) {
+				      set	"cmd"	exec "image_downsizelimit 512" ;
+				      set	"cmd"	exec "image_downsizebumplimit 512" ;
+				      set	"cmd"	exec "image_downsizespecularlimit 512" ;
+
+				      set	"cmd"	exec "image_downsize 1" ;
+				      set	"cmd"	exec "image_downsizebump 1" ;
+				      set	"cmd"	exec "image_downsizespecular 1" ;
+
+//				      set	"cmd"	exec "r_bloom_buffer 4" ;
+
+		                      set	"ResetSystemBtnText::texrez" "2" ;
+			              transition "SA2Primary::forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+                                      }
+
+                                      if ("ResetSystemBtnText::texrez" == 0) {
+				      set	"cmd"	exec "image_downsizelimit 1024" ;
+				      set	"cmd"	exec "image_downsizebumplimit 1024" ;
+				      set	"cmd"	exec "image_downsizespecularlimit 1024" ;
+
+				      set	"cmd"	exec "image_downsize 1" ;
+				      set	"cmd"	exec "image_downsizebump 1" ;
+				      set	"cmd"	exec "image_downsizespecular 1" ;
+
+//				      set	"cmd"	exec "r_bloom_buffer 5" ;
+
+		                      set	"ResetSystemBtnText::texrez" "1" ;
+			              transition "SA2Primary::forecolor" "1 1 1 1" "0.6 0.8 0.8 1" "250" ;
+                                      }
+			        }
+		        }
+		}
+
+		//BLOOM EFFECT
+		windowDef SA2 {
+			rect		0, 20, 320, 14
+			windowDef SA2Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666027"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        windowDef SA2Primary {
+				rect		180, 1, 160, 14
+//		         	choices		"#str_3666035"
+//		          	values		"0;3;2;1"
+//		           	cvar		"r_bloom"
+//		            	choiceType	1
+                                text            "Off"
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.5, 0.5, 0.5, 1 //0.6, 0.8, 0.8, 1
+
+				onMouseEnter {
+					resetTime "ToolTip1" "0" ;
+					set "ToolTip1::text" "#str_3666062" ;
+					set "ToolTip2::text" "#str_3666062" ;
+			                set "forecolor" "0.7, 0.7, 0.7, 1"
+				}
+				onMouseExit {
+					resetTime "ToolTip2" "0" ;
+			                set "forecolor" "0.5, 0.5, 0.5, 1"
+				}
+		                onAction {
+				         set	"cmd"	"play guisounds_menuerror" ;
+       		                }
+		        }
+		}
+
+		//VERTEX/FRAGMENT
+		windowDef SA3 {
+			rect		0, 40, 320, 14
+			windowDef SA3Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666028"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA3Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04230"
+		           	cvar		"r_skipnewambient"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//VIEW EFFECTS
+		windowDef SA4 {
+			rect		0, 60, 320, 14
+			windowDef SA4Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666029"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA4Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04230"
+		           	cvar		"g_skipvieweffects"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//POST PROCESS EFFECTS
+		windowDef SA5 {
+			rect		0, 80, 320, 14
+			windowDef SA5Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666030"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA5Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04230"
+		           	cvar		"r_skippostprocess"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//PARTICLES
+		windowDef SA6 {
+			rect		0, 100, 320, 14
+			windowDef SA6Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666032"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA6Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04230"
+		           	cvar		"r_skipparticles"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//SHADOWS
+		windowDef SA7 {
+			rect		0, 120, 320, 14
+			windowDef SA7Title {
+				rect		1, 1, 165, 14
+				text		"#str_04123"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA7Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04221"
+		           	cvar		"r_shadows"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//SPECULARS
+		windowDef SA8 {
+			rect		0, 140, 320, 14
+			windowDef SA8Title {
+				rect		1, 1, 165, 14
+				text		"#str_04124"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA8Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04230"
+		           	cvar		"r_skipSpecular"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//BUMPMAPS
+		windowDef SA9 {
+			rect		0, 160, 320, 14
+			windowDef SA9Title {
+				rect		1, 1, 165, 14
+				text		"#str_04125"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA9Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04230"
+		           	cvar		"r_skipBump"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+
+		//PROJECTILEs LIGHTs
+		windowDef SA10 {
+			rect		0, 180, 320, 14
+			windowDef SA10Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666031"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SA10Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04221"
+		           	cvar		"g_projectilelights"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+  		                      set "ResetSystemBtnText::needvid" "1" ;
+			        }
+		        }
+		}
+	}
+
+//Sound Settings
+	windowDef SystemSound {
+		rect		130, 25, 320, 235
+		visible		0
+
+		//NOSOUND
+		windowDef SS1 {
+			rect		0, 0, 320, 14
+			windowDef SS1Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666036"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SS1Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04230"
+		           	cvar		"s_nosound"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onAction {
+					set "cmd" "sound drivar" ;
+				}
+		        }
+		}
+
+		//SOUND QUALITY
+		windowDef SS2 {
+			rect		0, 20, 320, 14
+			windowDef SS2Title {
+				rect		1, 1, 165, 14
+				text		"#str_02159"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SS2Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_04236"
+		           	cvar		"s_force22khz"
+		            	choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onAction {
+					set "cmd" "sound drivar" ;
+				}
+		        }
+		}
+
+		//VOLUME
+		windowDef SS3 {
+			rect		0, 40, 320, 14
+			windowDef SS3Title {
+				rect		1, 1, 165, 14
+				text		"#str_02163"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+			windowDef SS3SliderBG {
+				rect		176, 4, 128, 16
+				background	"guis/assets/mainmenu/slider_bg"
+				matcolor	0.6, 0.8, 0.8, 0.5
+				noevents	1
+			}
+			sliderDef SS3Primary {
+				rect		176, 5, 71, 8
+				forecolor	0.8, 1, 1, 1
+				matcolor	1, 1, 1, 1
+				low			-60
+				high		0
+				step		5
+				thumbShader	"guis/assets/mainmenu/slider_bar"
+				cvar		"s_volume_dB"
+			}
+		}
+
+		//SPEAKERS
+		windowDef SS4 {
+			rect		0, 60, 320, 14
+			windowDef SS4Title {
+				rect		1, 1, 165, 14
+				text		"#str_07225"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SS4Primary {
+				rect		180, 1, 160, 14
+		         	choices		"#str_07226"
+				values		"2;6"
+				cvar		"s_numberOfSpeakers"
+				choiceType	1
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onAction {
+					set "cmd" "sound speakers" ;
+				}
+		        }
+		}
+
+		//EAX
+		windowDef SS5 {
+			rect		0, 80, 320, 14
+			windowDef SS5Title {
+				rect		1, 1, 165, 14
+				text		"#str_07227"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SS5Primary {
+				rect		180, 1, 160, 14
+				choices		"#str_07228"
+				values		"1;0"
+				cvar		"s_useEAXReverb"
+				choiceType	1
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+
+				onAction {
+					set "cmd" "sound eax" ;
+				}
+		        }
+		}
+
+		//REVERSE CHANNELS
+		windowDef SS6 {
+			rect		0, 100, 320, 14
+			windowDef SS6Title {
+				rect		1, 1, 165, 14
+				text		"#str_02161"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        choiceDef SS6Primary {
+				rect		180, 1, 160, 14
+				choices		"#str_04221"
+				cvar		"s_reverse"
+				choiceType	0
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	0.6, 0.8, 0.8, 1
+		        }
+		}
+
+		//SOUND BACKEND
+		windowDef SS7 {
+			rect		0, 120, 320, 14
+			windowDef SS7Title {
+				rect		1, 1, 165, 14
+				text		"#str_07229"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-5
+				forecolor	1, 1, 1, 1
+			}
+		        windowDef SS7Primary {
+				rect		180, 1, 160, 14
+                                text            "best"
+//				choices		"best;oss;alsa"
+//				choiceType	1
+//                              cvar            "s_driver"
+
+		             	font		"fonts/bank"
+		              	textscale	0.25
+		               	textaligny	-5
+				forecolor	1, 1, 1, 0.5 //0.6, 0.8, 0.8, 1
+
+				onAction {
+//					set "cmd" "sound drivar" ;
+					set "cmd" "play guisounds_menuerror" ;
+				}
+		        }
+		}
+
+
+	}
+
+
+	//OVERLAY FLASH
+	windowDef SystemVideoFlash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				set "SystemAdvanced::visible" "0" ;
+				set "SystemSound::visible" "0" ;
+				transition "SVF1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK1::visible" "0" ;
+			}
+			onTime 20 {
+				transition "SVF2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK2::visible" "1" ;
+			}
+			onTime 40 {
+				transition "SVF3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "SVF4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "SVF5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "SVF6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "SVF7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "SVF8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK8::visible" "1" ;
+			}
+			onTime 160 {
+				transition "SVF9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK9::visible" "1" ;
+			}
+			onTime 180 {
+				transition "SVF10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK10::visible" "0" ;
+			}
+			onTime 200 {
+				transition "SVF11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK11::visible" "0" ;
+			}
+			onTime 220 {
+				transition "SVF12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK12::visible" "0" ;
+
+				set "SystemVideo::visible" "1" ;
+			}
+			windowDef SVF1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SVF12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+
+	windowDef SystemAdvancedFlash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				set "SystemVideo::visible" "0" ;
+				set "SystemSound::visible" "0" ;
+				transition "SAF1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK1::visible" "1" ;
+			}
+			onTime 20 {
+				transition "SAF2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK2::visible" "1" ;
+			}
+			onTime 40 {
+				transition "SAF3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "SAF4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "SAF5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "SAF6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "SAF7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "SAF8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK8::visible" "1" ;
+			}
+			onTime 160 {
+				transition "SAF9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK9::visible" "1" ;
+			}
+			onTime 180 {
+				transition "SAF10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK10::visible" "1" ;
+			}
+			onTime 200 {
+				transition "SAF11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK11::visible" "0" ;
+			}
+			onTime 220 {
+				transition "SAF12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK12::visible" "0" ;
+
+				set "SystemAdvanced::visible" "1" ;
+			}
+
+			windowDef SAF1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SAF12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+
+	windowDef SystemSoundFlash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				set "SystemVideo::visible" "0" ;
+				set "SystemAdvanced::visible" "0" ;
+				transition "SSF1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK1::visible" "1" ;
+			}
+			onTime 20 {
+				transition "SSF2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK2::visible" "1" ;
+			}
+			onTime 40 {
+				transition "SSF3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "SSF4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "SSF5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "SSF6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "SSF7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "SSF8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK8::visible" "0" ;
+			}
+			onTime 160 {
+				transition "SSF9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK9::visible" "0" ;
+			}
+			onTime 180 {
+				transition "SSF10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK10::visible" "0" ;
+			}
+			onTime 200 {
+				transition "SSF11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK11::visible" "0" ;
+			}
+			onTime 220 {
+				transition "SSF12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "SBacK12::visible" "0" ;
+
+				set "SystemSound::visible" "1" ;
+			}
+
+			windowDef SSF1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef SSF12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+	}

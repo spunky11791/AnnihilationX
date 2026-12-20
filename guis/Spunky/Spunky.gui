@@ -1,0 +1,23 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	windowDef unnamed
+	{
+		rect	101,8,364,62
+		visible	1
+		forecolor	0,1,1,1
+		text	"Mod Leader(s)"
+		textscale	1
+		font	"fonts/english"
+	}
+	windowDef unnamed1
+	{
+		rect	130,80,308,51
+		visible	1
+		forecolor	0,1,1,1
+		text	"Spunky"
+		textscale	0.5
+		textalign	1
+		font	"fonts/english"
+	}
+}

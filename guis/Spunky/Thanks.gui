@@ -1,0 +1,52 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	windowDef unnamed
+	{
+		rect	153,14,212,34
+		visible	1
+		forecolor	0,1,1,1
+		text	"Hey guys Spunky here "
+		textscale	0.25
+		textalign	1
+	}
+	windowDef unnamed1
+	{
+		rect	100,37,309,34
+		visible	1
+		forecolor	0,1,1,1
+		text	"thanks for playing this mod"
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed2
+	{
+		rect	73,64,375,46
+		visible	1
+		forecolor	0,1,1,1
+		text	"I really hope you enjoyed it a lot "
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed3
+	{
+		rect	-3,99,338,42
+		visible	1
+		forecolor	0,1,1,1
+		text	"Take care,"
+		textscale	0.25
+		textalign	1
+		font	"fonts/english"
+	}
+	windowDef unnamed4
+	{
+		rect	186,128,329,40
+		visible	1
+		forecolor	0,1,1,1
+		text	"Spunky"
+		textscale	0.5
+		font	"fonts/english"
+	}
+}

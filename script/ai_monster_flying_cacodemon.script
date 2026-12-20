@@ -1,0 +1,493 @@
+//Modified by UAC Weapons R&D team.
+/***********************************************************************
+
+monster_flying_cacodemon.script
+
+monster_flying_cacodemon							D3 Alpha only !
+
+***********************************************************************/
+
+#define CACO_CHARGE_SPEED		480			// was 440
+#define CACO_NORMAL_SPEED		180			// was 140
+#define CACO_CHARGE_RANGE_MAX	384			//256 was 384
+#define CACO_CHARGE_RANGE_MIN	32			// 64
+
+#ifndef CACO_ATTACK_RATE
+	#define CACO_ATTACK_RATE	1.0			// was 2
+#endif
+#ifndef CACO_NOFOVTIME
+	#define CACO_NOFOVTIME		2.0			// was 4
+#endif
+#ifndef CACO_PAIN
+	#define CACO_PAIN			0.25
+#endif
+
+//#define ATTACK_CACO_CHARGE		ATTACK_SPECIAL1
+#define ATTACK_CACO_RETREAT		ATTACK_SPECIAL2
+
+//#define PAINELEMENTAL_CHANCE	0.40	// was 0.35
+
+object monster_flying_cacodemon : monster_base {
+	float		nextAttack;
+	float		nextNoFOVAttack;
+	//float		noMeleeTime;			// dfm added
+	entity		combat_node;
+	float		fly_offset;
+
+	entity		light;
+
+	// States
+	void		state_Begin();
+	void		state_Idle();
+
+	// attacks
+	float		check_attacks();
+	void		do_attack( float attack_flags );
+	void		combat_range();
+	void		combat_melee();
+	//void		combat_charge();		// dfm added
+	void		combat_retreat();		// dfm added
+
+	void		init();
+
+	// anim states
+	void		Torso_Idle();
+	void		Torso_Fly();
+	//void		Torso_Charge();			// dfm added
+	void		Torso_Pain();
+	void		Torso_MeleeAttack();
+	void		Torso_RangeAttack();
+	void		Torso_TurretAttack();
+	void		Torso_Death();			// added by DFM
+};
+
+/***********************************************************************
+
+	Torso animation control
+
+***********************************************************************/
+
+void monster_flying_cacodemon::Torso_Idle() {
+	playCycle( ANIMCHANNEL_TORSO, "idle" );
+
+	eachFrame {
+		if ( AI_PAIN )		{ animState( ANIMCHANNEL_TORSO, "Torso_Pain", 2 ); }
+		if ( AI_FORWARD )	{ animState( ANIMCHANNEL_TORSO, "Torso_Fly", 4 ); }
+	}
+}
+
+void monster_flying_cacodemon::Torso_Fly() {
+	playCycle( ANIMCHANNEL_TORSO, "fly" );
+
+	eachFrame {
+		if ( AI_PAIN )		{ animState( ANIMCHANNEL_TORSO, "Torso_Pain", 2 ); }
+		if ( !AI_FORWARD )	{ animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 ); }
+	}
+}
+
+/* void monster_flying_cacodemon::Torso_Charge() {
+	float dist;
+	float endtime;
+
+	playCycle( ANIMCHANNEL_TORSO, "range_attack" );
+
+	fadeSound ( SND_CHANNEL_VOICE2, 0, 0 );
+	startSound( "snd_charge2", SND_CHANNEL_VOICE2, false );
+
+	dist = distanceTo( getEnemy() ) + 256;		// + 256
+	endtime = sys.getTime() + dist / CACO_CHARGE_SPEED;
+	while( !AI_PAIN && ( sys.getTime() < endtime ) ) {
+		if ( sys.influenceActive() ) {
+			break;
+		}
+		if ( testMeleeAttack() ) {
+			playAnim( ANIMCHANNEL_TORSO, "melee_attack" );
+
+			while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+				waitFrame();
+			}
+
+			finishAction( "melee_attack" );
+			//animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+			break;
+		}
+		waitFrame();
+	}
+
+	attackEnd();
+	fadeSound ( SND_CHANNEL_VOICE2, -60, 1 );
+	finishAction( "range_attack" );
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+} */
+
+void monster_flying_cacodemon::Torso_Pain() {
+	string animname;
+	float nextpain;
+	float currenttime;
+
+	animname = getPainAnim();
+	playAnim( ANIMCHANNEL_TORSO, animname );
+
+	nextpain = sys.getTime() + CACO_PAIN;
+
+	while( !animDone( ANIMCHANNEL_TORSO, 2 ) ) {
+		if ( AI_PAIN ) {
+			currenttime = sys.getTime();
+			if ( currenttime > nextpain ) {
+				animState( ANIMCHANNEL_TORSO, "Torso_Pain", 2 );
+			}
+		}
+		waitFrame();
+	}
+
+	finishAction( "pain" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 2 );
+}
+
+void monster_flying_cacodemon::Torso_MeleeAttack() {
+	playAnim( ANIMCHANNEL_TORSO, "melee_attack" );
+
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		waitFrame();
+	}
+
+	finishAction( "melee_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void monster_flying_cacodemon::Torso_RangeAttack() {
+	//disablePain();
+	faceEnemy();
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		faceEnemy();
+		waitFrame();
+	}
+
+	finishAction( "range_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void monster_flying_cacodemon::Torso_TurretAttack() {
+	//disablePain();
+	faceEnemy();
+
+	playAnim( ANIMCHANNEL_TORSO, "range_attack" );
+	while( !animDone( ANIMCHANNEL_TORSO, 4 ) ) {
+		faceEnemy();
+		waitFrame();
+	}
+
+	finishAction( "turret_attack" );
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 4 );
+}
+
+void monster_flying_cacodemon::Torso_Death() {
+	if(light) {
+		light.remove();
+	}
+
+	finishAction( "dead" );
+}
+
+/***********************************************************************
+
+	AI
+
+***********************************************************************/
+
+/*
+=====================
+monster_flying_cacodemon::init
+=====================
+*/
+void monster_flying_cacodemon::init() {
+	fly_offset = getFloatKey( "fly_offset" );
+	fly_offset = fly_offset + sys.random(10);
+
+	if(getIntKey("forgotten_light")) {
+
+		sys.setSpawnArg( "name", getName() + "_light" );
+
+		light = sys.spawn( "light" );
+
+		//How big is the light
+		light.setRadius( getFloatKey("forgotten_light_radius") );
+
+		//Move it to the correct place and bind it
+		vector offset;
+		vector dir;
+		offset = getVectorKey("forgotten_light_offset");
+		dir = getWorldOrigin()+(offset-getWorldOrigin());		// DFM
+		//dir = sys.rotateVector(offset, getAngles());			// D3XP only !
+		light.rotateTo(dir);									// DFM
+		light.setOrigin(getOrigin() + dir);
+		light.bind( self );
+
+		string texture;
+		texture = getKey( "mtr_forgotten_light" );
+		light.setShader( texture );
+
+		vector color;
+		color = getVectorKey("forgotten_light_color");
+		light.setColor( color_x, color_y, color_z);
+
+		light.On();
+	}
+
+	setState( "state_Begin" );
+}
+
+/*
+=====================
+monster_flying_cacodemon::state_Begin
+=====================
+*/
+void monster_flying_cacodemon::state_Begin() {
+/*	float		demontospawn;									//pbmax start
+	float		teleport_type;
+	entity		new_forgotten;
+*/
+	setMoveType( MOVETYPE_FLY );
+	//noMeleeTime	= 0;
+	animState( ANIMCHANNEL_TORSO, "Torso_Idle", 0 );
+
+/*	teleport_type = getIntKey( "teleport" );
+
+	if ( ( teleport_type > 0 ) && ( sys.random(1) < PAINELEMENTAL_CHANCE ) && sys.strLeft( getKey("name"), 19 ) == "monster_flying_lost" ) {
+		hide();
+		waitUntil( AI_ACTIVATED );
+		waitUntil( canBecomeSolid() || AI_ONGROUND );
+		becomeSolid();
+		setMoveType( MOVETYPE_STATIC );
+		setNeverDormant( true );
+		trigger_wakeup_targets();
+
+		demontospawn = sys.random(1);		// random number to select the new monster that replace the Imp !
+
+		if (demontospawn < 0.55) {
+			teleport_type = 1;
+			startFx( getKey( "fx_teleport" ) );
+			wait( 1.6 );
+		} else {
+			if ( teleport_type == 1 ) {
+				startFx( getKey( "fx_teleport1" ) );
+				wait( 1.6 );
+			} else if ( teleport_type == 2 ) {
+				startFx( getKey( "fx_teleport2" ) );
+				wait( 2.6 );
+			} else if ( teleport_type == 3 ) {
+				startFx( getKey( "fx_teleport3" ) );
+				wait( 3.6 );
+			} else {
+				startFx( getKey( "fx_teleport" ) );
+				wait( 0.6 );
+			}
+		}
+
+		if (demontospawn < 0.85) {
+			new_forgotten = sys.spawn( "monster_flying_painelemental" );
+		} else if (demontospawn < 0.95) {
+			new_forgotten = sys.spawn( "monster_flying_cacodemon2" );
+		} else {
+			new_forgotten = sys.spawn( "monster_flying_deadsoul" );
+		}
+
+		new_forgotten.setWorldOrigin( self.getWorldOrigin() );
+		new_forgotten.turnTo( self.getCurrentYaw() );
+		//new_forgotten.setEnemy($player1);
+		new_forgotten.setEnemy(getEnemy());
+		new_forgotten.locateEnemy();
+		new_forgotten.faceEnemy();
+		new_forgotten.turnToEntity(getEnemy());
+		new_forgotten.moveToEnemy();								// added by DFM
+		if ( !getEnemy() ) { new_forgotten.moveToCover(); }
+
+		//sys.wait( sys.random(3) + 3 );
+		kill();	//how can i remove death sounds?!?!?!? I have to use kill(), because if i don't useit then the monster do not make triggering !!! (Do NOT use remove() !!!)
+		waitFrame();
+	} else { */
+		monster_begin();
+//	}															//pbmax end
+
+	setState( "state_Idle" );
+}
+
+/*
+=====================
+monster_flying_cacodemon::state_Idle
+=====================
+*/
+void monster_flying_cacodemon::state_Idle() {
+	wait_for_enemy();
+
+	nextAttack		= 0;
+	nextNoFOVAttack = 0;
+
+	setState( "state_Combat" );
+}
+
+/***********************************************************************
+
+	attacks
+
+***********************************************************************/
+
+/*
+=====================
+monster_flying_cacodemon::do_attack
+=====================
+*/
+void monster_flying_cacodemon::do_attack( float attack_flags ) {
+	nextNoFOVAttack = sys.getTime() + CACO_NOFOVTIME;
+	if ( attack_flags & ATTACK_CACO_RETREAT ) {
+		combat_retreat();
+	} else if ( attack_flags & ATTACK_COMBAT_NODE ) {
+		combat_ainode( combat_node );
+	} else if ( attack_flags & ATTACK_MELEE ) {
+		combat_melee();
+	//} else if ( attack_flags & ATTACK_CACO_CHARGE ) {
+	//	combat_charge();
+	} else if ( attack_flags & ATTACK_MISSILE ) {
+		combat_range();
+	}
+}
+
+/*
+=====================
+monster_flying_cacodemon::check_attacks
+=====================
+*/
+float monster_flying_cacodemon::check_attacks() {
+	float currentTime;
+	float canMelee;
+	float attack_flags;
+	float range;		// dfm
+
+	attack_flags = 0;
+
+	canMelee = testMeleeAttack();
+	currentTime = sys.getTime();
+	if ( !canMelee ) {
+		combat_node = getCombatNode();
+		if ( combat_node ) {
+			attack_flags |= ATTACK_COMBAT_NODE;
+		}
+	}
+
+//	if ( currentTime >= noMeleeTime ) {
+		if ( canMelee ) {
+			attack_flags |= ATTACK_MELEE;
+		}
+//	}
+
+	if ( ( ( sys.getTime() > nextNoFOVAttack ) && AI_ENEMY_VISIBLE ) || AI_ENEMY_IN_FOV ) {
+		range = enemyRange2D();
+		if ( range < CACO_CHARGE_RANGE_MIN ) {		// was 40
+			attack_flags |= ATTACK_CACO_RETREAT;
+		} else if ( !canReachEnemy() || ( currentTime >= nextAttack ) ) {
+			if ( range > CACO_CHARGE_RANGE_MIN && range < CACO_CHARGE_RANGE_MAX ) {
+			//	if ( testChargeAttack() ) {
+			//		attack_flags |= ATTACK_CACO_CHARGE;
+			//	}
+				if ( canHitEnemyFromAnim( "range_attack" ) ) {
+					attack_flags |= ATTACK_MISSILE;
+				}
+			}
+		}
+	}
+
+	return attack_flags;
+}
+
+/*
+=====================
+monster_flying_cacodemon::combat_range
+=====================
+*/
+void monster_flying_cacodemon::combat_range() {
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_RangeAttack", 4 );
+	waitAction( "range_attack" );
+
+	// don't attack for a bit
+	nextAttack = DelayTime( CACO_ATTACK_RATE );
+	nextNoFOVAttack = sys.getTime() + CACO_NOFOVTIME;
+}
+
+/*
+=====================
+monster_flying_cacodemon::combat_melee
+=====================
+*/
+void monster_flying_cacodemon::combat_melee() {
+	faceEnemy();
+	animState( ANIMCHANNEL_TORSO, "Torso_MeleeAttack", 4 );
+	waitAction( "melee_attack" );
+}
+
+/*
+=====================
+monster_flying_cacodemon::combat_charge
+=====================
+*/
+/* void monster_flying_cacodemon::combat_charge() {
+	vector vel;
+
+	// rise up a bit
+	setFlyOffset( fly_offset + 100 );		// +200
+	sys.wait( 0.5 );
+	faceEnemy();
+
+	// determin direction to enemy
+	vector pos = getEnemyEyePos();
+	vector org = getOrigin();
+	vector forward = pos - org;
+	forward_z = 0;
+	forward = sys.vecNormalize( forward );
+
+	animState( ANIMCHANNEL_TORSO, "Torso_Charge", 4 );
+
+	// set speed and height
+	vel = forward * CACO_CHARGE_SPEED;
+	setFlyOffset( fly_offset );
+	setFlySpeed( CACO_CHARGE_SPEED );
+
+	while( inAnimState( ANIMCHANNEL_TORSO, "Torso_Charge" ) ) {
+		// do a dive bomb run
+		org = getOrigin();
+		vel_z = -( org_z - pos_z + 16 ) * 3;
+		setLinearVelocity(vel);
+		waitFrame();
+	}
+
+	// restore the fly speed
+	setFlySpeed( CACO_NORMAL_SPEED );
+
+	// don't attack for a bit
+	nextAttack = DelayTime( CACO_ATTACK_RATE );
+	nextNoFOVAttack = sys.getTime() + CACO_NOFOVTIME;
+
+	// don't allow melee for a bit so that charge attacks don't cause double damage
+	noMeleeTime = sys.getTime() + 1.5;		// was 1
+} */
+
+/*
+=====================
+monster_flying_cacodemon::combat_retreat
+=====================
+*/
+void monster_flying_cacodemon::combat_retreat() {
+	float endtime;
+
+	moveOutOfRange( getEnemy(), enemyRange2D() + 256 );		// was 256
+	endtime = sys.getTime() + 1;
+	while( endtime < sys.getTime() ) {
+		if ( AI_MOVE_DONE ) {
+			break;
+		}
+		waitFrame();
+	}
+}

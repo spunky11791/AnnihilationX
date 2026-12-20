@@ -1,0 +1,204 @@
+/***********************************************************************
+
+weapon_pistol.script
+
+***********************************************************************/
+
+#define PISTOL_FIRERATE			0.3 //changed by spunky - 2/13/06
+#define PISTOL_LOWAMMO			4
+#define PISTOL_NUMPROJECTILES	1
+
+// blend times
+#define PISTOL_IDLE_TO_LOWER	2
+#define PISTOL_IDLE_TO_FIRE		1
+#define	PISTOL_IDLE_TO_RELOAD	3
+#define PISTOL_RAISE_TO_IDLE	3
+#define PISTOL_FIRE_TO_IDLE		4
+#define PISTOL_RELOAD_TO_IDLE	4
+#define PISTOL_IDLE_TO_NOAMMO	3 //FOR DRYFIRE
+#define PISTOL_NOAMMO_TO_RELOAD	3 //FOR DRYFIRE
+#define PISTOL_NOAMMO_TO_IDLE	3 //FOR DRYFIRE
+
+object weapon_pistol : weapon_base {
+	float		next_attack;
+	float		spread;
+
+	void		init();
+
+	void		Lower();
+	void		Raise();
+	void		Idle();
+	void		NoAmmo(); //FOR DRYFIRE
+	void		Fire();
+	void		Reload();
+	void		EnterCinematic();
+	void		ExitCinematic();
+
+	void		ToggleOnOff();				// dfm
+};
+
+void weapon_pistol::init() {
+	next_attack = 0;
+	spread		= getFloatKey( "spread" );
+
+	setLightParm( 3, 1.0 );
+	setShaderParm( 3, 1.0 );
+	//on = false;				// dfm
+
+	weaponState( "Raise", 0 );
+}
+
+void weapon_pistol::Raise() {
+	weaponRising();
+	playAnim( ANIMCHANNEL_ALL, "raise" );
+	flashlight( on );
+
+	while( !animDone( ANIMCHANNEL_ALL, PISTOL_RAISE_TO_IDLE ) ) {
+		waitFrame();
+	}
+	weaponState( "Idle", PISTOL_RAISE_TO_IDLE );
+}
+
+void weapon_pistol::Lower() {
+	weaponLowering();
+	playAnim( ANIMCHANNEL_ALL, "putaway" );
+	waitUntil( animDone( ANIMCHANNEL_ALL, 0 ) );
+	weaponHolstered();
+	while( !WEAPON_RAISEWEAPON ) {
+		waitFrame();
+	}
+	weaponState( "Raise", 0 );
+}
+
+void weapon_pistol::Idle() {
+	float currentTime;
+	float ammoClip;
+	float avail;
+	float clip_size;
+
+	clip_size = clipSize();
+
+	weaponReady();
+	if ( !ammoInClip() ) {
+		playCycle( ANIMCHANNEL_ALL, "idle_empty" );
+	} else {
+		playCycle( ANIMCHANNEL_ALL, "idle" );
+	}
+	while( 1 ) {
+		if ( WEAPON_LOWERWEAPON ) {
+			weaponState( "Lower", PISTOL_IDLE_TO_LOWER );
+		}
+		currentTime = sys.getTime();
+		ammoClip = ammoInClip();
+		if ( ( currentTime >= next_attack ) && WEAPON_ATTACK ) {
+			if ( ammoClip > 0 ) {
+				weaponState( "Fire", PISTOL_IDLE_TO_FIRE );
+			} else if ( ammoAvailable() > 0 ) {
+				if ( autoReload() ) {
+					netReload();
+					weaponState( "Reload", PISTOL_IDLE_TO_RELOAD );
+					//DRYFIRE CODE START
+				} else {
+					weaponState( "NoAmmo", PISTOL_IDLE_TO_NOAMMO );
+				}
+			} else {
+				weaponState( "NoAmmo", PISTOL_IDLE_TO_NOAMMO );
+			}
+			//DRYFIRE CODE END
+		} else if ( !WEAPON_ATTACK && ammoAvailable() > 0 ) { //0 MARKC -- Semi-auto actione!!!
+			next_attack = currentTime;
+		}
+
+		if ( WEAPON_ONOFFLIGHT ) {
+			//weaponState( "ToggleOnOff", PISTOL_IDLE_TO_RELOAD );
+			ToggleOnOff();		//dfm
+		}
+
+		if ( ( ammoAvailable() > ammoClip ) && ( ammoClip < clip_size ) ) {
+			if ( WEAPON_RELOAD ) {
+				netReload();
+				weaponState( "Reload", PISTOL_IDLE_TO_RELOAD );
+			}
+		} else {
+			if ( WEAPON_RELOAD ) {
+				//weaponState( "ToggleOnOff", PISTOL_IDLE_TO_RELOAD );
+				ToggleOnOff();		//dfm
+			}
+		}
+
+		if ( WEAPON_NETRELOAD ) {
+			WEAPON_NETRELOAD = false;
+			weaponState( "Reload", PISTOL_IDLE_TO_RELOAD );
+		}
+		waitFrame();
+	}
+}
+
+//DRYFIRE CODE START
+void weapon_pistol::NoAmmo() {
+
+	if ( WEAPON_NETRELOAD ) {
+		WEAPON_NETRELOAD = false;
+		weaponState( "Reload", PISTOL_IDLE_TO_RELOAD );
+	}
+
+	playAnim( ANIMCHANNEL_ALL, "noammo" );
+	waitUntil( animDone( ANIMCHANNEL_ALL, PISTOL_NOAMMO_TO_IDLE ) );
+	weaponState( "Idle", PISTOL_NOAMMO_TO_IDLE );
+}
+//DRYFIRE CODE END
+
+void weapon_pistol::Fire() {
+	float ammoClip;
+
+	next_attack = sys.getTime() + PISTOL_FIRERATE;
+
+	ammoClip = ammoInClip();
+	if ( ammoClip == PISTOL_LOWAMMO ) {
+		startSound( "snd_lowammo", SND_CHANNEL_ITEM, true );
+	}
+
+	launchProjectiles( PISTOL_NUMPROJECTILES, spread, 0, 1.0, 1.0 );
+	playAnim( ANIMCHANNEL_ALL, "fire" );
+	flashlight( on );
+
+	while( !animDone( ANIMCHANNEL_ALL, PISTOL_FIRE_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	weaponState( "Idle", PISTOL_FIRE_TO_IDLE );
+}
+
+void weapon_pistol::Reload() {
+	weaponReloading();
+	playAnim( ANIMCHANNEL_ALL, "reload" );
+
+	while( !animDone( ANIMCHANNEL_ALL, PISTOL_RELOAD_TO_IDLE ) ) {
+		waitFrame();
+	}
+
+	addToClip( clipSize() );
+	weaponState( "Idle", PISTOL_RELOAD_TO_IDLE );
+}
+
+void weapon_pistol::EnterCinematic() {
+	flashlight( false );
+	weaponState( "Idle", 0 );
+}
+
+void weapon_pistol::ExitCinematic() {
+	next_attack = 0;
+	flashlight( on );
+
+	weaponState( "Idle", 0 );
+}
+
+void weapon_pistol::ToggleOnOff() {
+	startSound( "snd_click", SND_CHANNEL_ITEM, false );	// dfm
+	on = !on;
+	flashlight( on );
+
+	//if ( on ) { sys.setcvar("user_LightOnOff", 1 ); } else { sys.setcvar("user_LightOnOff", 0 ); }
+
+	weaponState( "Idle", PISTOL_RELOAD_TO_IDLE );
+}

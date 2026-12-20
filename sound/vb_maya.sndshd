@@ -1,0 +1,9 @@
+forest1 {
+	sound/vb_maya/forest1.wav
+looping
+}
+
+Fire1 {
+	sound/vb_maya/fire1.wav
+looping
+}

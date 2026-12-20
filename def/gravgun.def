@@ -1,0 +1,6 @@
+mapDef game/mp/gravgun {
+	"name"	"Gravity Gun"
+	"Deathmatch"	"1"
+	"Team DM"		"1"
+	"Tourney"		"1"
+}

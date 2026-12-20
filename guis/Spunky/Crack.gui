@@ -1,0 +1,22 @@
+windowDef Desktop
+{
+	rect	0,0,640,480
+	editDef unnamed
+	{
+		rect	-2,70,498,149
+		visible	1
+		forecolor	0,1,0.25098041,1
+		text	"Crack Is Not "
+		textscale	1
+		backcolor	0,0,0,1
+	}
+	windowDef unnamed1
+	{
+		rect	-1,120,498,100
+		visible	1
+		backcolor	0,0,0,1
+		forecolor	0,1,0.25098041,1
+		text	"For You"
+		textscale	1
+	}
+}

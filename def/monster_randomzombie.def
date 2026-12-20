@@ -1,0 +1,35 @@
+/**************************************************
+	MONSTER PETS!!!
+**************************************************/
+
+entityDef random_zombie {
+	"inherit"					"func_static"
+	"heads"						"7"
+	"bodies"					"4"
+	"weapons"					"3"
+	
+	"head0"						"head_zombie1"
+	"head1"						"head_zombie2"
+	"head2"						"head_bloodybald"
+	"head3"						"head_zombie3"
+	"head4"						"head_zombie4"
+	"head5"						"head_zombie5"
+	"head6"						"head_zombie6"
+	"body0"						"monster_zombie_jumpy"
+	"body1"						"monster_zombie_jumpsuit"		
+	"body2"						"monster_zombie_labcoat"
+	"body3"						"monster_zombie_soldier"
+	"weapon0"					""
+	"weapon1"					"prop_wrench"
+	"weapon2"					"bobo1"
+	
+}
+
+entityDef bobo1{
+	"inherit"			"moveable_explodingbarrel"
+	"joint"							"RHANDCONNECTOR"
+	"origin"						"0 0 0"
+	"angles"						"0 0 0"
+	"remove"						"1"
+}
+

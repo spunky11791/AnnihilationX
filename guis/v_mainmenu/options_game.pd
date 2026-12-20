@@ -1,0 +1,1413 @@
+//section Options Game
+windowDef OptionsGame {
+	rect		90, 96, 554, 320
+	visible		0
+
+	////APPLY CHANGES text+
+	windowDef ResetGameBtnText {
+		rect		328, 278, 118, 24
+		text		"#str_3666101"
+		textscale	0.25
+		textalign	1
+		textaligny	3
+		forecolor	0.6, 1, 1, 1
+		float "exitanim" 0
+		float "needlang" 0
+
+		onMouseEnter {
+			transition "forecolor" "0.6 1 1 1" "1 1 1 1" "250" ;
+			transition "OptionsResetCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "OptionsResetMiddleG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "OptionsResetRCornerG::matcolor" "0.8 0.9 1 1" "0.55 0.65 0.75 1" "250" ;
+			transition "OptionsResetCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			transition "OptionsResetMiddleBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			transition "OptionsResetRCornerBG::matcolor" "0.45 0.55 0.7 0.3" "0.55 0.65 0.75 0.5" "200" ;
+			resetTime "ToolTip1" "0" ;
+			set "ToolTip1::text" "#str_04073" ;
+			set "ToolTip2::text" "#str_04073" ;
+			set "exitanim" "1" ;
+		}
+
+		onMouseExit {
+			if ("exitanim" == 1) {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+				transition "OptionsResetCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+				transition "OptionsResetCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "OptionsResetMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				transition "OptionsResetRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+				resetTime "ToolTip2" "0" ;
+				set "exitanim" "0" ;
+			}
+		}
+		onAction {
+			resetTime "ToolTip2" "0" ;
+			resetTime "LogoUp" "0" ;
+			set	"cmd"	"play guisounds_chirpconnect" ;
+
+			resetTime "AnimOptionsToMain" "0" ;
+
+			set "OptionsMenuParent::optionsSelected" "0" ;
+
+			transition "forecolor" "1 1 1 1" "0.6 1 1 1" "250" ;
+			transition "OptionsResetCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "OptionsResetMiddleG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "OptionsResetRCornerG::matcolor" "0.55 0.65 0.75 1" "0.55 0.65 0.75 0.5" "250" ;
+			transition "OptionsResetCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+			transition "OptionsResetMiddleBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;
+			transition "OptionsResetRCornerBG::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.3" "200" ;			
+
+			set "exitanim" "0" ;
+			set "desktop::selected" "0" ;
+			transition "OptionsBtnText::forecolor" "1 1 1 0.1" "1 1 1 0.4" "200" ;
+
+			if ("ResetGameBtnText::needlang" == 1) {
+				resetTime "AnimReloadEngineUp" "0" ;
+				set     "ResetGameBtnText::needlang" "0" ;
+ 			} else {
+			  if ("ResetSystemBtnText::needvid" == 1) {
+				resetTime "AnimVideoRestartUp" "0" ;
+				set     "ResetSystemBtnText::needvid" "0" ;
+ 			  }
+                        }
+		}
+	}
+
+	//GameOpt1 button Text
+
+		windowDef OCGameOpt1BtnBack {
+			rect		55, 10, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_off"
+		        matcolor	0.45, 0.55, 0.7, 0
+                        }
+
+		windowDef OCGameOpt1BtnBackon {
+			rect		55, 10, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_on"
+		        matcolor	0.45, 0.55, 0.7, 0.75
+                        }
+
+		windowDef OCGameOpt1BtnText {
+			rect		0, 10, 90, 10
+			text		"#str_3666000"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	1, 1, 1, 1
+			noevents	1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCGameOpt1BtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCGameOpt1BtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				resetTime "GameOpt1Flash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;	
+				set "OCGameOpt1BtnText::noevents" "1" ;
+				set "OCGameOpt2BtnText::noevents" "0" ;
+
+				transition "OCGameOpt1BtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+				transition "OCGameOpt2BtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+
+				transition "OCGameOpt1BtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+				transition "OCGameOpt2BtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+
+				transition "OCGameOpt1BtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0" "200" ;
+				transition "OCGameOpt2BtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0.35" "200" ;
+			}
+		}
+
+	//GameOpt2 button Text
+
+		windowDef OCGameOpt2BtnBack {
+			rect		55, 25, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_off"
+		        matcolor	0.45, 0.55, 0.7, 0.35
+                        }
+
+		windowDef OCGameOpt2BtnBackon {
+			rect		55, 25, 40, 10
+      			background	"gui/v_mainmenu/vcframe_small3_on"
+		        matcolor	0.45, 0.55, 0.7, 0
+                        }
+
+		windowDef OCGameOpt2BtnText {
+			rect		0, 25, 90, 10
+			text		"#str_3666001"
+			textscale	0.20
+			textalign	2
+			textaligny	-3
+			forecolor	0.6, 1, 1, 1
+
+			onMouseEnter {
+				transition "forecolor" "0.6 1 1 1" "1 1 1 1" "200" ;
+				transition "OCGameOpt2BtnBack::matcolor" "0.45 0.55 0.7 0.35" "0.55 0.65 0.75 0.5" "200" ;
+			}	
+			onMouseExit {
+				transition "forecolor" "1 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCGameOpt2BtnBack::matcolor" "0.55 0.65 0.75 0.5" "0.45 0.55 0.7 0.35" "400" ;
+			}
+			onAction {
+				set	"cmd"	"play guisounds_menuclickup" ; 
+				resetTime "GameOpt2Flash" "0" ;
+				transition "backcolor" "0.55 0.65 0.75 0.2" "0.45 0.55 0.7 0" "400" ;	
+				set "OCGameOpt1BtnText::noevents" "0" ;
+				set "OCGameOpt2BtnText::noevents" "1" ;
+
+				transition "OCGameOpt1BtnText::forecolor" "0.6 1 1 1" "0.6 1 1 1" "200" ;
+				transition "OCGameOpt2BtnText::forecolor" "1 1 1 1" "1 1 1 1" "200" ;
+
+				transition "OCGameOpt1BtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0" "400" ;
+				transition "OCGameOpt2BtnBackon::matcolor" "0.55 0.65 0.75 1" "0.45 0.55 0.7 0.75" "400" ;
+
+				transition "OCGameOpt1BtnBack::matcolor" "0.55 0.65 0.35 1" "0.45 0.55 0.7 0.35" "200" ;
+				transition "OCGameOpt2BtnBack::matcolor" "0.55 0.65 0.53 1" "0.45 0.55 0.7 0" "200" ;
+			}
+		}
+
+		windowDef GameOptBackground {
+			rect		130, 25, 320, 235
+	//GOBack1
+			windowDef GOBack1 {
+				rect		0, 0, 320, 14
+				windowDef GOBack1L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack1M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack1R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack1L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack1M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack1R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack2
+			windowDef GOBack2 {
+				rect		0, 20, 320, 14
+				windowDef GOBack2L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack2M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack2R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack2L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack2M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack2R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack3
+			windowDef GOBack3 {
+				rect		0, 40, 320, 14
+				windowDef GOBack3L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack3M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack3R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack3L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack3M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack3R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack4
+			windowDef GOBack4 {
+				rect		0, 60, 320, 14
+				windowDef GOBack4L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack4M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack4R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack4L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack4M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack4R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack5
+			windowDef GOBack5 {
+				rect		0, 80, 320, 14
+				windowDef GOBack5L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack5M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack5R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack5L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack5M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack5R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack6
+			windowDef GOBack6 {
+				rect		0, 100, 320, 14
+				windowDef GOBack6L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack6M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack6R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack6L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack6M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack6R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack7
+			windowDef GOBack7 {
+				rect		0, 120, 320, 14
+				windowDef GOBack7L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack7M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack7R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack7L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack7M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack7R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack8
+			windowDef GOBack8 {
+				rect		0, 140, 320, 14
+				windowDef GOBack8L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack8M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack8R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack8L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack8M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack8R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack9
+			windowDef GOBack9 {
+				rect		0, 160, 320, 14
+				windowDef GOBack9L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack9M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack9R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack9L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack9M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack9R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack10
+			windowDef GOBack10 {
+				rect		0, 180, 320, 14
+				windowDef GOBack10L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack10M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack10R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack10L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack10M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack10R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack11
+			windowDef GOBack11 {
+				rect		0, 200, 320, 14
+				windowDef GOBack11L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack11M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack11R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack11L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack11M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack11R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+	//GOBack12
+			windowDef GOBack12 {
+				rect		0, 220, 320, 14
+				windowDef GOBack12L1 {
+					rect		0, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack12M1 {
+					rect		8, 0, 154, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack12R1 {
+					rect		162, 0, -8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack12L2 {
+					rect		172, 0, 8, 14
+					background	"gui/mainmenu/select_edge"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack12M2 {
+					rect		180, 0, 132, 14
+					background	"gui/mainmenu/select_border"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+				windowDef GOBack12R2 {
+					rect		312, 0, 8, 14
+					background	"gui/mainmenu/select_angle"
+					matcolor	0, 0, 0, 1
+					noevents	1
+				}
+			}
+		}
+
+	//GAME OPTIONS 1 Settings
+	windowDef GameOptions1 {
+		rect		130, 25, 320, 235
+                visible		1
+
+	//PLAYER NAME (ui_name)
+		windowDef OGa1 {
+			rect		0, 0, 320, 14
+			windowDef OGa1Title {
+				rect		1, 1, 165, 14
+				text		"#str_02193"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			editDef OGa1Primary {
+				rect		180, 1, 160, 14
+				cvar		"ui_name"
+				maxchars 	20
+				font		"fonts/bank"
+				textscale	0.23
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+                }
+
+	//EMPTY
+
+	//AUTO WEAPON RELOAD
+		windowDef OGa3 {
+			rect		0, 40, 320, 14
+			windowDef OGa3Title {
+				rect		1, 1, 165, 14
+				text		"#str_02134"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa3Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"ui_autoReload"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+	//AUTO WEAPON SWITCH
+		windowDef OGa4 {
+			rect		0, 60, 320, 14
+			windowDef OGa4Title {
+				rect		1, 1, 165, 14
+				text		"#str_02135"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa4Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"ui_autoSwitch"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//TOGGLE RUN
+		windowDef OGa5 {
+			rect		0, 80, 320, 14
+			windowDef OGa5Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666002"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa5Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"in_togglerun"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//TOGGLE CROUCH
+		windowDef OGa6 {
+			rect		0, 100, 320, 14
+			windowDef OGa6Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666003"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa6Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"in_togglecrouch"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//TOGGLE ZOOM
+		windowDef OGa7 {
+			rect		0, 120, 320, 14
+			windowDef OGa7Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666004"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa7Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"in_togglezoom"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+
+	//SHOW HUD
+		windowDef OGa8 {
+			rect		0, 140, 320, 14
+			windowDef OGa8Title {
+				rect		1, 1, 165, 14
+				text		"#str_02136"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa8Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"g_showHud"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//SHOW GUN MODEL
+		windowDef OGa9 {
+			rect		0, 160, 320, 14
+			windowDef OGa9Title {
+				rect		1, 1, 165, 14
+				text		"#str_02137"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa9Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"ui_showGun"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//SHOW DECALS
+		windowDef OGa10 {
+			rect		0, 180, 320, 14
+			windowDef OGa10Title {
+				rect		1, 1, 165, 14
+				text		"#str_02132"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa10Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"g_decals"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+		
+	//SHOW FPS
+		windowDef OGa11 {
+			rect		0, 200, 320, 14
+			windowDef OGa11Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666005"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa11Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"com_showfps"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+		
+	//SHOW BLOOD
+		windowDef OGa12 {
+			rect		0, 220, 320, 14
+			windowDef OGa12Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666006"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGa12Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"g_bloodeffects"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+		
+        }
+
+	//GAME OPTIONS 2 Settings
+	windowDef GameOptions2 {
+		rect		130, 25, 320, 235
+                visible		0
+
+	//TEXTS LANGUAGE
+		windowDef OGb1 {
+			rect		0, 0, 320, 14
+			windowDef OGb1Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666007"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGb1Primary {
+				rect		180, 1, 120, 14
+				choices		"#str_3666008"
+				values		"English;German;French;Spanish;Italian;Russian;Polish;Korean;Japanese;Chinese"
+				cvar		"sys_lang"
+//				updateGroup	render
+				choiceType	1
+				font		"fonts/bank"
+				textscale	0.25
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+
+		                onAction {
+				         set "ResetGameBtnText::needlang" "1" ;
+                               }
+			}
+
+                  }
+
+	//FREE LOOK
+		windowDef OGb2 {
+			rect		0, 40, 320, 14
+			windowDef OGb2Title {
+				rect		1, 1, 165, 14
+				text		"#str_02141"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGb2Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"in_freeLook"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//INVERT MOUSE
+		windowDef OGb3 {
+			rect		0, 60, 320, 14
+			windowDef OGb3Title {
+				rect		1, 1, 165, 14
+				text		"#str_02138"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGb3Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"m_pitch"
+				choiceType	1
+				values		"0.022;-0.022"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//SMOOTH MOUSE
+		windowDef OGb4 {
+			rect		0, 80, 320, 14
+			windowDef OGb4Title {
+				rect		1, 1, 165, 14
+				text		"#str_02139"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			windowDef OGb4SliderBG {
+				rect		175, 4, 128, 14
+				background	"guis/assets/mainmenu/slider_bg"
+				matcolor	0.6, 0.8, 0.8, 0.5
+				noevents	1
+			}
+			sliderDef OGb4Primary {
+				rect		175, 5, 71, 8
+				forecolor	0.8, 1, 1, 1
+				matcolor	1, 1, 1, 1
+				low			1
+				high		8
+				step		1
+				thumbShader	"guis/assets/mainmenu/slider_bar"
+				cvar		"m_smooth"	
+			}
+			
+		}
+
+	//MOUSE SENSITIVITY X
+		windowDef OGb5 {
+			rect		0, 100, 320, 14
+			windowDef OGb5Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666011"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			windowDef OGb5SliderBG {
+				rect		175, 4, 128, 14
+				background	"guis/assets/mainmenu/slider_bg"
+				matcolor	0.6, 0.8, 0.8, 0.5
+				noevents	1
+			}
+			sliderDef OGb5Primary {
+				rect		175, 5, 71, 8
+				forecolor	0.8, 1, 1, 1
+				matcolor	1, 1, 1, 1
+				low		0.02
+				high		0.40
+				step		0.01
+				thumbShader	"guis/assets/mainmenu/slider_bar"
+				cvar		"m_yaw"
+			}
+		}
+
+	//MOUSE SENSITIVITY Y
+		windowDef OGb6 {
+			rect		0, 120, 320, 14
+			windowDef OGb6Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666012"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			windowDef OGb6SliderBG {
+				rect		175, 4, 128, 14
+				background	"guis/assets/mainmenu/slider_bg"
+				matcolor	0.6, 0.8, 0.8, 0.5
+				noevents	1
+			}
+			sliderDef OGb6Primary {
+				rect		175, 5, 71, 8
+				forecolor	0.8, 1, 1, 1
+				matcolor	1, 1, 1, 1
+				low		0.02
+				high		0.40
+				step		0.01
+				thumbShader	"guis/assets/mainmenu/slider_bar"
+				cvar		"m_pitch"
+			}
+		}
+
+	//ALWAYS RUN
+		windowDef OGb7 {
+			rect		0, 140, 320, 14
+			windowDef OGb7Title {
+				rect		1, 1, 165, 14
+				text		"#str_04102"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGb7Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"in_alwaysrun"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//SHOW HIT %
+		windowDef OGb8 {
+			rect		0, 160, 320, 14
+			windowDef OGb8Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666014"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			choiceDef OGb8Primary {
+				rect		180, 1, 50, 14
+				choices		"#str_04221"
+				cvar		"g_showprojectilepct"
+				choiceType	0
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			}
+		}
+
+	//GAME VERSION
+		windowDef OGb9 {
+			rect		0, 220, 320, 14
+			windowDef OGb9Title {
+				rect		1, 1, 165, 14
+				text		"#str_3666013"
+				font		"fonts/bank"
+				textscale	0.23
+				textalign	2
+				textaligny	-6
+				forecolor	1, 1, 1, 1
+			}
+			editDef OGb9Primary {
+				rect		180, 1, 120, 14
+				choices		"#str_04221"
+				cvar		"si_version"
+				maxchars        11
+                                readonly        1
+                                font		"fonts/bank"
+				textscale	0.23
+				textalign	1
+				textaligny	-6
+				forecolor	0.6, 0.8, 0.8, 1
+			        noevents	1
+			}
+		}
+        }
+
+	//OVERLAY FLASH
+	windowDef GameOpt1Flash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				transition "GFA1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack1::visible" "1" ;
+			}
+			onTime 20 {
+				transition "GFA2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack2::visible" "0" ;
+			}
+			onTime 40 {
+				transition "GFA3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "GFA4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "GFA5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "GFA6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "GFA7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "GFA8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack8::visible" "1" ;
+			}
+			onTime 160 {
+				transition "GFA9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack9::visible" "1" ;
+			}
+			onTime 180 {
+				transition "GFA10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack10::visible" "1" ;
+			}
+			onTime 200 {
+				transition "GFA11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack11::visible" "1" ;
+			}
+			onTime 220 {
+				transition "GFA12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack12::visible" "1" ;
+
+				set "GameOptions1::visible" "1" ;
+				set "GameOptions2::visible" "0" ;
+			}
+			windowDef GFA1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFA12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+
+	windowDef GameOpt2Flash {
+			rect		130, 25, 320, 235
+			visible		1
+			notime		1
+			noevents	1
+
+			onTime 0 {
+				transition "GFB1::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack1::visible" "1" ;
+			}
+			onTime 20 {
+				transition "GFB2::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack2::visible" "0" ;
+			}
+			onTime 40 {
+				transition "GFB3::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack3::visible" "1" ;
+			}
+			onTime 60 {
+				transition "GFB4::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack4::visible" "1" ;
+			}
+			onTime 80 {
+				transition "GFB5::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack5::visible" "1" ;
+			}
+			onTime 100 {
+				transition "GFB6::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack6::visible" "1" ;
+			}
+			onTime 120 {
+				transition "GFB7::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack7::visible" "1" ;
+			}
+			onTime 140 {
+				transition "GFB8::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack8::visible" "1" ;
+			}
+			onTime 160 {
+				transition "GFB9::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack9::visible" "1" ;
+			}
+			onTime 180 {
+				transition "GFB10::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack10::visible" "0" ;
+			}
+			onTime 200 {
+				transition "GFB11::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack11::visible" "0" ;
+			}
+			onTime 220 {
+				transition "GFB12::backcolor" "1 1 1 0.15" "1 1 1 0" "250" ;
+				set "GOBack12::visible" "1" ;
+
+				set "GameOptions1::visible" "0" ;
+				set "GameOptions2::visible" "1" ;
+			}
+
+			windowDef GFB1 {
+				rect		0, 0, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB2 {
+				rect		0, 20, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB3 {
+				rect		0, 40, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB4 {
+				rect		0, 60, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB5 {
+				rect		0, 80, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB6 {
+				rect		0, 100, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB7 {
+				rect		0, 120, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB8 {
+				rect		0, 140, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB9 {
+				rect		0, 160, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB10 {
+				rect		0, 180, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB11 {
+				rect		0, 200, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+			windowDef GFB12 {
+				rect		0, 220, 320, 14
+				backcolor	1, 1, 1, 0
+			}
+		}
+        }
+

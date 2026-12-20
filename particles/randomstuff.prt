@@ -1,0 +1,50 @@
+particle wraith_go_poof {
+	depthHack	20
+	{
+		count				16
+		material			textures/particles/blacksmokepuff
+		time				1.500
+		cycles				1.000
+		deadTime			3.000
+		bunching			0.000
+		distribution		sphere 0.000 0.000 0.000 
+		direction			cone "0.000" 
+		orientation			view 
+		speed				 "0.000" 
+		size				 "45.440"  to "32.000"
+		aspect				 "1.000" 
+		rotation				 "44.000"  to "29.000"
+		randomDistribution				1
+		boundsExpansion				0.000
+		fadeIn				0.250
+		fadeOut				1.000
+		fadeIndex				0.000
+		color 				0.710 0.770 0.960 1.000
+		fadeColor 			0.000 0.000 0.000 0.000
+		offset 				0.000 0.000 0.000
+		gravity 			world -30.000
+	}
+	{
+		count				8
+		material			textures/particles/blacksmokepuff
+		time				1.400
+		cycles				1.000
+		deadTime			3.000
+		bunching			0.000
+		distribution		sphere 0.000 0.000 0.000 
+		direction			cone "0.000" 
+		orientation			z 
+		speed				 "0.000" 
+		size				 "100.000"  to "56.320"
+		aspect				 "1.000" 
+		randomDistribution				1
+		boundsExpansion				0.000
+		fadeIn				0.400
+		fadeOut				0.000
+		fadeIndex				0.000
+		color 				0.710 0.770 0.960 1.000
+		fadeColor 			0.000 0.000 0.000 0.000
+		offset 				0.000 0.000 0.000
+		gravity 			world 0.000
+	}
+}
