@@ -1,4 +1,4 @@
-Doom 3: Annihilation X (Original 2004–2009 Archive)
+Doom 3: Annihilation X (Original 2004–2007 Archive)
 
 Original mod by Spunky
 This repository preserves the original, untouched working files and release archives for Annihilation (1.0–4.0) and Annihilation X, a classic gameplay, weapon, AI, and audio overhaul for id Software's Doom 3 originally developed between August 2004 (days after Doom 3's launch) and 2009.
